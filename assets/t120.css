@@ -269,7 +269,9 @@ html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvlaunch > summ
 main section.l2, main section.l3, main figure, main .icm, main .mmap, main .mapx, main .qac{
   content-visibility:auto;
   contain-intrinsic-size:1px 720px;
+  overflow-anchor:none;
 }
+main .mermaid, main .mapx, main .mmap{overflow-anchor:none;}
 .ptabwrap, #nvdock #tocbtn.fab, #nvlaunch > summary.nvlaunch-btn{
   backdrop-filter:blur(8px) saturate(110%);
   -webkit-backdrop-filter:blur(8px) saturate(110%);
@@ -310,3 +312,5 @@ main section.l2, main section.l3, main figure, main .icm, main .mmap, main .mapx
 #ptabrow:has(> .ptabwrap.is-hide) ~ .lec-crumb{
   padding-top:48px;
 }
+
+html,body,#main{overflow-anchor:none;}

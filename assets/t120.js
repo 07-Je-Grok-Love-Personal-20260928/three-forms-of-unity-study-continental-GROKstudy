@@ -1,3 +1,16 @@
+/* t120: programmatic scrollTo is instant so huge pages do not stay mid-smooth-scroll
+   (CSS scroll-behavior:smooth still applies to in-page hash links). */
+(function(){
+  var st=window.scrollTo;
+  window.scrollTo=function(a,b){
+    if(typeof a==='number') return st.call(window,{left:a||0,top:b||0,behavior:'auto'});
+    if(a&&typeof a==='object'&&!a.behavior){
+      var o={}; for(var k in a) o[k]=a[k]; o.behavior='auto';
+      return st.call(window,o);
+    }
+    return st.call(window,a,b);
+  };
+})();
 /* t120: hide the bottom-right dock on scroll-down; reshow on scroll-up or after 1.2s idle. */
 (function(){
   var d=document, w=window;
@@ -49,6 +62,21 @@
     launch.addEventListener('toggle', function(){
       if(launch.hasAttribute('open')) show();
     });
+  }
+})();
+
+/* t120: do not let lazy maps/sections leave a residual scroll when the user is at the top */
+(function(){
+  var w=window;
+  function nearTop(){return (w.scrollY||document.documentElement.scrollTop||0)<48}
+  function pin(){ if(nearTop()){ try{ w.scrollTo(0,0);}catch(e){} } }
+  w.addEventListener('load', function(){ requestAnimationFrame(function(){ requestAnimationFrame(pin); }); }, {once:true});
+  if('ResizeObserver' in w){
+    var ro=new ResizeObserver(function(){ if(nearTop()) pin(); });
+    document.addEventListener('DOMContentLoaded', function(){ var m=document.getElementById('main'); if(m) ro.observe(m); }, {once:true});
+  }
+  if('MutationObserver' in w){
+    new MutationObserver(function(){ if(nearTop()) pin(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
   }
 })();
 
