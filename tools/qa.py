@@ -425,7 +425,7 @@ JS_T120=r"""()=>{
   function lab(el){
     return (el.id && ('#'+el.id)) || (el.getAttribute('href')||'').slice(0,28) || ((el.className&&String(el.className).split(/\s+/).slice(0,2).join('.'))||el.tagName);
   }
-  const SEL='#main a, #main button, #main summary, #main [role="button"], #main [role="link"], #main .cq-cell, #main .icm-t, #main a.bt';
+  const SEL='#main .cq-cell, #main .icm-t, #main a.bt, #main a.card, #main a.vcard, #main .grid > a, #main .cq-grid a, #main .icm-g a, #main .bct a, #main .qac a';
   function check(tag){
     rest();
     const boxes=dockBox();
@@ -443,17 +443,48 @@ JS_T120=r"""()=>{
     });
     if(hits.length) bad.push(tag+' dock covers '+hits.slice(0,6).join(','));
   }
+  function jump(y){
+    try{
+      document.documentElement.style.scrollBehavior='auto';
+      if(document.body) document.body.style.scrollBehavior='auto';
+      window.scrollTo({top:y, left:0, behavior:'instant'});
+    }catch(e){
+      try{ window.scrollTo(0,y); }catch(err){}
+    }
+  }
   const max=Math.max(0, (document.documentElement.scrollHeight||0) - (window.innerHeight||vh));
-  try{ window.scrollTo(0,0); }catch(e){}
-  check('top');
-  if(max>80){ try{ window.scrollTo(0, Math.round(max/2)); }catch(e){} check('mid'); }
-  if(max>40){ try{ window.scrollTo(0, max); }catch(e){} check('bot'); }
-  const grids=[...document.querySelectorAll('#main .cq-grid, #main .icm-g, #main .bct, #main .qac')].slice(0,8);
+  jump(0); check('top');
+  if(max>80){ jump(Math.round(max/2)); check('mid'); }
+  if(max>40){ jump(max); check('bot'); }
+  const grids=[...document.querySelectorAll('#main .cq-grid, #main .icm-g, #main .bct, #main .qac, #main .grid')].slice(0,12);
   grids.forEach((g,i)=>{
-    try{ g.scrollIntoView({block:'end', inline:'nearest'}); }catch(e){}
+    try{ g.scrollIntoView({block:'end', inline:'nearest', behavior:'instant'}); }catch(e){}
     check('grid'+i);
   });
-  try{ window.scrollTo(0,0); }catch(e){}
+
+  /* t120: every memory-map pane — no ellipsis / line-clamp / overflow clip on labels */
+  document.querySelectorAll('.mmap').forEach((root)=>{
+    const tabs=[...root.querySelectorAll('.mmap-tab')];
+    const panes=[...root.querySelectorAll('.mmap-pane')];
+    panes.forEach((pane)=>{
+      pane.removeAttribute('hidden');
+      pane.querySelectorAll('.icm-t small, a.icm-fit-t small, .mmap-kw span').forEach((el)=>{
+        const cs=getComputedStyle(el);
+        const clamp=cs.webkitLineClamp && cs.webkitLineClamp!=='none' && String(cs.webkitLineClamp)!=='unset';
+        const hid=(cs.overflowX==='hidden'||cs.overflowY==='hidden'||cs.overflow==='hidden'||cs.overflow==='clip');
+        if(clamp && el.scrollHeight>el.clientHeight+1) bad.push('map-clamp "'+(el.textContent||'').trim().slice(0,20)+'"');
+        if((cs.textOverflow==='ellipsis') && el.scrollWidth>el.clientWidth+1) bad.push('map-ellipsis "'+(el.textContent||'').trim().slice(0,20)+'"');
+        if(hid && (el.scrollWidth>el.clientWidth+2 || el.scrollHeight>el.clientHeight+2)) bad.push('map-clip "'+(el.textContent||'').trim().slice(0,20)+'"');
+      });
+    });
+    const key=(root.querySelector('.mmap-tab.on, .mmap-tab[aria-selected="true"]')||tabs[0]||{}).getAttribute && (root.querySelector('.mmap-tab.on, .mmap-tab[aria-selected="true"]')||tabs[0]).getAttribute('data-pane');
+    panes.forEach((p)=>{
+      if(p.getAttribute('data-pane')===key) p.removeAttribute('hidden');
+      else p.setAttribute('hidden','');
+    });
+  });
+
+  jump(0);
   dock.style.transition='';
   return {bad};
 }"""

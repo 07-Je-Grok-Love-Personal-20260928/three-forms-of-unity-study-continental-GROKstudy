@@ -31,4 +31,10 @@ def _assets(h, page, site):
 
 
 def apply(h, page, site):
-    return _assets(h, page, site)
+    h = _assets(h, page, site)
+    try:
+        import mmap5
+        h = mmap5.enhance(h, page, site)
+    except Exception as e:
+        print("t120 mmap5", site, page, type(e).__name__, e)
+    return h
