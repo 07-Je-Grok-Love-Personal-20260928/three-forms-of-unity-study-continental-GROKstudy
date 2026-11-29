@@ -54,6 +54,15 @@
 
 /* t120: memory-map tab switcher */
 (function(){
+  document.querySelectorAll('.mmap').forEach(function(root){
+    var on=root.querySelector('.mmap-tab.on, .mmap-tab[aria-selected="true"]');
+    var key=on && on.getAttribute('data-pane');
+    root.querySelectorAll('.mmap-pane').forEach(function(p){
+      var show=!key || p.getAttribute('data-pane')===key;
+      if(show) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+      p.classList.toggle('hidden', !show);
+    });
+  });
   document.addEventListener('click', function(e){
     var b=e.target.closest('.mmap-tab');
     if(!b) return;
@@ -65,8 +74,9 @@
       x.setAttribute('aria-selected', on?'true':'false');
     });
     root.querySelectorAll('.mmap-pane').forEach(function(p){
-      if(p.getAttribute('data-pane')===pane) p.removeAttribute('hidden');
-      else p.setAttribute('hidden','');
+      var show=p.getAttribute('data-pane')===pane;
+      if(show) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+      p.classList.toggle('hidden', !show);
     });
   });
 })();

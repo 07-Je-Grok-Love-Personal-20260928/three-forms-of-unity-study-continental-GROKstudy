@@ -84,7 +84,7 @@ def _panes(views):
     out = []
     for i, (key, html) in enumerate(views):
         hid = "" if i == 0 else " hidden"
-        out.append(f'<div class="mmap-pane{hid}" data-pane="{key}" role="tabpanel">{html}</div>')
+        out.append(f'<div class="mmap-pane" data-pane="{key}" role="tabpanel"{hid}>{html}</div>')
     return "".join(out)
 
 
@@ -484,4 +484,5 @@ def enhance(h, page, site):
                 h = h[:k] + blk + h[k:]
             else:
                 h = h.replace("</main>", blk + "</main>", 1)
+    h = re.sub(r'<div class="mmap-pane hidden"', '<div class="mmap-pane" hidden', h)
     return h

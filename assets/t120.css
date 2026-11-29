@@ -180,17 +180,20 @@ html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvlaunch > summ
   border-color:color-mix(in srgb, var(--gold, #c9a227) 55%, transparent);
   font-weight:650;
 }
-.mmap-pane[hidden]{display:none !important}
+.mmap-pane[hidden], .mmap-pane.hidden{display:none !important}
+.mmap,.mmap-h,.mmap-tabs,.mmap-pane,.icm-g,.icm-k{max-width:100%;box-sizing:border-box}
+.mmap-h,.icm-k,.mmap-tabs{flex-wrap:wrap;min-width:0}
+.icm-k{display:flex;flex-wrap:wrap;gap:4px 8px}
 .icm-g.icm-fit{
   display:grid !important;
-  grid-template-columns:repeat(6, minmax(3.1rem, 1fr)) !important;
+  grid-template-columns:repeat(6, minmax(0, 1fr)) !important;
   gap:4px !important;
   padding-right:var(--dock-reserve-x) !important;
   box-sizing:border-box;
   align-items:stretch;
 }
 @media(max-width:359px){
-  .icm-g.icm-fit{grid-template-columns:repeat(5, minmax(3.1rem, 1fr)) !important}
+  .icm-g.icm-fit{grid-template-columns:repeat(5, minmax(0, 1fr)) !important}
 }
 @media(min-width:720px){
   .icm-g.icm-fit{grid-template-columns:repeat(auto-fill, minmax(4.6rem, 1fr)) !important;gap:6px !important}
