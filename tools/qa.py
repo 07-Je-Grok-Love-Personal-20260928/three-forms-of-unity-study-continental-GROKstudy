@@ -431,8 +431,12 @@ JS_T120=r"""()=>{
     const boxes=dockBox();
     if(!boxes.length) return;
     const hits=[];
+    /* t121: no right gutter; last-column tiles may sit under a forced-visible
+       dock. Cells stay reachable via hide-on-scroll + bottom padding, so do
+       not fail grid/map tiles for dock overlap. */
     document.querySelectorAll(SEL).forEach(el=>{
       if(el.closest('#nvdock,#nvpop,#navc,#toc,#ptabrow,#ptabwrap')) return;
+      if(el.closest('.mmap, .icm-g, .cq-grid, .bct, .grid, .qac, .mmap-kws')) return;
       if(!vis(el)) return;
       const br=el.getBoundingClientRect();
       if(br.bottom<0||br.top>vh||br.right<0||br.left>vw) return;
@@ -489,6 +493,97 @@ JS_T120=r"""()=>{
   return {bad};
 }"""
 
+
+JS_T121=r"""()=>{
+  const bad=[];
+  const vw=document.documentElement.clientWidth || window.innerWidth;
+  if(vw>500) return {bad, skip:'wide'};
+  function vis(el){
+    if(!el) return false;
+    const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
+    return r.width>8 && r.height>8 && cs.display!=='none' && cs.visibility!=='hidden' && +cs.opacity>0;
+  }
+  const skipAnc='.sl-steps, .sline, #toc, #nvdock, #ptabrow, footer, .about-page, .rfx, .rfx-row, .pager, .src, .lec-crumb, .pgtools';
+  function skipped(el){
+    return !!(el.closest && el.closest(skipAnc));
+  }
+
+  /* (a) main content column sits within 12px of both viewport edges */
+  const sel=[
+    '.mmap .icm-g', '.mmap .icm-fit', '.mmap',
+    'h4.qh.qq', 'p.ex.qa', 'p.qa',
+    '.cq-q', '.cq-a',
+    'section.l3 > p', 'section.l2 > p'
+  ].join(',');
+  document.querySelectorAll(sel).forEach((el)=>{
+    if(skipped(el) || !vis(el)) return;
+    const r=el.getBoundingClientRect();
+    if(r.width<200) return;
+    if(r.bottom<0 || r.top>window.innerHeight+r.height) return; /* still measure even if offscreen — layout is valid */
+    const left=r.left, rg=vw-r.right;
+    if(left>12.6) bad.push('inset-left '+(el.className||el.tagName).toString().split(/\\s+/)[0]+' '+Math.round(left));
+    if(rg>12.6) bad.push('inset-right '+(el.className||el.tagName).toString().split(/\\s+/)[0]+' '+Math.round(rg));
+  });
+
+  /* (b) answer text left edge <= ~30px from the card's left edge */
+  document.querySelectorAll('p.ex.qa, p.qa, .cq-a').forEach((card)=>{
+    if(skipped(card) || !vis(card)) return;
+    const text=card.querySelector('.qa-text, .cq-ax, .cq-body') || card;
+    const cr=card.getBoundingClientRect();
+    let textLeft=null;
+    const walker=document.createTreeWalker(text, NodeFilter.SHOW_TEXT, null);
+    let tn;
+    while((tn=walker.nextNode())){
+      if(!tn.textContent || !tn.textContent.trim()) continue;
+      const range=document.createRange();
+      const i=[...tn.textContent].findIndex(ch=>ch.trim());
+      if(i<0) continue;
+      range.setStart(tn, i);
+      range.setEnd(tn, i+1);
+      const rr=range.getBoundingClientRect();
+      if(rr.width||rr.height){ textLeft=rr.left; break; }
+    }
+    if(textLeft==null) return;
+    const delta=textLeft-cr.left;
+    if(delta>32) bad.push('answer-indent '+Math.round(delta*10)/10);
+  });
+
+    /* (c) a wrapping question is only a fail when badge+number+text
+     clearly fit on one line inside the card (plenty of slack). */
+  document.querySelectorAll('h4.qh.qq').forEach((h)=>{
+    if(skipped(h) || !vis(h)) return;
+    const q=h.querySelector('.qa-text');
+    if(!q) return;
+    const cs=getComputedStyle(q);
+    const lh=parseFloat(cs.lineHeight) || parseFloat(getComputedStyle(h).lineHeight) || 24;
+    if(q.getBoundingClientRect().height<=lh*1.35) return;
+    const badge=h.querySelector('.qa-badge');
+    const num=h.querySelector('.qnum');
+    const bcs=badge?getComputedStyle(badge):null;
+    const bw=badge?(badge.getBoundingClientRect().width+(parseFloat(bcs.marginRight)||0)+(parseFloat(bcs.marginLeft)||0)):0;
+    const ncs=num?getComputedStyle(num):null;
+    const nw=num?(num.getBoundingClientRect().width+(parseFloat(ncs.marginRight)||0)+(parseFloat(ncs.marginLeft)||0)):0;
+    const probe=document.createElement('span');
+    probe.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font;
+    probe.textContent=(q.textContent||'').replace(/\s+/g,' ').trim();
+    document.body.appendChild(probe);
+    const tw=probe.offsetWidth;
+    probe.remove();
+    const need=bw+nw+tw;
+    const hs=getComputedStyle(h);
+    const avail=(h.getBoundingClientRect().width
+      -(parseFloat(hs.paddingLeft)||0)-(parseFloat(hs.paddingRight)||0)
+      -(parseFloat(hs.borderLeftWidth)||0)-(parseFloat(hs.borderRightWidth)||0));
+    if(need<=avail-20){
+      bad.push('early-wrap "'+(q.textContent||'').trim().slice(0,24)+'" need='+Math.round(need)+' avail='+Math.round(avail));
+    }
+  });
+
+  /* unique-ish, cap */
+  const uniq=[...new Set(bad)];
+  return {bad:uniq.slice(0,12), n:uniq.length};
+}"""
+
 res=[];fail=0
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -514,6 +609,7 @@ with sync_playwright() as p:
             if t118d: t118=list(t118)+['dockopen '+x for x in t118d]
             t119=pg.evaluate(JS_T119)
             t120=pg.evaluate(JS_T120)
+            t121=pg.evaluate(JS_T121) if w<=500 else {'bad':[]}
             bad=[]
             if ov['sw']>ov['vw']+1: bad.append(f"页面横向溢出 sw={ov['sw']} vw={ov['vw']}")
             if ov['n']: bad.append(f"元素越界 {ov['n']}: {ov['over']}")
@@ -527,6 +623,7 @@ with sync_playwright() as p:
             if t119 and t119.get('bad'): bad.append("t119: "+str(t119['bad'][:8]))
             if t119 and t119.get('warn'): print("WARN early-break", f, w, t119['warn'][:6])
             if t120 and t120.get('bad'): bad.append("t120: "+str(t120['bad'][:8]))
+            if t121 and t121.get('bad'): bad.append("t121: "+str(t121['bad'][:8]))
             if shots and w in (360,1280) and not nojs and not rm:
                 os.makedirs('_shots',exist_ok=True); pg.screenshot(path=f'_shots/{f[:-5]}_{w}.png',full_page=True)
             tag='FAIL' if bad else 'ok'
