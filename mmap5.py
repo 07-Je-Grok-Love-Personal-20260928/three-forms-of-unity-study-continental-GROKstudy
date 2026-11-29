@@ -230,48 +230,37 @@ def bundle_bc(pref, emos, titles, groups):
     return _wrap("bc", "图标记忆地图 · 比利时信条 37 条", key, views, note)
 
 
-def bundle_dort(pref, sub):
-    """sub: DORT_SUB dict section -> list of (tag, title, hook, lo, hi)."""
+def bundle_dort(href_fn, sub):
+    """sub: DORT_SUB dict section -> list of (tag, title, hook, lo, hi).
+    href_fn(key, lo=None) must return an existing in-page or cross-page anchor."""
     heads = [
         ("section1", "第一项", "父的拣选", "#c9a227"),
         ("section2", "第二项", "子的救赎", "#c45c5c"),
         ("section3-4", "第三、四项", "灵的归正", "#5b8def"),
         ("section5", "第五项", "圣徒的保守", "#3fa07a"),
     ]
-    # flatten groups into tiles
     items = []
     i = 0
     for key, hname, hcap, c in heads:
         for tag, title, hook, lo, hi in sub[key]:
             i += 1
-            href = f"{pref}{key}-{lo}" if pref else "#"
-            # prefer existing anchors if prefix looks like # / page
             items.append(dict(n=i, tag=tag, title=title, hook=hook, lo=lo, hi=hi,
-                              head=hname, cap=hcap, col=c, key=key, href=f"{pref}{key}" if "{key}" not in pref else pref))
-    # href: if pref endswith # use head anchors commonly on dtt: #h1 etc. Leave pref as provided.
-    def href_of(it, idx):
-        # callers pass pref like "dtt.html#h" or "dort.html#"
-        return f"{pref}{it['key']}" if pref.endswith("#") or "html" in pref else f"{pref}{idx}"
-
-    # We'll set href in enhance() after we know anchors. For now use pref+section.
-    fit = []
-    full = []
-    heat = []
+                              head=hname, cap=hcap, col=c, key=key))
+    fit, full, heat = [], [], []
     for idx, it in enumerate(items, 1):
-        href = f"{pref}{it['key']}"
-        short = it["title"]  # already short group titles
+        href = href_fn(it["key"], it["lo"])
+        short = it["title"]
         fit.append(_tile(href, "🌷", it["tag"], short, it["col"], idx, "fit"))
         full.append(_tile(href, "🌷", it["tag"], f"{it['title']}：{it['hook']}", it["col"], idx, "full"))
         heat.append(
             f'<a class="mmap-kw" href="{_esc(href)}" style="--c:{it["col"]}" title="{_esc(it["hook"])}">'
             f'<b>{_esc(it["tag"])}</b><span>{_esc(short)}</span></a>'
         )
-    bands = []
-    story_b = []
+    bands, story_b = [], []
     for key, hname, hcap, c in heads:
         group = [it for it in items if it["key"] == key]
         tiles = "".join(
-            _tile(f"{pref}{it['key']}", "🌷", it["tag"], it["title"], c, i, "fit")
+            _tile(href_fn(it["key"], it["lo"]), "🌷", it["tag"], it["title"], c, i, "fit")
             for i, it in enumerate(group, 1)
         )
         block = (
@@ -290,6 +279,7 @@ def bundle_dort(pref, sub):
     keyhtml = _key([(f"{h} · {c}", col) for _, h, c, col in heads])
     note = "按多特信经本身的四项（第三、四项合一）分组。TULIP 是后来英语世界的口诀，不是多特原有结构。标题为本站学习辅助，不是 CCI 原文。"
     return _wrap("dort", "图标记忆地图 · 多特信经", keyhtml, views, note)
+
 
 
 def bundle_creeds(ap_pref, ni_pref, at_pref, ap_emos, ni_emos, at_emos, ap_t, ni_t, at_g):
@@ -451,17 +441,47 @@ def enhance(h, page, site):
     if n:
         h = h2
 
-    # Insert Dort maps on relevant pages if missing
+    # Resolve Dort anchors against real ids on this page (or the canons page).
+    _DORT_HEAD = {
+        "section1": ["dt-section1", "mm-dtsection1", "dd-h1", "dl-1", "dort-section1-1"],
+        "section2": ["dt-section2", "mm-dtsection2", "dd-h2", "dl-2", "dort-section2-1"],
+        "section3-4": ["dt-section3-4", "mm-dtsection3-4", "dd-h3-4", "dl-34", "dort-section3-4-1"],
+        "section5": ["dt-section5", "mm-dtsection5", "dd-h5", "dl-5", "dort-section5-1"],
+    }
+
+    def dort_href_fn(html, page, site):
+        ids = set(re.findall(r'\bid="([^"]+)"', html))
+        def href_fn(key, lo=None):
+            cands = []
+            if lo is not None:
+                cands += [f"dort-{key}-{lo}", f"{key}-{lo}"]
+            cands += _DORT_HEAD[key]
+            for c in cands:
+                if c in ids:
+                    return f"#{c}"
+            frag = f"dort-{key}-{lo}" if lo is not None else f"dt-{key}"
+            if site == "tfu":
+                return f"#{frag}" if page == "dtt" else f"dtt.html#{frag}"
+            return f"#{frag}" if page == "dort" else f"dort.html#{frag}"
+        return href_fn
+
+    # Insert or refresh Dort maps on relevant pages
     want_dort = page in ("dort", "dtt", "memory", "lec-dort") or (site == "tec" and page == "dort")
-    if want_dort and 'data-mmap="dort"' not in h:
-        if site == "tfu":
-            pref = "dtt.html#" if page != "dtt" else "#"
+    if want_dort:
+        blk = bundle_dort(dort_href_fn(h, page, site), DORT_SUB)
+        if 'data-mmap="dort"' in h:
+            h2, n = re.subn(
+                r'<div class="mmap[^"]*" data-mmap="dort">.*?</p></div>',
+                blk,
+                h,
+                count=1,
+                flags=re.S,
+            )
+            h = h2 if n else h
         else:
-            pref = "dort.html#"
-        blk = bundle_dort(pref, DORT_SUB)
-        k = h.find('<section class="l2', h.find("<main") if "<main" in h else 0)
-        if k > 0:
-            h = h[:k] + blk + h[k:]
-        else:
-            h = h.replace("</main>", blk + "</main>", 1)
+            k = h.find('<section class="l2', h.find("<main") if "<main" in h else 0)
+            if k > 0:
+                h = h[:k] + blk + h[k:]
+            else:
+                h = h.replace("</main>", blk + "</main>", 1)
     return h
