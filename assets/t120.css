@@ -270,7 +270,7 @@ main section.l2, main section.l3, main figure, main .icm, main .mmap, main .mapx
   content-visibility:auto;
   contain-intrinsic-size:1px 720px;
 }
-.ptabwrap, #tochd, #nvdock #tocbtn.fab, #nvlaunch > summary.nvlaunch-btn{
+.ptabwrap, #nvdock #tocbtn.fab, #nvlaunch > summary.nvlaunch-btn{
   backdrop-filter:blur(8px) saturate(110%);
   -webkit-backdrop-filter:blur(8px) saturate(110%);
 }
@@ -290,3 +290,23 @@ main section.l2, main section.l3, main figure, main .icm, main .mmap, main .mapx
 .icm-fit .icm-t, a.icm-fit-t{padding:3px 2px 4px !important; gap:0 !important}
 .icm-fit .icm-t b, a.icm-fit-t b{font-size:.65rem !important}
 .icm-fit .icm-t small, a.icm-fit-t small{font-size:9px !important; line-height:1.15 !important}
+
+/* Keep the in-flow header ☰ inside the sticky tab row so it cannot cover
+   the page toolbar or lecture crumbs (t118 overlap at 360/1280/1440). */
+#ptabrow:not(.is-hair):not(:has(> .ptabwrap.is-hide)){
+  min-height:44px;
+  margin-bottom:10px;
+  align-items:center;
+  overflow:hidden;
+}
+#ptabrow:not(.is-hair) > #tochd,
+#ptabrow:not(.is-hair) #tochd{
+  align-self:center;
+  max-height:36px;
+}
+#ptabrow.is-hair ~ .pgtools,
+#ptabrow:has(> .ptabwrap.is-hide) ~ .pgtools,
+#ptabrow.is-hair ~ .lec-crumb,
+#ptabrow:has(> .ptabwrap.is-hide) ~ .lec-crumb{
+  padding-top:48px;
+}
