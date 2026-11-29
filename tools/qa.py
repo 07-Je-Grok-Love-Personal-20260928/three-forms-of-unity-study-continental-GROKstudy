@@ -237,9 +237,9 @@ JS_T118=r"""()=>{
   const root=document.documentElement;
   const prop=wide()?'--tw':'--twm';
   const prev=root.style.getPropertyValue(prop);
-  try{ window.scrollTo(0,0); }catch(e){}
+  try{ window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0; }catch(e){}
   setDrawer(false);
-  try{ window.scrollTo(0,0); }catch(e){}
+  try{ window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0; }catch(e){}
   run('closed');
   setDrawer(true);
   try{ window.scrollTo(0,0); }catch(e){}
@@ -600,6 +600,11 @@ with sync_playwright() as p:
                 h=pg.evaluate('document.documentElement.scrollHeight')
                 pg.evaluate('''async(h)=>{const f=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));for(let y=0;y<h;y+=700){window.scrollTo(0,y);await f();}}''',h)  # 单次 evaluate 内滚动，免去每步往返
                 pg.evaluate('window.scrollTo(0,0)'); pg.wait_for_timeout(200)
+                # t121: force the viewport to the true top before chrome-overlap checks
+                # (CSS scroll-behavior:smooth can leave sticky #tochd over mid-page text
+                # if the lazy scrollTo patch has not loaded yet).
+                pg.evaluate('()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;try{window.scrollTo({top:0,left:0,behavior:"auto"})}catch(e){}}')
+                pg.wait_for_timeout(50)
             ov=pg.evaluate(JS_OVER); cl=pg.evaluate(JS_CLIP); vis=pg.evaluate(JS_VIS)
             pg.evaluate("()=>{var el=document.getElementById('nvlaunch'); if(el) el.setAttribute('open','');}")
             t100=pg.evaluate(JS_T100)

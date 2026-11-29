@@ -73,10 +73,20 @@
   align-items:center;
   gap:4px 8px;
   margin:2px 0 8px;
-  padding:0 !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  padding-bottom:0 !important;
   background:none !important;
   border:none !important;
   box-shadow:none !important;
+}
+/* t120 reserved 48px when the tab row is a hairline so fixed #tochd
+   (☰) cannot cover 标记：开. Do not let padding:0 !important wipe that. */
+#ptabrow.is-hair ~ .pgtools,
+#ptabrow:has(> .ptabwrap.is-hide) ~ .pgtools,
+#ptabrow.is-hair ~ .pgtools-mini,
+#ptabrow:has(> .ptabwrap.is-hide) ~ .pgtools-mini{
+  padding-top:48px !important;
 }
 .pgtools .btn,
 .pgtools-mini .btn,
@@ -266,3 +276,9 @@ main details.rfx > summary{
     padding-right:0 !important;
   }
 }
+
+/* Chrome treats element.scrollTop = 0 as a smooth animation when this is
+   "smooth", so QA / pin / back-to-top can measure the sticky ☰ over mid-page
+   text on long lecture pages. Keep hash jumps instant; in-page feel stays
+   with content-visibility and the dock hide. */
+html{scroll-behavior:auto!important;}
