@@ -183,11 +183,14 @@ html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvlaunch > summ
 .mmap-pane[hidden]{display:none !important}
 .icm-g.icm-fit{
   display:grid !important;
-  grid-template-columns:repeat(auto-fill, minmax(3.35rem, 1fr)) !important;
-  gap:5px !important;
+  grid-template-columns:repeat(6, minmax(3.1rem, 1fr)) !important;
+  gap:4px !important;
   padding-right:var(--dock-reserve-x) !important;
   box-sizing:border-box;
   align-items:stretch;
+}
+@media(max-width:359px){
+  .icm-g.icm-fit{grid-template-columns:repeat(5, minmax(3.1rem, 1fr)) !important}
 }
 @media(min-width:720px){
   .icm-g.icm-fit{grid-template-columns:repeat(auto-fill, minmax(4.6rem, 1fr)) !important;gap:6px !important}
@@ -268,3 +271,8 @@ main section.l2, main section.l3, main figure, main .icm, main .mmap, main .mapx
     transition:none !important;
   }
 }
+
+.icm-fit .icm-t::before, a.icm-fit-t::before{font-size:13px !important; line-height:1 !important}
+.icm-fit .icm-t, a.icm-fit-t{padding:3px 2px 4px !important; gap:0 !important}
+.icm-fit .icm-t b, a.icm-fit-t b{font-size:.65rem !important}
+.icm-fit .icm-t small, a.icm-fit-t small{font-size:9px !important; line-height:1.15 !important}
