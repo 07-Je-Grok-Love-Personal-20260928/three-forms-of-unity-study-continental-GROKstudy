@@ -1,0 +1,117 @@
+/* t120: smaller, more translucent dock; reserve space so last grid cells stay clear. */
+
+:root{
+  --dock-btn: 30px;
+  --dock-gap: 6px;
+  --dock-inset: 8px;
+  --dock-reserve-x: calc(var(--dock-btn) + var(--dock-inset) + 8px + env(safe-area-inset-right, 0px));
+  --dock-reserve-y: calc((var(--dock-btn) * 2) + var(--dock-gap) + var(--dock-inset) + 16px + env(safe-area-inset-bottom, 0px));
+}
+
+#nvdock{
+  right: calc(var(--dock-inset) + env(safe-area-inset-right, 0px)) !important;
+  bottom: calc(var(--dock-inset) + env(safe-area-inset-bottom, 0px)) !important;
+  gap: var(--dock-gap) !important;
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear 0s;
+}
+
+#nvdock.is-away{
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none !important;
+  transform: translateY(calc(100% + 12px));
+  transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+}
+
+/* Keep the dock (and TOC) reachable when the user is interacting, the
+   launcher is open, or the drawer needs its close control. */
+#nvdock:hover,
+#nvdock:focus-within,
+#nvdock:has(#nvlaunch[open]),
+body.tocopen #nvdock,
+body.tocopen #nvdock.is-away{
+  opacity: 1;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+body.tocopen #nvdock.is-away{
+  pointer-events: none !important;
+}
+body.tocopen #nvdock.is-away #tocbtn{
+  pointer-events: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  #nvdock,
+  #nvdock.is-away{
+    transition: opacity .01s linear, visibility 0s linear 0s !important;
+    transform: none !important;
+  }
+}
+
+#nvdock #tocbtn.fab,
+#nvdock .nv-toc-fallback,
+#nvlaunch > summary.nvlaunch-btn{
+  width: var(--dock-btn) !important;
+  height: var(--dock-btn) !important;
+  min-height: var(--dock-btn) !important;
+  border-radius: 9px !important;
+}
+
+#nvdock #tocbtn.fab,
+#nvdock .nv-toc-fallback{
+  opacity: .48;
+  background: rgba(var(--D), .38) !important;
+  border: 1px solid rgba(var(--W), .10) !important;
+  box-shadow: 0 1px 6px rgba(0,0,0, .10) !important;
+  font-size: .95rem !important;
+}
+
+#nvlaunch > summary.nvlaunch-btn{
+  opacity: .32;
+  background: rgba(var(--D), .28);
+}
+#nvlaunch > summary.nvlaunch-btn .nv-dots{
+  gap: 4px;
+}
+#nvlaunch > summary.nvlaunch-btn .nv-dots i{
+  width: 4px;
+  height: 4px;
+}
+
+/* t117 dim-while-scrolling should not punch a hole in readability */
+#nvdock.dim #tocbtn.fab{opacity: .4}
+#nvlaunch.dim:not([open]):not(:hover):not(:focus-within) > summary.nvlaunch-btn{opacity: .26}
+
+#nvdock #tocbtn.fab:hover,
+#nvdock #tocbtn.fab:focus-visible,
+#nvdock .nv-toc-fallback:hover,
+#nvdock .nv-toc-fallback:focus-visible,
+body.tocopen #nvdock #tocbtn.fab{
+  opacity: 1;
+  background: rgba(var(--D), .82) !important;
+}
+
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvdock #tocbtn.fab,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvdock .nv-toc-fallback,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) #nvlaunch > summary.nvlaunch-btn{
+  background: rgba(255,255,255, .62);
+  color: var(--gold);
+  border-color: rgba(0,0,0, .08);
+}
+
+/* End of the page: last lines / links clear the stacked dock buttons. */
+#main{
+  padding-bottom: var(--dock-reserve-y) !important;
+}
+
+/* Grids: last column never sits under the fixed dock, at any scroll. */
+.cq-grid,
+.icm-g,
+.bct,
+.qac,
+.cq-grid.titles{
+  padding-right: var(--dock-reserve-x) !important;
+  box-sizing: border-box;
+}

@@ -392,6 +392,72 @@ JS_T119=r"""()=>{
   return {bad, warn};
 }"""
 
+JS_T120=r"""()=>{
+  const bad=[];
+  const dock=document.getElementById('nvdock');
+  if(!dock){ return {bad:['missing #nvdock']}; }
+  const vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+  function vis(el){
+    if(!el) return false;
+    const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
+    return r.width>2 && r.height>2 && cs.display!=='none' && cs.visibility!=='hidden' && +cs.opacity>=0.15 && cs.pointerEvents!=='none';
+  }
+  function hit(a,b){
+    const x=Math.max(0, Math.min(a.right,b.right)-Math.max(a.left,b.left));
+    const y=Math.max(0, Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+    return (x>3 && y>3) ? {x:Math.round(x),y:Math.round(y)} : null;
+  }
+  function rest(){
+    dock.style.transition='none';
+    dock.classList.remove('is-away','dim');
+    void dock.offsetHeight;
+  }
+  function dockBox(){
+    const parts=[];
+    dock.querySelectorAll('#tocbtn, #nvsum, .nv-toc-fallback, .nvlaunch-btn').forEach(el=>{
+      if(!vis(el)) return;
+      const r=el.getBoundingClientRect();
+      if(r.width>2&&r.height>2) parts.push(r);
+    });
+    if(!parts.length && vis(dock)) parts.push(dock.getBoundingClientRect());
+    return parts;
+  }
+  function lab(el){
+    return (el.id && ('#'+el.id)) || (el.getAttribute('href')||'').slice(0,28) || ((el.className&&String(el.className).split(/\s+/).slice(0,2).join('.'))||el.tagName);
+  }
+  const SEL='#main a, #main button, #main summary, #main [role="button"], #main [role="link"], #main .cq-cell, #main .icm-t, #main a.bt';
+  function check(tag){
+    rest();
+    const boxes=dockBox();
+    if(!boxes.length) return;
+    const hits=[];
+    document.querySelectorAll(SEL).forEach(el=>{
+      if(el.closest('#nvdock,#nvpop,#navc,#toc,#ptabrow,#ptabwrap')) return;
+      if(!vis(el)) return;
+      const br=el.getBoundingClientRect();
+      if(br.bottom<0||br.top>vh||br.right<0||br.left>vw) return;
+      for(const r of boxes){
+        const o=hit(r,br);
+        if(o){ hits.push(lab(el)+'@'+o.x+'x'+o.y); break; }
+      }
+    });
+    if(hits.length) bad.push(tag+' dock covers '+hits.slice(0,6).join(','));
+  }
+  const max=Math.max(0, (document.documentElement.scrollHeight||0) - (window.innerHeight||vh));
+  try{ window.scrollTo(0,0); }catch(e){}
+  check('top');
+  if(max>80){ try{ window.scrollTo(0, Math.round(max/2)); }catch(e){} check('mid'); }
+  if(max>40){ try{ window.scrollTo(0, max); }catch(e){} check('bot'); }
+  const grids=[...document.querySelectorAll('#main .cq-grid, #main .icm-g, #main .bct, #main .qac')].slice(0,8);
+  grids.forEach((g,i)=>{
+    try{ g.scrollIntoView({block:'end', inline:'nearest'}); }catch(e){}
+    check('grid'+i);
+  });
+  try{ window.scrollTo(0,0); }catch(e){}
+  dock.style.transition='';
+  return {bad};
+}"""
+
 res=[];fail=0
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
@@ -416,6 +482,7 @@ with sync_playwright() as p:
             t118=pg.evaluate(JS_T118) if not nojs else []
             if t118d: t118=list(t118)+['dockopen '+x for x in t118d]
             t119=pg.evaluate(JS_T119)
+            t120=pg.evaluate(JS_T120)
             bad=[]
             if ov['sw']>ov['vw']+1: bad.append(f"页面横向溢出 sw={ov['sw']} vw={ov['vw']}")
             if ov['n']: bad.append(f"元素越界 {ov['n']}: {ov['over']}")
@@ -428,6 +495,7 @@ with sync_playwright() as p:
             if t118: bad.append("t118: "+str(t118))
             if t119 and t119.get('bad'): bad.append("t119: "+str(t119['bad'][:8]))
             if t119 and t119.get('warn'): print("WARN early-break", f, w, t119['warn'][:6])
+            if t120 and t120.get('bad'): bad.append("t120: "+str(t120['bad'][:8]))
             if shots and w in (360,1280) and not nojs and not rm:
                 os.makedirs('_shots',exist_ok=True); pg.screenshot(path=f'_shots/{f[:-5]}_{w}.png',full_page=True)
             tag='FAIL' if bad else 'ok'
