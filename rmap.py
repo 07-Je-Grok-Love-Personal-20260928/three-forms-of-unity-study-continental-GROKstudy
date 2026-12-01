@@ -4,7 +4,6 @@
 地理底图数据：Natural Earth（公有领域，naturalearthdata.com），构建时从 ../ne/*.geojson 读取并裁剪简化。
 投影：等距圆柱，经度按图幅中纬度余弦修正（与旧示意图相同）。"""
 import json, math, os, html as _h
-from pathlib import Path
 # t91: real_html emits source switcher + data-rm for lazy Leaflet
 NE = os.environ.get("NE_DIR", "/workspace/ne")
 PAL = {"gold":"#e9b949","blue":"#3b8fd9","green":"#2fa36b","purple":"#8b5cf6","red":"#e0573e","orange":"#f08a24","teal":"#14a3a3","pink":"#d6457a","gray":"#7c8796"}
@@ -298,40 +297,13 @@ def new_concept(spec):
     st = ""
     if steps: st = '<ol class="msteps">' + "".join(f'<li style="--c:{PAL[c]}"><b>{_h.escape(y)}</b> {_h.escape(t)}</li>' for y, t, c in steps) + '</ol>'
     return f'<figure class="map in cmap">{concept_svg(spec)}<figcaption>{_h.escape(spec["title"])}（概念图：按经纬度投影的城市位置，不绘海岸线；编号与真实地图、下方列表一致；箭头为示意方向）</figcaption></figure>{st}'
-def cached_map(spec, folder, width, pad):
-    """Use the checked-in Natural Earth projection when source GeoJSON is absent."""
-    suffix = "-m" if pad else ""
-    filename = folder / (spec["id"] + suffix + ".svg")
-    if not filename.is_file():
-        raise FileNotFoundError(f"{filename} is missing. Set NE_DIR to build this map.")
-    project, _, _, height = proj(spec["bbox"], width)
-    vw, vh = width + 2 * pad, height + 2 * pad
-    with filename.open(encoding="utf-8") as source:
-        header = source.read(300)
-    if f'viewBox="0 0 {vw} {vh}"' not in header:
-        raise ValueError(f"{filename} differs from the current map extent. Rebuild with NE_DIR.")
-    positions = spread(spec["markers"], project, 13, 11)
-    spots = [
-        (m, ((positions[m["k"]][0]+pad)/vw*100, (positions[m["k"]][1]+pad)/vh*100))
-        for m in spec["markers"]
-    ]
-    return vw, vh, spots
-
-
 def build(spec, outdir, ver, concept_html=None):
-    folder = Path(outdir)
-    if Path(NE, "ne_50m_land.geojson").is_file():
-        svg, W, H, hs = real_svg(spec)
-        for marker in spec["markers"]:
-            marker.pop("_nolab", None)
-        svgm, Wm, Hm, hsm = real_svg(spec, 520, 16)
-        for marker in spec["markers"]:
-            marker.pop("_nolab", None)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / (spec["id"] + ".svg")).write_text(svg, encoding="utf-8")
-        (folder / (spec["id"] + "-m.svg")).write_text(svgm, encoding="utf-8")
-    else:
-        W, H, hs = cached_map(spec, folder, 1000, 0)
-        Wm, Hm, hsm = cached_map(spec, folder, 520, 24)
-    concept = concept_html if concept_html is not None else new_concept(spec)
-    return pair(spec["id"], concept, real_html(spec, W, H, hs, ver, hsm, (Wm, Hm)), spec["title"])
+    svg, W, H, hs = real_svg(spec)
+    for m in spec["markers"]: m.pop("_nolab", None)
+    svgm, Wm, Hm, hsm = real_svg(spec, 520, 16)
+    for m in spec["markers"]: m.pop("_nolab", None)
+    os.makedirs(outdir, exist_ok=True)
+    open(os.path.join(outdir, spec["id"] + ".svg"), "w").write(svg)
+    open(os.path.join(outdir, spec["id"] + "-m.svg"), "w").write(svgm)
+    c = concept_html if concept_html is not None else new_concept(spec)
+    return pair(spec["id"], c, real_html(spec, W, H, hs, ver, hsm, (Wm, Hm)), spec["title"])

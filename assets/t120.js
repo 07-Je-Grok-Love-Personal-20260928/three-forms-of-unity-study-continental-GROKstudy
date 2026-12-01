@@ -80,6 +80,35 @@
   }
 })();
 
+/* t120: memory-map tab switcher */
+(function(){
+  document.querySelectorAll('.mmap').forEach(function(root){
+    var on=root.querySelector('.mmap-tab.on, .mmap-tab[aria-selected="true"]');
+    var key=on && on.getAttribute('data-pane');
+    root.querySelectorAll('.mmap-pane').forEach(function(p){
+      var show=!key || p.getAttribute('data-pane')===key;
+      if(show) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+      p.classList.toggle('hidden', !show);
+    });
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('.mmap-tab');
+    if(!b) return;
+    var root=b.closest('.mmap'); if(!root) return;
+    var pane=b.getAttribute('data-pane');
+    root.querySelectorAll('.mmap-tab').forEach(function(x){
+      var on=x===b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on?'true':'false');
+    });
+    root.querySelectorAll('.mmap-pane').forEach(function(p){
+      var show=p.getAttribute('data-pane')===pane;
+      if(show) p.removeAttribute('hidden'); else p.setAttribute('hidden','');
+      p.classList.toggle('hidden', !show);
+    });
+  });
+})();
+
 /* t120: TOC — 1/2/3/全部, filter, move current part to top, site-page list */
 (function(){
   var d=document, toc=d.getElementById('toc');
@@ -108,27 +137,42 @@
     if(pg){var x=$('#toc .t1[data-page="'+pg+'"]'); if(x) return x}
     return $('#toc .t1');
   }
-  function applyLevel(level, persist){
-    $$('#toc .t1').forEach(function(part){
-      setOpen(part, level!=='1');
-      if(level==='1') return;
-      $$('.t2.has', part).forEach(function(group){
-        setOpen(group, level==='3'||level==='all');
-        $$('.t3.has', group).forEach(function(chapter){ setOpen(chapter, level==='all'); });
+  function applyLevel(lv, persist){
+    $$('#toc .t1').forEach(function(li){
+      if(lv==='1'){ setOpen(li, false); return; }
+      hydrateT1(li);
+      setOpen(li, true);
+      $$('.t2.has, .t2', li).forEach(function(t2){
+        var has=!!(t2.querySelector('.t3')||t2.classList.contains('has'));
+        if(lv==='2'){ setOpen(t2, false); }
+        else if(lv==='3'){ setOpen(t2, has||true); $$('.t3.has', t2).forEach(function(t3){ setOpen(t3,false); }); }
+        else { setOpen(t2, true); $$('.t3', t2).forEach(function(t3){ setOpen(t3,true); }); }
       });
     });
-    $$('.toclv [data-toclv]', toc).forEach(function(button){
-      var selected=button.getAttribute('data-toclv')===level;
-      button.setAttribute('aria-pressed', selected?'true':'false');
-      button.classList.toggle('on', selected);
+    $$('.toclv [data-toclv]', toc).forEach(function(b){
+      var on=b.getAttribute('data-toclv')===lv;
+      b.setAttribute('aria-pressed', on?'true':'false');
+      b.classList.toggle('on', on);
     });
-    if(persist){ try{localStorage.setItem('ui.toclv29', level)}catch(e){} }
+    if(persist!==false){ try{localStorage.setItem('ui.toclv', lv)}catch(e){} }
+    promote(currentT1(), false);
   }
-  function focusCurrent(){
-    var current=currentT1();
-    if(!current) return;
-    setOpen(current,true);
-    current.classList.add('is-focus');
+  function promote(t1, scrollTree){
+    if(!t1) return;
+    var list=t1.parentElement;
+    $$('#toc .t1').forEach(function(li){
+      li.classList.toggle('is-focus', li===t1);
+      if(li!==t1) setOpen(li, false);
+    });
+    hydrateT1(t1);
+    setOpen(t1, true);
+    if(list && list.firstElementChild!==t1){
+      list.insertBefore(t1, list.firstElementChild);
+    }
+    if(scrollTree!==false){
+      var body=$('.tocbody', toc) || toc;
+      try{ body.scrollTop=0; }catch(e){}
+    }
   }
   function bootChrome(){
     var head=$('.tochead', toc); if(!head) return;
@@ -170,7 +214,7 @@
         var v=(q.value||'').trim().toLowerCase();
         $$('#toc .t1').forEach(hydrateT1);
         $$('#toc .t1, #toc .t2, #toc .t3').forEach(function(li){ li.classList.remove('hidden'); });
-        if(!v){ if(level) applyLevel(level,false); else focusCurrent(); return; }
+        if(!v){ promote(currentT1(), false); return; }
         $$('#toc .t1, #toc .t2, #toc .t3').forEach(function(li){
           var a=li.querySelector(':scope > .t1r > a, :scope > a, :scope > .t2r > a, :scope > .t3r > a') || li.querySelector('a');
           var own=a && (a.textContent||'').toLowerCase().indexOf(v)>=0;
@@ -183,18 +227,40 @@
     box.addEventListener('click', function(e){
       var b=e.target.closest('[data-toclv]');
       if(!b) return;
-      level=b.getAttribute('data-toclv');
-      applyLevel(level, true);
+      applyLevel(b.getAttribute('data-toclv'), true);
     });
   }
-  var level=null;
-  try {
-    var preference=localStorage.getItem('ui.toclv29');
-    if(['1','2','3','all'].includes(preference)) level=preference;
-  } catch(e){}
   bootChrome();
-  if(level) applyLevel(level,false);
-  else focusCurrent();
+  var lv='2';
+  try{ var s=localStorage.getItem('ui.toclv'); if(s==='1'||s==='2'||s==='3'||s==='all') lv=s; }catch(e){}
+  setTimeout(function(){
+    applyLevel(lv, false);
+    promote(currentT1(), true);
+  }, 0);
+
+  toc.addEventListener('click', function(e){
+    var tg=e.target.closest('.tg, .tg2, .tg3');
+    if(tg){
+      var t1=tg.closest('.t1');
+      if(t1 && tg.classList.contains('tg') && t1.querySelector(':scope > .t1r .tg')===tg){
+        /* opening a top-level part: bring it to the top */
+        setTimeout(function(){ if(!t1.classList.contains('closed')) promote(t1, true); }, 0);
+      }
+      return;
+    }
+    var a=e.target.closest('#toc .t1r > a');
+    if(a){
+      var t1=a.closest('.t1');
+      if(t1) promote(t1, true);
+    }
+  });
+
+  var last=null;
+  var mo=new MutationObserver(function(){
+    var t=currentT1();
+    if(t && t!==last){ last=t; promote(t, false); }
+  });
+  try{ mo.observe(toc,{subtree:true,attributes:true,attributeFilter:['class']}); }catch(e){}
 })();
 
 /* t120: lazy-init heavy viz when it approaches the viewport */
