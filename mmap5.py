@@ -80,11 +80,13 @@ def _tabs(kind, names):
     return '<div class="mmap-tabs" role="tablist" aria-label="记忆地图版本">' + "".join(btns) + "</div>"
 
 
-def _panes(views):
+def _panes(views, prefix=""):
     out = []
     for i, (key, html) in enumerate(views):
         hid = "" if i == 0 else " hidden"
-        out.append(f'<div class="mmap-pane" data-pane="{key}" role="tabpanel"{hid}>{html}</div>')
+        payload = html if i == 0 else f'<template class="mmap-deferred">{html}</template>'
+        a11y = f' id="{prefix}-{key}-pane" aria-labelledby="{prefix}-{key}"' if prefix else ''
+        out.append(f'<div class="mmap-pane" data-pane="{key}" role="tabpanel"{a11y}{hid}>{payload}</div>')
     return "".join(out)
 
 

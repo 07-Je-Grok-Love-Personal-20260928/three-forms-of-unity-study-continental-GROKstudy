@@ -1,18 +1,18 @@
 # 三项联合信条 · 欧陆改革宗深读
 
-**版本标签：three-forms-of-unity-study-continental-20261129-v28-GROKstudy**（页脚版本 v20261129-28）
+**版本标签：three-forms-of-unity-study-continental-20261201-v29-GROKstudy**（页脚版本 v20261201-29）
 
 比利时信条（BC）、海德堡要理问答（HC）、多特信经（Dort）的中文多页学习站：先从整本圣经与圣约看，再逐条深读，并附比较、签署书、威斯敏斯特对照、背诵与自测。
 
 **三项联合信条与三大信经原文，以及全站中文引号引文，均逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)**（构建时由程序核对）。CCI 没有的内容，用《中国改革宗教会敬拜手册》2015 版（用户提供的 PDF）补充，逐字摘引；出处标在页末「关于本页」说明中（tools/verify_pdf.py 核对）；两者都没有的（如多特信经的序言与结语）本站不补，见“来源”页。
 
-## 当前版本链接（v28）
+## 当前版本链接（v29）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/ |
-| Netlify | https://three-forms-of-unity-study-continental-20261129-v28-grokstudy.netlify.app/ |
-| Surge | https://three-forms-of-unity-study-continental-20261129-v28-grokstudy.surge.sh/ |
+| Netlify | https://three-forms-of-unity-study-continental-20261201-v29-grokstudy.netlify.app/ |
+| Surge | https://three-forms-of-unity-study-continental-20261201-v29-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy |
 
 命名：仓库名只含主题（…-GROKstudy，以后不再改名）；Netlify / Surge 域名为“主题-日期-版本-grokstudy”（小写；t91 起后缀改回 grokstudy），每个版本一个新域名，旧域名继续在线。
@@ -25,6 +25,7 @@
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261201-29` | 2026-12-01 台北。全站模块补齐五式记忆地图，未选视图按需装入。目录的 1、2、3 级与全部展开真正独立，右下角操作改为半透明单列。新增选字标记与重温、史地四站、圣约读法、馆藏版画与短片。转载、转录及出处说明集中在页末。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261201-29 |
 | `v20261129-28` | v28 当前版本（2026-11-29 台北）：缩小并半透明右下角导航，为网格与页末预留安全区，下滚隐藏、上滚或约 1.2 秒静止后再现，目录按钮始终可及。记忆地图增为五版（一屏图块、完整标题、结构、圣约脉络、关键词谱）；海德堡 52 主日短标题完整显示、不用省略号，尽量一屏放下。目录将当前或选中的部分置顶展开，其余收至一级，并保留 1级/2级/3级/全部、筛选框与页底站点列表。启动器弹出层改为紧凑单排图标。滚动更顺（content-visibility、可视化懒加载、被动监听），390 手机对照上版 TBT 69→54、FPS 60.6、CLS 0。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261128-27 / v26 / v25 / v24 / v23 / v22 / v22a。域名 three-forms-of-unity-study-continental-20261129-v28-grokstudy。旧站 v27 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261129-28 |
 | `v20261128-27` | v27 当前版本（2026-11-28 台北）：全站问答卡片改为并排 Q/A 徽章与编号，去掉叠在正文上的「问：」「答：」（CCI 原文仍逐字节保留，不在画面上重复）。记忆地图（海德堡 52 主日、比利时 37 条、多特、儿童要理等）标题完整换行显示，不再省略号截断。段落去掉硬换行与行内页码标记（〔第 N 页〕、幻灯片页码等），来源与说明收入页末折叠的「关于本页」；页首只留一句内容导语。繁体转简体（如海报《宗教改革的五个唯独》；CCI 原文不动）。儿童要理 130 问订正笔误。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261123-26 / v25 / v24 / v23 / v22 / v22a。域名 three-forms-of-unity-study-continental-20261128-v27-grokstudy。旧站 v26 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261128-27 |
 | `v20261123-26` | v26 当前版本（2026-11-23 台北）：修正顶栏目录图标与抽屉、横向页签的重叠——☰ 纳入顶栏流式布局，抽屉打开时隐藏（抽屉自带关闭钮）；层级按钮行在最小拖拽宽度也会换行并避开 ×。几何矩阵新增抽屉开合时的铬件重叠检查。六套产品风主题与两点启动器、呼吸发丝线沿用。几何矩阵 16/16、六主题对比度 AA 0 项不及格、svg_overlap 0、verify_exact 513/0。不移动标签 v20261122-25 / v24 / v23 / v22 / v22a。域名 three-forms-of-unity-study-continental-20261123-v26-grokstudy。旧站 v25 及更早的域保留为恢复点。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261123-26 |
@@ -99,4 +100,4 @@ python3 tools/qa.py [--open] [--shots] [--nojs] [--rm]   # Playwright：5 个宽
 python3 tools/perf.py . hc.html memory.html            # 性能：TBT、CLS、长任务、滚动帧（4× CPU 降速；SPEED/TRACE 环境变量）
 ```
 
-静态站，无构建依赖；`netlify.toml` 设置了短缓存；资源链接带 `?v=` 版本号。仓库不含 CNAME、.netrc、.env 或任何密钥。
+部署为静态站。从原始资料重新构建需 Python 3.12 以上。默认复用仓库的 Natural Earth 投影；重新绘制底图需要 Shapely 和 `NE_DIR` 源数据；`netlify.toml` 设置了短缓存；资源链接带 `?v=` 版本号。仓库不含 CNAME、.netrc、.env 或任何密钥。
