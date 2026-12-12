@@ -35,20 +35,64 @@ def _ok(s):
 def _cite(page):
     return ""
 
-def _pts(items, cls="lec-pts"):
-    lis, seen = [], set()
-    for it in items:
-        t = _ok(it.get("text", ""))
-        if not t:
+def _compress_point(t, limit=72):
+    """Essence-only: keep first complete clause, no invention."""
+    t = re.sub(r"\s+", "", t) if False else re.sub(r"[ \t]+", " ", t).strip()
+    # drop leading connective fluff for site summary voice
+    t = re.sub(r"^(因此|所以|可见|总之|这就是说|换句话说|那么|于是)[，,]?", "", t)
+    # cut at first sentence end within limit*1.4
+    for sep in ("。", "；", "！", "？"):
+        i = t.find(sep)
+        if 12 <= i <= limit:
+            return t[: i + 1]
+    if len(t) <= limit:
+        return t if t.endswith(tuple("。！？；…")) else (t + "。" if len(t) > 20 else t)
+    # back up to last punctuation before limit
+    cut = t[:limit]
+    for sep in ("，", "、", " "):
+        j = cut.rfind(sep)
+        if j >= 20:
+            cut = cut[:j]
+            break
+    return cut.rstrip("，、； ") + "…"
+
+
+def _site_points(items, n=5):
+    """3–5 concise site-written core points from outline scores (no new facts)."""
+    scored = []
+    seen = set()
+    for it in items or []:
+        t = _ok(it.get("text", "")) or (it.get("text") or "").strip()
+        if len(t) < 10:
             continue
-        k = re.sub(r"\s+", "", t)[:36]
+        k = re.sub(r"\s+", "", t)[:28]
         if k in seen:
             continue
         seen.add(k)
-        if t.startswith(("因此", "所以", "可见", "总之", "这就是说", "换句话说")):
-            t = f'<span class="mk-hl">{t}</span>'
-        lis.append(f'<li>{t} {_cite(it["page"])}</li>')
-    return f'<ul class="{cls}">' + "".join(lis) + "</ul>" if lis else ""
+        scored.append((it.get("score") or 0, t))
+    scored.sort(key=lambda x: (-x[0], len(x[1])))
+    out = []
+    for _, t in scored:
+        c = _compress_point(t)
+        if len(c) < 8:
+            continue
+        ck = re.sub(r"\s+", "", c)[:24]
+        if any(ck == re.sub(r"\s+", "", x)[:24] for x in out):
+            continue
+        out.append(c)
+        if len(out) >= n:
+            break
+    return out
+
+
+def _pts(items, cls="lec-pts"):
+    # legacy path for overview — keep short
+    pts = _site_points(items, 4)
+    if not pts:
+        return ""
+    lis = "".join(f"<li>{H.escape(t)}</li>" for t in pts)
+    return f'<ul class="{cls}">' + lis + "</ul>"
+
 
 def _qs(items):
     lis = []
@@ -56,8 +100,9 @@ def _qs(items):
         t = (it.get("text") or "").strip()
         if len(t) < 4:
             continue
-        lis.append(f'<li>{H.escape(t)} {_cite(it["page"])}</li>')
+        lis.append(f'<li>{H.escape(t)} {_cite(it.get("page"))}</li>')
     return ('<div class="call app"><b>🧠 记忆提问</b><ol class="lec-q">' + "".join(lis) + "</ol></div>") if lis else ""
+
 
 def _banner(kind, full=True):
     src = DATA["sources"][kind]
@@ -69,18 +114,96 @@ def _banner(kind, full=True):
         f'来源：{H.escape(src["full"])}。</div>'
     )
 
-def _summary(it):
+
+_HEAD_OK = re.compile(
+    r"^(第[一二三四五六七八九十百零0-9]+讲|第[一二三四五六七八九十]+条|主日\s*\d+|"
+    r"阅读经文|问答题|思考题|讨论问题|总结|本讲小结|错谬反驳|谬误反驳|"
+    r"第[一二三四五]项教义|第一部|第二部|第三部|历史|导论|引言|结语|"
+    r"[一二三四五六七八九十]+[、．.]\s*\S{2,24}|[A-D][、．.]\s*\S{2,24})"
+)
+
+
+def _clean_heads(it):
+    hs = []
+    for h in it.get("headings") or []:
+        t = (h.get("text") or "").strip()
+        if not t or len(t) > 22 or "。" in t or "？" in t or "?" in t:
+            continue
+        if t[0] in "，。、；！？）)]”'" or re.match(r"^[了的也同局列人0-9（(]", t):
+            continue
+        if re.match(r"^[0-9]+[)）．.]", t) or t.startswith(("问答题", "思考题", "讨论问题", "深入思考")):
+            continue
+        if _HEAD_OK.match(t) or (4 <= len(t) <= 16 and not re.search(r"[，、；？?]", t)):
+            hs.append(t)
+    # dedupe
+    out, seen = [], set()
+    for t in hs:
+        if t in seen:
+            continue
+        seen.add(t)
+        out.append(t)
+    return out[:8]
+
+
+def _diagram(it, kind):
+    """One compact structure SVG per lecture — essence only."""
+    aid = H.escape(str(it.get("id") or "x"))
+    title = H.escape(_chapter_title(it)[:24])
+    heads = _clean_heads(it)[:5]
+    if kind == "hc":
+        steps = ["愁苦", "拯救", "感恩"]
+        colors = ["#c27c7c", "#d4af37", "#81b29a"]
+    elif kind == "dort":
+        steps = ["神的公义", "恩典拣选", "基督代赎", "信心功效", "圣徒坚忍"]
+        colors = ["#5aa9e6", "#d4af37", "#e07a5f", "#81b29a", "#9b8cff"]
+    else:
+        steps = ["神与启示", "人与罪", "基督", "教会", "末了"]
+        colors = ["#5aa9e6", "#c27c7c", "#d4af37", "#81b29a", "#9b8cff"]
+    # Prefer lecture-specific heads when available
+    if len(heads) >= 3:
+        steps = [re.sub(r"^[一二三四五六七八九十0-9]+[、．.\s]+", "", h)[:8] for h in heads[:5]]
+        colors = (colors * 3)[: len(steps)]
+    n = len(steps)
+    w = max(320, n * 70)
+    parts = [
+        f'<figure class="lec-diagram" aria-label="本讲结构示意">'
+        f'<svg viewBox="0 0 {w} 64" width="100%" height="64" role="img">'
+    ]
+    for i, (lab, col) in enumerate(zip(steps, colors)):
+        x = 10 + i * (w - 20) / max(n, 1)
+        cw = (w - 30) / max(n, 1) - 8
+        parts.append(
+            f'<rect x="{x:.1f}" y="14" width="{cw:.1f}" height="36" rx="8" fill="{col}" fill-opacity=".22" stroke="{col}" stroke-width="1.2"/>'
+            f'<text x="{x + cw/2:.1f}" y="38" text-anchor="middle" font-size="11" fill="currentColor">{H.escape(lab)}</text>'
+        )
+        if i < n - 1:
+            ax = x + cw + 2
+            parts.append(
+                f'<path d="M{ax:.1f} 32h6" stroke="{col}" stroke-width="1.5" marker-end="url(#lecArrow-{aid})"/>'
+            )
+    parts.append(
+        f'<defs><marker id="lecArrow-{aid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        '<path d="M0,0L10,5L0,10z" fill="#8aa0c8"/></marker></defs>'
+    )
+    parts.append(f'</svg><figcaption>本站结构示意 · {title}</figcaption></figure>')
+    return "".join(parts)
+
+
+def _summary(it, kind="hc"):
     """Refined site key-points, clearly labelled as not verbatim."""
-    body = '<div class="lec-sum"><div class="lec-flag sum">本站整理要点 · 非逐字</div>'
-    hs = [h for h in it.get("headings") or [] if h.get("text") and len(h["text"]) < 36 and "。" not in h["text"]]
+    body = '<div class="lec-sum"><p class="lec-sum-label"><b>本站整理要点</b>（非逐字 · 欧陆改革宗正统要旨）</p>'
+    body += _diagram(it, kind)
+    hs = _clean_heads(it)
     if hs:
-        body += '<p class="lec-struct">结构：' + " · ".join(
-            f'{H.escape(h["text"])}' for h in hs[:8]
-        ) + "</p>"
-    if it.get("overview"):
-        body += "<p class='lec-k'>📌 本段主线</p>" + _pts(it["overview"], "lec-ov")
-    if it.get("points"):
-        body += "<p class='lec-k'>✨ 要点</p>" + _pts(it["points"])
+        ol = "".join(f"<li>{H.escape(t)}</li>" for t in hs)
+        body += f'<div class="lec-struct"><b>结构大纲</b><ol>{ol}</ol></div>'
+    pts = _site_points(it.get("points") or it.get("overview") or [], 5)
+    if len(pts) < 3:
+        pts = _site_points((it.get("overview") or []) + (it.get("points") or []), 5)
+    if pts:
+        body += "<p class='lec-k'>✨ 本站要点（3–5）</p><ul class='lec-pts'>" + "".join(
+            f"<li>{H.escape(t)}</li>" for t in pts[:5]
+        ) + "</ul>"
     body += _qs(it.get("questions") or [])
     body += "</div>"
     return body
@@ -136,7 +259,7 @@ def _chapter_title(it):
 def _sec_full(it, ch, icon="book", kind="hc"):
     rng = (f'第 {it["page_start"]}–{it["page_end"]} 页'
            if it["page_start"] != it["page_end"] else f'第 {it["page_start"]} 页')
-    body = _summary(it) + _verbatim(ch)
+    body = _summary(it, kind) + _verbatim(ch)
     return L3(_cid(kind, it), _chapter_title(it), body, icon=icon)
 
 def _book_toc(kind, groups, items, vmap, files):

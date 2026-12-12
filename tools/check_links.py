@@ -15,7 +15,7 @@ for f,h in pages.items():
         if file not in pages: print('missing page',f,u); bad+=1; continue
         if frag and frag not in ids[file]: print('missing id',f,u); bad+=1
     # toc direct child of body
-    if not re.search(r'<body[^>]*>\s*<div id="prog"></div><nav id="toc"',h): print('toc not direct child',f); bad+=1
+    if not re.search(r'<body[^>]*>\s*(?:<a\b[^>]*class="[^"]*skip-main[^"]*"[^>]*>[\s\S]*?</a>\s*)?<div id="prog"></div><nav id="toc"',h): print('toc not direct child',f); bad+=1
     dup=[i for i in ids[f] if len(re.findall(r'\bid="%s"'%re.escape(i),h))>1]
     if dup: print('dup ids',f,dup[:5]); bad+=1
 print('links checked',n,'bad',bad)

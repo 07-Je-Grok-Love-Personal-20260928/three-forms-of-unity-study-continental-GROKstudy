@@ -1,0 +1,196 @@
+/* t125: scripture popup, tap targets, table stack, map fit, dock safe, a11y */
+.vref, span.rf1.vref, span.rf1[data-t125v]{
+  cursor:pointer; text-decoration:underline dotted;
+  text-underline-offset:2px;
+  /* enlarge hit area without bulky visuals */
+  padding:6px 4px; margin:-6px -4px;
+  line-height:1.6;
+  position:relative;
+}
+.vref:focus-visible, span.rf1[data-t125v]:focus-visible{
+  outline:2px solid var(--gold2,#d4af37); outline-offset:2px; border-radius:6px;
+}
+.vp-pop{
+  position:fixed; z-index:12000; max-width:min(420px,92vw); max-height:min(70vh,560px);
+  overflow:auto; padding:12px 14px; border-radius:14px;
+  background:color-mix(in srgb,#0e1630 92%, #1a2744);
+  color:#e8eefc; border:1px solid color-mix(in srgb,#d4af37 45%, transparent);
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);
+}
+.vp-pop.vp-drawer{
+  left:0!important; right:0; bottom:0; top:auto!important; max-width:none;
+  max-height:55vh; border-radius:16px 16px 0 0;
+}
+.vp-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.vp-hd b{font-size:.85rem;letter-spacing:.04em;color:#f0d78c}
+.vp-x{border:0;background:transparent;color:#c9d4ef;font-size:1.1rem;padding:8px 10px;min-width:44px;min-height:44px;cursor:pointer}
+.vp-t{font-size:.95rem;margin:0 0 6px;color:#f3e2a8}
+.vpv{display:block;margin:0 0 .35em;line-height:1.65;font-size:.92rem}
+.vpv sup{color:#d4af37;margin-right:.25em;font-weight:700}
+.vpx{font-size:.82rem;opacity:.85}
+.vp-ft{margin-top:8px;opacity:.7;font-size:.75rem}
+
+/* table cards on phone */
+@media (max-width:700px){
+  table.t125-stack, table.t125-stack thead{ /* keep thead for a11y but hide visually */ }
+  table.t125-stack thead{ display:none!important; }
+  table.t125-stack, table.t125-stack tbody, table.t125-stack tr, table.t125-stack td{
+    display:block; width:100%!important; max-width:100%!important;
+  }
+  table.t125-stack tr{
+    margin:0 0 10px; padding:10px 12px; border-radius:12px;
+    border:1px solid color-mix(in srgb, var(--line,#3a4666) 80%, transparent);
+    background:color-mix(in srgb, var(--card,#121a30) 88%, transparent);
+  }
+  table.t125-stack td{
+    display:flex; gap:8px; padding:4px 0; border:0!important;
+    white-space:normal!important; overflow:visible!important;
+  }
+  table.t125-stack td::before{
+    content:attr(data-th); flex:0 0 38%; max-width:42%;
+    font-size:.72rem; font-weight:700; color:var(--gold2,#d4af37); opacity:.95;
+  }
+  table.t125-stack td > *{flex:1; min-width:0}
+  /* prevent page-level horizontal scroll from wide tables */
+  .scrollx, .tablewrap, .tw, .tbl-wrap{overflow-x:visible!important; max-width:100%}
+}
+
+/* maps fit */
+figure.map, figure.cmap, figure.rmap, .map{
+  max-width:100%; overflow:hidden;
+}
+figure.map svg, figure.cmap svg, .map svg, figure.rmap img,
+main .mapx svg, main .rmap svg, main .cchart svg, main .cscroll svg{
+  max-width:100%!important; width:100%!important; height:auto!important; min-width:0!important;
+}
+figure.map.map-zoom, figure.cmap.map-zoom{
+  overflow:auto; -webkit-overflow-scrolling:touch;
+}
+figure.map.map-zoom svg, figure.cmap.map-zoom svg{
+  max-width:none; width:760px;
+}
+.map-fit-tog{
+  margin-top:6px; min-height:36px; padding:6px 12px; font-size:.8rem;
+}
+
+/* tap targets: memory checkboxes etc */
+input[type=checkbox]{
+  width:1.15rem; height:1.15rem;
+  transform:scale(1.25); transform-origin:left center;
+  margin-right:.45rem;
+}
+.mmap input[type=checkbox], .mem input[type=checkbox]{
+  min-width:20px; min-height:20px;
+  padding:10px; margin:-8px 4px -8px -8px;
+}
+
+/* dock safe area — keep content clear of floating dock */
+main{ padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)); }
+.foot{ padding-bottom:calc(24px + env(safe-area-inset-bottom,0px)); }
+
+/* skip link */
+.skip-main{
+  position:absolute; left:8px; top:8px; z-index:13000;
+  padding:8px 12px; border-radius:8px;
+  background:#d4af37; color:#0a1230; font-weight:700;
+  transform:translateY(-120%); transition:transform .15s ease;
+}
+.skip-main:focus, .skip-main:focus-visible{ transform:translateY(0); outline:2px solid #fff; }
+
+/* one-line short questions: only compact chip/qrow, never long HC titles */
+.qrow .q, p.qshort, .qline, .chip-q{
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+@media (max-width:400px){
+  .qrow .q, .chip-q{ font-size:clamp(.78rem, 2.9vw, .95rem); }
+}
+/* do not force nowrap on .qq / H4.qh — those are full questions */
+h4.qh, h4.qq, .qh, .qq{ white-space:normal; overflow:visible; text-overflow:unset; }
+
+/* donut legend: keep items on one row with wrap at item boundary */
+.donut-leg, .ring-leg, .legend-donut, .dleg{
+  display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center;
+}
+.donut-leg span, .ring-leg span, .dleg span{ white-space:nowrap; }
+
+/* collapsed 参考站 */
+details.refx-gate > summary{
+  cursor:pointer; font-weight:700; padding:8px 10px; border-radius:10px;
+  background:color-mix(in srgb, var(--card,#121a30) 80%, transparent);
+}
+
+/* discussion */
+.disc-q{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--line,#3a4666) 70%,transparent)}
+.dq{margin:0 0 6px;font-weight:650;line-height:1.55}
+.dq-n{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#d4af37,#c9a227);color:#0a1230;font-size:.72rem;font-weight:800}
+.dq-ans{margin-top:4px}
+.dq-ans summary{cursor:pointer;font-size:.85rem;color:var(--gold2,#d4af37)}
+.lec-diagram{margin:8px 0 12px;max-width:100%}
+.lec-diagram figcaption{font-size:.75rem;opacity:.8;margin-top:4px}
+.lec-struct{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--card,#121a30) 85%,transparent)}
+.lec-struct ol{margin:6px 0 0 1.1em;padding:0}
+.mmap .tile, .mmap5 .tile, .icm .t, .mmap .lab{font-size:10px!important;line-height:1.15}
+.dleg, .donut + .dleg, .legend-donut{display:flex;flex-wrap:wrap;gap:6px 14px}
+.dleg > *, .legend-donut > *{white-space:nowrap}
+
+/* QA-safe: clip concept SVG to phone width without off-screen nodes */
+@media (max-width:700px){
+  figure.map, figure.cmap, .mapx .mx-c, .rmap .rm-in{ overflow:hidden; max-width:100%; }
+  figure.map svg, figure.cmap svg, .map svg{ max-width:100%!important; width:100%!important; height:auto!important; }
+}
+
+/* t125b: CSS-only phone table cards + svg clamp (works without JS) */
+@media (max-width:700px){
+  main table:not(.no-stack):not(.wk){
+    display:block; width:100%!important;
+  }
+  main table:not(.no-stack):not(.wk) thead{
+    display:none!important;
+  }
+  main table:not(.no-stack):not(.wk) tbody,
+  main table:not(.no-stack):not(.wk) tr,
+  main table:not(.no-stack):not(.wk) td,
+  main table:not(.no-stack):not(.wk) th{
+    display:block; width:100%!important; max-width:100%!important;
+    box-sizing:border-box;
+  }
+  main table:not(.no-stack):not(.wk) tr{
+    margin:0 0 10px; padding:10px 12px; border-radius:12px;
+    border:1px solid color-mix(in srgb, var(--line,#3a4666) 80%, transparent);
+  }
+  main table:not(.no-stack):not(.wk) td,
+  main table:not(.no-stack):not(.wk) th{
+    white-space:normal!important; overflow:visible!important;
+    padding:4px 0; border:0!important;
+  }
+  main figure.map svg,
+  main figure.cmap svg,
+  main .map svg,
+  main .mapx svg,
+  main .rmap svg,
+  main .cchart svg,
+  main .cscroll svg{
+    max-width:100%!important; width:100%!important; height:auto!important; min-width:0!important;
+  }
+  main figure.map, main figure.cmap, main .mapx, main .mapx .mx-c, main .rmap, main .rmap .rm-in{
+    overflow:hidden!important; max-width:100%!important;
+  }
+}
+
+/* t125c: kill styles.css phone min-width:760/940 on maps & charts — fit viewport */
+@media (max-width:700px){
+  main figure.map, main figure.cmap, main .map, main .mapx, main .mapx .mx-c, main .rmap, main .rmap .rm-in{
+    overflow:hidden!important; max-width:100%!important;
+  }
+  main figure.map svg, main figure.cmap svg, main .map svg,
+  main .mapx svg, main .rmap svg, main .cchart svg, main .cscroll svg, main .tulipf svg{
+    min-width:0!important; max-width:100%!important; width:100%!important; height:auto!important;
+  }
+  main .cscroll{ overflow-x:hidden!important; }
+}
+
+/* t125d: closed-desktop — vertical #tocx tab below fixed ☰, no overlap */
+@media (min-width:1100px){
+  body.tochide #tocx{ top: max(96px, calc(8px + 36px + 52px)) !important; }
+}
