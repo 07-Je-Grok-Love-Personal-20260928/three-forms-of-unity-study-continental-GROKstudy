@@ -63,11 +63,46 @@ def collapse_cjk_spaces(s: str) -> str:
     return re.sub(r"(?:[\u4e00-\u9fff] ){3,}[\u4e00-\u9fff]",
                   lambda m: m.group(0).replace(" ", ""), s)
 
+
+# t126: ignore mid-sentence margin scripture refs when comparing coverage
+_MID_BOOK = (
+    "约翰壹书|约翰贰书|约翰叁书|约翰一书|约翰二书|约翰三书|约翰福音|马太福音|马可福音|路加福音|"
+    "使徒行传|罗马书|哥林多前书|哥林多后书|加拉太书|以弗所书|腓立比书|歌罗西书|"
+    "帖撒罗尼迦前书|帖撒罗尼迦后书|提摩太前书|提摩太后书|提多书|腓利门书|希伯来书|雅各书|"
+    "彼得前书|彼得后书|犹大书|启示录|创世记|出埃及记|利未记|民数记|申命记|约书亚记|士师记|"
+    "路得记|撒母耳记上|撒母耳记下|列王纪上|列王纪下|历代志上|历代志下|以斯拉记|尼希米记|"
+    "以斯帖记|约伯记|诗篇|箴言|传道书|雅歌|以赛亚书|耶利米书|耶利米哀歌|以西结书|但以理书|"
+    "何西阿书|约珥书|阿摩司书|俄巴底亚书|约拿书|弥迦书|那鸿书|哈巴谷书|西番雅书|哈该书|"
+    "撒迦利亚书|玛拉基书"
+)
+_MID_REF_RX = re.compile(
+    rf"([一-鿿])(?:{_MID_BOOK})\s*\d+\s*[:：]\s*\d+(?:\s*[，,、－\-]\s*\d+)*\s*([一-鿿])"
+)
+
+def strip_mid_scripture_refs(s: str) -> str:
+    return _MID_REF_RX.sub(r"\1\2", s)
+
+
+def apply_ocr_repairs(s: str) -> str:
+    """Apply known two-column OCR repairs (compact CJK) so coverage tracks intentional fixes."""
+    import json
+    path = Path("/workspace/qa90/t126_ocr_repairs.json")
+    if not path.exists():
+        return s
+    repairs = json.loads(path.read_text(encoding="utf-8")).get("repairs") or []
+    repairs.sort(key=lambda x: len(x[0]), reverse=True)
+    for bad, good in repairs:
+        if bad and bad in s and bad != good:
+            s = s.replace(bad, good)
+    return s
+
 def _compact(s: str) -> str:
+    # OCR repairs applied after mid-ref strip in callers via apply_ocr_repairs
     s = s.replace("\ufeff", "").replace("\u000c", "\n").replace("\uf0b7", "·")
     s = collapse_cjk_spaces(s)
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"〔\d+〕", "", s)
+    s = strip_mid_scripture_refs(s)
     return s
 
 def running_headers(book: str) -> list[str]:

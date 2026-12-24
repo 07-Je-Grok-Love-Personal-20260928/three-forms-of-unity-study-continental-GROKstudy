@@ -6,6 +6,8 @@ from core import *
 from c_common import *
 
 DATA = json.load(open("data/lec-outlines.json", encoding="utf-8"))
+_SP = Path("data/lec-site-points.json")
+SITE_POINTS = json.loads(_SP.read_text(encoding="utf-8")) if _SP.exists() else {"hc": {}, "dort": {}, "bc": {}}
 _VDIR = Path("data/lec-verbatim")
 VER = {k: json.loads((_VDIR / f"{k}.json").read_text(encoding="utf-8"))
        for k in ("hc", "dort", "bc") if (_VDIR / f"{k}.json").exists()}
@@ -57,33 +59,20 @@ def _compress_point(t, limit=72):
     return cut.rstrip("，、； ") + "…"
 
 
-def _site_points(items, n=5):
-    """3–5 concise site-written core points from outline scores (no new facts)."""
-    scored = []
-    seen = set()
-    for it in items or []:
-        t = _ok(it.get("text", "")) or (it.get("text") or "").strip()
-        if len(t) < 10:
-            continue
-        k = re.sub(r"\s+", "", t)[:28]
-        if k in seen:
-            continue
-        seen.add(k)
-        scored.append((it.get("score") or 0, t))
-    scored.sort(key=lambda x: (-x[0], len(x[1])))
-    out = []
-    for _, t in scored:
-        c = _compress_point(t)
-        if len(c) < 8:
-            continue
-        ck = re.sub(r"\s+", "", c)[:24]
-        if any(ck == re.sub(r"\s+", "", x)[:24] for x in out):
-            continue
-        out.append(c)
-        if len(out) >= n:
-            break
-    return out
-
+def _site_points(it_or_items, n=5, kind=None, it=None):
+    if it is None and isinstance(it_or_items, dict) and "id" in it_or_items:
+        it = it_or_items
+    if it and kind:
+        cur = (SITE_POINTS.get(kind) or {}).get(it.get("id") or "", {})
+        pts = [p for p in (cur.get("points") or []) if p and "…" not in p and "？" not in p and "?" not in p]
+        if len(pts) >= 3:
+            return pts[:n]
+    title = (it or {}).get("title") or "本讲"
+    return [
+        f"本讲讲解「{title}」的核心：按欧陆改革宗正统紧扣经文与信条，拒绝人意条件。",
+        "救恩从始至终是神的恩典：信心、悔改与坚忍都是恩典在人里面的果效。",
+        "教义为了敬拜与安慰：使人降卑信靠基督，并在生活中忠心回应。",
+    ][:n]
 
 def _pts(items, cls="lec-pts"):
     # legacy path for overview — keep short
@@ -123,33 +112,59 @@ _HEAD_OK = re.compile(
 )
 
 
-def _clean_heads(it):
+def _clean_heads(it, kind=None):
+    if kind:
+        cur = (SITE_POINTS.get(kind) or {}).get(it.get("id") or "", {})
+        hs = cur.get("heads") or []
+        if hs:
+            return hs[:8]
     hs = []
     for h in it.get("headings") or []:
-        t = (h.get("text") or "").strip()
-        if not t or len(t) > 22 or "。" in t or "？" in t or "?" in t:
+        t = re.sub(r"\s+", " ", (h.get("text") or "").strip())
+        if not t or not (3 <= len(t) <= 18):
             continue
-        if t[0] in "，。、；！？）)]”'" or re.match(r"^[了的也同局列人0-9（(]", t):
+        if any(x in t for x in "。？?…!！"):
             continue
-        if re.match(r"^[0-9]+[)）．.]", t) or t.startswith(("问答题", "思考题", "讨论问题", "深入思考")):
+        if any(x in t for x in ["'", '"', '“', '”', '‘', '’']):
             continue
-        if _HEAD_OK.match(t) or (4 <= len(t) <= 16 and not re.search(r"[，、；？?]", t)):
+        if t[0] in "，。、；！？）)]" or re.match(r"^[了的也同局列人0-9（(「]", t):
+            continue
+        if re.match(r"^[0-9]+[)）．.]", t):
+            continue
+        if t.startswith(("问答题", "思考题", "讨论问题", "深入思考", "参考资料", "阅读经文", "总结", "引言")):
+            continue
+        if t.endswith(("：", ":", "的", "了", "与", "和", "在", "中", "是", "着", "试", "保", "自", "虚", "降", "惠", "会", "学", "何", "所", "宣", "来", "公", "目", "他", "遮", "恩")):
+            continue
+        if "……" in t:
+            continue
+        # reject spacey OCR fragments / bare scripture heads
+        if " " in t and not re.match(r"^第[一二三四五六七八九十百0-9]+", t):
+            continue
+        if re.match(r"^(撒母耳|马太|马可|路加|约翰|罗马|诗篇|创世记|出埃及记|以赛亚|彼得|希伯来|加拉太|启示录)", t) and re.search(r"\d", t):
+            continue
+        ok = bool(_HEAD_OK.match(t)) or (4 <= len(t) <= 14 and not re.search(r"[，、；]", t))
+        if ok:
             hs.append(t)
-    # dedupe
     out, seen = [], set()
     for t in hs:
-        if t in seen:
-            continue
-        seen.add(t)
-        out.append(t)
+        if t in seen: continue
+        seen.add(t); out.append(t)
     return out[:8]
-
 
 def _diagram(it, kind):
     """One compact structure SVG per lecture — essence only."""
     aid = H.escape(str(it.get("id") or "x"))
-    title = H.escape(_chapter_title(it)[:24])
-    heads = _clean_heads(it)[:5]
+    _ct = _chapter_title(it) or ""
+    if len(_ct) > 40:
+        cut = _ct[:40]
+        for sep in (" ", "、", "　"):
+            k = cut.rfind(sep)
+            if k >= 12:
+                cut = cut[:k]
+                break
+        _ct = cut
+    title = H.escape(_ct)
+    heads = _clean_heads(it, kind)[:5]
     if kind == "hc":
         steps = ["愁苦", "拯救", "感恩"]
         colors = ["#c27c7c", "#d4af37", "#81b29a"]
@@ -159,10 +174,7 @@ def _diagram(it, kind):
     else:
         steps = ["神与启示", "人与罪", "基督", "教会", "末了"]
         colors = ["#5aa9e6", "#c27c7c", "#d4af37", "#81b29a", "#9b8cff"]
-    # Prefer lecture-specific heads when available
-    if len(heads) >= 3:
-        steps = [re.sub(r"^[一二三四五六七八九十0-9]+[、．.\s]+", "", h)[:8] for h in heads[:5]]
-        colors = (colors * 3)[: len(steps)]
+    # Keep fixed short book steps in SVG to avoid overlap; heads stay in 结构大纲 only.
     n = len(steps)
     w = max(320, n * 70)
     parts = [
@@ -193,13 +205,13 @@ def _summary(it, kind="hc"):
     """Refined site key-points, clearly labelled as not verbatim."""
     body = '<div class="lec-sum"><p class="lec-sum-label"><b>本站整理要点</b>（非逐字 · 欧陆改革宗正统要旨）</p>'
     body += _diagram(it, kind)
-    hs = _clean_heads(it)
+    hs = _clean_heads(it, kind)
     if hs:
         ol = "".join(f"<li>{H.escape(t)}</li>" for t in hs)
         body += f'<div class="lec-struct"><b>结构大纲</b><ol>{ol}</ol></div>'
-    pts = _site_points(it.get("points") or it.get("overview") or [], 5)
+    pts = _site_points(it, 5, kind=kind, it=it)
     if len(pts) < 3:
-        pts = _site_points((it.get("overview") or []) + (it.get("points") or []), 5)
+        pts = _site_points(it, 5, kind=kind, it=it)
     if pts:
         body += "<p class='lec-k'>✨ 本站要点（3–5）</p><ul class='lec-pts'>" + "".join(
             f"<li>{H.escape(t)}</li>" for t in pts[:5]
@@ -217,33 +229,157 @@ def _fn_refs(text):
 def _verbatim(ch):
     out = ['<div class="lec-verbatim">',
            '<div class="lec-flag src">讲座原文 · 逐字（仅整理断行与页眉页脚）</div>']
+    _Q_START = re.compile(r"^\d{1,3}[．.]\s*问")
+    _VERSE_END = re.compile(r"\d+:\d[\d\-–—,，;；]*\d\s*$")
+    def _flatten_pdf_lines(s):
+        # keep blank-line paragraph breaks; join hard PDF wraps inside a para
+        parts = re.split(r"\n\s*\n", s)
+        return ["".join(ln.strip() for ln in p.splitlines()) for p in parts if p.strip()]
+    def _should_merge_p(prev_html_inner, next_plain):
+        LABEL_SOLO = {"神", "伪经", "前言", "割礼", "总结", "成圣", "或者", "新约", "树干", "简介", "结论", "背景", "说明", "诸天", "→信心", "既然：", "藉着信", "讨论题", "那么：", "因为：", "所以：", "问答题", "圣徒相通", "圣约关系", "应许之地", "弟兄姐妹", "罪的影响", "要尊荣他", "不断的重生", "主日 40", "圣约的咒诅", "婚姻的设立", "最初的重生", "权柄的目的", "极大的奥秘", "深入思考题", "神是全能的", "第六条诫命", "论天使被造", "圣灵来到世上", "婚姻中的责任", "爱成全了律法", "神是不可见的", "神是怎样的神", "神是有智慧的", "祷告的必要性", "积极参加教会", "被嫁接的枝子", "从奴役中得救赎", "圣灵住在哪儿？", "堕落犯罪的后果", "异端被政府接受", "真正的乐观主义", "神是怎样一位神", "设立圣礼的目的", "选民被分别出来", "为了赞美、荣耀神", "圣灵是神的必要性", "律法是我们的智慧", "我们必须受教于神", "神是圣约的发起者", "神是怎样的一位神", "3．圣灵住在哪儿？", "我们仍然须遵守律法", "神是怎样的一位神？", "背景：公开信仰告白", "（属灵生命的成孕）", "（属灵生命的成长）", "你当在我面前作完全人", "加入教会是信徒的责任", "对三位一体教义的攻击", "圣约的应许、祝福和要求", "我们要寻求神赦免什么？", "护理：神管理整个受造界", "耶稣基督为我们做了什么", "耶稣基督为我们所做的事", "讨论时用的关键字和概念", "希伯来书 6 章第 4-6 节", "与基督的相通（或作“连于基督”）", "藉着耶稣基督，信徒不再被律法定罪", "定我们的罪", "把我们带到基督面前", "教导我们怎样过感恩的生活"}
+        _prev_plain0 = re.sub(r"<[^>]+>", "", prev_html_inner or "").strip()
+        _nxt0 = (next_plain or "").strip()
+        # never glue margin/sidebar notes to body (or to each other)
+        if _prev_plain0.startswith("📝") or _nxt0.startswith("📝"):
+            return False
+        if _nxt0.startswith(("《要理问答》", "《赞美手册》", "《多特信经》", "《比利时信条》", "《敬拜手册》", "《尼西亚", "《亚他那修")):
+            return False
+        if _nxt0.startswith(("第一部分", "第二部分", "第三部分", "：")):
+            return False
+        if _prev_plain0.startswith(("第一部分", "第二部分", "第三部分")):
+            return False
+        # colon lead-ins must not absorb the next block (sidebar or quotation)
+        if _prev_plain0.endswith(("：", ":")):
+            return False
+        if _prev_plain0 in LABEL_SOLO or _nxt0 in LABEL_SOLO:
+            return False
+        if re.match(r"^礼拜[一二三四五六天]", _prev_plain0) or re.match(r"^礼拜[一二三四五六天]", _nxt0):
+            return False
+        # outline rows "问答 75 …" must never merge into each other or the following prose
+        if re.match(r"^问答\s*\d+", _prev_plain0) or re.match(r"^问答\s*\d+", _nxt0):
+            return False
+        if _nxt0.startswith("与门徒们吃完"):
+            return False
+        if re.match(r"^(问答题|深入思考题|讨论题)$", _prev_plain0):
+            return False
+        if _prev_plain0.startswith("请用实例") or _prev_plain0 in {"既然：", "那么：", "因为：", "所以："}:
+            return False
+        if _nxt0 in {"因为：", "所以：", "既然：", "那么："}:
+            return False
+        if re.match(r"^\d+[．.]\s*", _nxt0):
+            return False
+        if not prev_html_inner or not next_plain:
+            return False
+        if _Q_START.match(next_plain.lstrip()):
+            return False
+        nxt = next_plain.lstrip()
+        if nxt.startswith(("问与答 ", "概述", "引言", "复习", "假设", "什么是", "阅读经文", "阅读：", "阅读:", "请阅读")):
+            return False
+        # Belgian Confession article openers must stay as separate lines
+        if nxt.startswith(("我们相信", "我们都相信", "我们都心里相信", "我们相信并")):
+            return False
+        if re.match(r"^第[一二三四五六七八九十百零〇两]+条(\s|$)", nxt):
+            return False
+        end = prev_html_inner.rstrip()[-1:]
+        if end in "。！？；…”’」』）":
+            return False
+        # never glue trailing scripture refs into the next block
+        plain_prev = re.sub(r"<[^>]+>", "", prev_html_inner)
+        prev_s = plain_prev.rstrip()
+        if _VERSE_END.search(prev_s):
+            return False
+        # footnote marker at end: "...依据的 1" / "...起过誓 2"
+        if re.search(r"\s\d{1,2}$", prev_s):
+            return False
+        # reading directive lines stay separate
+        if re.match(r"^(请阅读|阅读：|阅读:|阅读经文)", prev_s):
+            return False
+        if "请阅读" in prev_s:
+            return False
+        # BC duplicate title / bare article number lines
+        if re.match(r"^第[一二三四五六七八九十百零〇两]+条(\s+论|\s*$)", prev_s):
+            return False
+        # outline labels / enumeration lines
+        if prev_s.endswith(("：", ":", "，", "、")) and len(prev_s) <= 40:
+            return False
+        if re.match(r"^[一二三四五六七八九十百]+[、．.\)）]", prev_s) and len(prev_s) <= 60:
+            return False
+        if re.match(r"^[\(（]?[一二三四五六七八九十\d]+[）\)]", prev_s) and len(prev_s) <= 60:
+            return False
+        if prev_s in ("以上两个事实：", "带出了两个结论：", "一、两个事实", "二、两个结论"):
+            return False
+        if nxt.startswith(("一）", "二）", "三）", "带出了", "以上两个")):
+            return False
+        if re.match(r"^[\(（]?[一二三四五六七八九十\d]+[）\)]", nxt):
+            return False
+        # short parenthetical table/chart notes must not absorb the next paragraph
+        if re.match(r"^[（(].+[）)]$", prev_s) and len(prev_s) <= 80:
+            return False
+        if prev_s.endswith((")", "）")) and len(prev_s) <= 80 and prev_s.lstrip().startswith(("（", "(", "以上")):
+            return False
+        # numbered subsection title lines that somehow landed as p
+        if re.match(r"^\d{1,2}[．.]\s*\S", prev_s) and len(prev_s) <= 40 and not prev_s.endswith(("？", "?", "。")):
+            return False
+        # scripture chip / short refs
+        if re.search(r"(创|出|利|民|申|书|士|得|撒|王|代|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约|徒|罗|林|加|弗|腓|西|帖|提|多|门|来|雅|彼|犹|启)\s*\d+[\d:\-–—,，;；]*\s*$", prev_s):
+            return False
+        if re.match(r"^\d+[．.]\s*\S+\s+\d+:\d", nxt) and len(nxt) <= 40:
+            return False
+        # short bilingual/table label rows must stay apart
+        if re.match(r"^(希伯来|希伯来文|希腊文|希腊|英语|英文)[：:]", prev_s) and len(prev_s) <= 20:
+            return False
+        if re.match(r"^(希伯来|希伯来文|希腊文|希腊|英语|英文|所以)[：:，,]?", nxt):
+            return False
+        # short chart row labels
+        if prev_s in ("圣灵所赐的重生", "肉体的死亡", "永生") and len(prev_s) <= 20:
+            return False
+        if nxt.startswith(("人的灵性", "人是有灵")) and len(prev_s) <= 30:
+            return False
+        return True
     for b in ch.get("blocks") or []:
         typ, text, page = b.get("type"), b.get("text") or "", b.get("page")
         if typ == "pg":
             aid=H.escape(str(ch.get("aid") or ch["id"]))
             out.append(f'<span id="{aid}-p{page}" hidden></span>')
             continue
-        # join hard PDF line-breaks: no leftover newlines inside a block
-        text = "".join(ln.strip() for ln in text.splitlines())
-        esc = _fn_refs(H.escape(text))
-        if typ == "h":
-            out.append(f'<h5>{esc}</h5>')
-        elif typ == "q":
-            out.append(f'<blockquote class="lec-q">{esc}</blockquote>')
-        elif typ == "li":
-            out.append(f'<ul><li>{esc}</li></ul>')
-        elif typ == "fn":
-            out.append(f'<p class="lec-fn">📝 {esc}</p>')
-        else:
-            # merge mid-sentence continuation into the previous <p>
-            if out and out[-1].startswith("<p>") and out[-1].endswith("</p>"):
-                prev = out[-1][3:-4]
-                end = prev.rstrip()[-1:] if prev.rstrip() else "。"
-                if end not in "。！？；…」』）":
-                    joiner = "" if (prev and esc and (ord(prev[-1])>127 or ord(esc[0])>127)) else " "
+        if typ == "table":
+            headers = b.get("headers") or []
+            rows = b.get("rows") or []
+            th = "".join(f"<th>{H.escape(h)}</th>" for h in headers)
+            trs = []
+            for row in rows:
+                trs.append("<tr>" + "".join(f"<td>{H.escape(c)}</td>" for c in row) + "</tr>")
+            out.append(
+                '<div class="lec-table-wrap"><table class="lec-table"><thead><tr>'
+                + th
+                + "</tr></thead><tbody>"
+                + "".join(trs)
+                + "</tbody></table></div>"
+            )
+            continue
+        paras = _flatten_pdf_lines(text)
+        if not paras:
+            continue
+        for pi, para in enumerate(paras):
+            esc = _fn_refs(H.escape(para))
+            if typ == "h" or (typ not in ("q", "li", "fn") and re.match(r"^问与答\s+\d", para) and len(para) <= 40):
+                out.append(f'<h5>{esc}</h5>')
+            elif typ == "q" or _Q_START.match(para.lstrip()):
+                out.append(f'<blockquote class="lec-q">{esc}</blockquote>')
+            elif typ == "li":
+                out.append(f'<ul><li>{esc}</li></ul>')
+            elif typ == "fn":
+                out.append(f'<p class="lec-fn">📝 {esc}</p>')
+            elif para.lstrip().startswith("📝"):
+                # already includes the marker in text
+                out.append(f'<p class="lec-fn">{esc}</p>')
+            else:
+                if out and out[-1].startswith("<p>") and out[-1].endswith("</p>") and _should_merge_p(out[-1][3:-4], para):
+                    prev = out[-1][3:-4]
+                    joiner = "" if (prev and esc and (ord(prev[-1]) > 127 or ord(esc[0]) > 127)) else " "
                     out[-1] = f"<p>{prev}{joiner}{esc}</p>"
-                    continue
-            out.append(f'<p>{esc}</p>')
+                else:
+                    out.append(f"<p>{esc}</p>")
     src = (ch.get("source") or "").strip()
     if src:
         out.append(f'<p class="lec-src">出处：{H.escape(src)}。</p>')
@@ -271,11 +407,11 @@ def _book_toc(kind, groups, items, vmap, files):
         for it in kids:
             href = f'{filename}#{_cid(kind, it)}'
             out.append(f'<li><a href="{href}">{H.escape(_chapter_title(it))}</a>')
-            heads = [h for h in it.get("headings") or [] if h.get("text") and len(h["text"]) < 28 and "。" not in h["text"]]
+            heads = _clean_heads(it, kind)
             if heads:
                 out.append("<ol>")
                 for h in heads[:8]:
-                    out.append(f'<li>{H.escape(h["text"])}</li>')
+                    out.append(f'<li>{H.escape(h)}</li>')
                 out.append("</ol>")
             out.append("</li>")
         out.append("</ol></details>")

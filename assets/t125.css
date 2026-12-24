@@ -41,7 +41,7 @@
   table.t125-stack tr{
     margin:0 0 10px; padding:10px 12px; border-radius:12px;
     border:1px solid color-mix(in srgb, var(--line,#3a4666) 80%, transparent);
-    background:color-mix(in srgb, var(--card,#121a30) 88%, transparent);
+    background:color-mix(in srgb, var(--pnl,var(--card,#121a30)) 88%, transparent);
   }
   table.t125-stack td{
     display:flex; gap:8px; padding:4px 0; border:0!important;
@@ -117,7 +117,7 @@ h4.qh, h4.qq, .qh, .qq{ white-space:normal; overflow:visible; text-overflow:unse
 /* collapsed 参考站 */
 details.refx-gate > summary{
   cursor:pointer; font-weight:700; padding:8px 10px; border-radius:10px;
-  background:color-mix(in srgb, var(--card,#121a30) 80%, transparent);
+  background:color-mix(in srgb, var(--pnl,var(--card,#121a30)) 80%, transparent);
 }
 
 /* discussion */
@@ -128,7 +128,7 @@ details.refx-gate > summary{
 .dq-ans summary{cursor:pointer;font-size:.85rem;color:var(--gold2,#d4af37)}
 .lec-diagram{margin:8px 0 12px;max-width:100%}
 .lec-diagram figcaption{font-size:.75rem;opacity:.8;margin-top:4px}
-.lec-struct{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--card,#121a30) 85%,transparent)}
+.lec-struct{margin:8px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--pnl,var(--card,#121a30)) 85%,transparent)}
 .lec-struct ol{margin:6px 0 0 1.1em;padding:0}
 .mmap .tile, .mmap5 .tile, .icm .t, .mmap .lab{font-size:10px!important;line-height:1.15}
 .dleg, .donut + .dleg, .legend-donut{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -194,3 +194,28 @@ details.refx-gate > summary{
 @media (min-width:1100px){
   body.tochide #tocx{ top: max(96px, calc(8px + 36px + 52px)) !important; }
 }
+
+/* t125b: donut legend 感恩 never mid-word wrap; mmap one-screen tiles; heavy lec lazy */
+.dleg li, .dleg b, .dleg span, .donut-leg li, .donut-leg span, .legend-donut li{
+  white-space:nowrap!important; word-break:keep-all!important; overflow-wrap:normal!important;
+}
+.mmap5 .tile .t, .mmap5 .tile .lab, .icm .t, .mmap .tile .lab{
+  font-size:clamp(8px, 2.1vw, 10px)!important; line-height:1.12; word-break:keep-all;
+}
+.lec-verbatim{ content-visibility:auto; contain-intrinsic-size: 800px; }
+.lec-verbatim .lec-chunk{ content-visibility:auto; contain-intrinsic-size: 240px; }
+
+/* t126: lec-struct AA on paper/warm/mono — never fall back to night navy card */
+.lec-struct{color:var(--tx,inherit);background:color-mix(in srgb,var(--pnl,#fff) 92%,transparent);border:1px solid color-mix(in srgb,var(--mut,#888) 28%,transparent)}
+.lec-struct b,.lec-struct li{color:var(--tx,inherit)}
+.lec-struct .mk-k{color:color-mix(in srgb,var(--gtx,var(--gold,#333)) 70%,var(--dkc,#111))}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) .lec-struct{
+  background:var(--pnl2,var(--pnl,#fff));
+  color:var(--tx,#111);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) .lec-struct b,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) .lec-struct li,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono]) .lec-struct .mk-k{color:var(--hi,var(--tx,#111))}
+
+/* t127: dim theme lec-struct key terms to AA */
+html[data-theme=dim] .lec-struct .mk-k{color:var(--hi,var(--tx,#e8ecf6))}

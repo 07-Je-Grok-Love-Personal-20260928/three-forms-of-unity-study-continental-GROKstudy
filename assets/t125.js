@@ -250,3 +250,29 @@
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded', run); else run();
   addEventListener('resize', function(){ stackTables(); }, {passive:true});
 })();
+
+/* t125b heavy-page lazy: chunk verbatim blocks */
+(function lecLazyInit(){
+  function chunk(root){
+    if(!root || root.dataset.lazyDone) return;
+    var kids=[].slice.call(root.children);
+    if(kids.length<40) { root.dataset.lazyDone='1'; return; }
+    var frag=document.createDocumentFragment();
+    var wrap=null; var n=0;
+    kids.forEach(function(el){
+      if(!wrap || n>=24){
+        wrap=document.createElement('div');
+        wrap.className='lec-chunk';
+        frag.appendChild(wrap); n=0;
+      }
+      wrap.appendChild(el); n++;
+    });
+    root.appendChild(frag);
+    root.dataset.lazyDone='1';
+  }
+  function run(){
+    document.querySelectorAll('.lec-verbatim').forEach(chunk);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();

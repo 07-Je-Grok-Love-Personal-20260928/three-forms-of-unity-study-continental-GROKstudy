@@ -151,7 +151,7 @@ _PAGE_TEXT = re.compile(
     r"|〔\s*\d+\s*〕"
     r"|幻灯片第\s*\d+\s*页"
     r"|第\s*\d+\s*[–\-至到]\s*\d+\s*页"
-    r"|第\s*\d+\s*页"
+    r"|(?<!书，)(?<!书,)第\s*\d+\s*页"
     r"|\(p\.\s*\d+\)"
     r")",
 )
@@ -189,13 +189,40 @@ def _strip_page_cites(h):
         # don't touch 本页 already-read, etc.
         return ""
 
-    # operate only outside tags
+    # operate only outside tags; keep lecture verbatim footnotes (第 N 页).
+    # Match lec-verbatim with nested divs (e.g. lec-flag) via depth count — non-greedy
+    # .*?</div> would stop at the first inner </div> and leave body unprotected.
+    held = []
+    pieces = []
+    pos = 0
+    for m in re.finditer(r'<div\b[^>]*class="[^"]*\blec-verbatim\b[^"]*"[^>]*>', h):
+        pieces.append(h[pos:m.start()])
+        i = m.end()
+        depth = 1
+        while i < len(h) and depth:
+            nxt_o = h.find("<div", i)
+            nxt_c = h.find("</div>", i)
+            if nxt_c < 0:
+                break
+            if nxt_o >= 0 and nxt_o < nxt_c:
+                depth += 1
+                i = nxt_o + 4
+            else:
+                depth -= 1
+                i = nxt_c + 6
+        held.append(h[m.start():i])
+        pieces.append(f"\0LECVERBATIM{len(held)-1}\0")
+        pos = i
+    pieces.append(h[pos:])
+    h = "".join(pieces)
     parts = re.split(r"(<[^>]+>)", h)
-    for i, p in enumerate(parts):
-        if not p or p.startswith("<"):
+    for i, part in enumerate(parts):
+        if not part or part.startswith("<"):
             continue
-        parts[i] = _PAGE_TEXT.sub("", p)
+        parts[i] = _PAGE_TEXT.sub("", part)
     h = "".join(parts)
+    for i, block in enumerate(held):
+        h = h.replace(f"\0LECVERBATIM{i}\0", block)
     # tidy leftover empty parens in visible text only (never inside script/style)
     def tidy_text(s):
         s = re.sub(r"（\s*）", "", s)
@@ -214,7 +241,7 @@ def _strip_page_cites(h):
 
 
 # ---------------- reflow hard line breaks ----------------
-_END_PUNCT = set("。！？；…」』）】》")
+_END_PUNCT = set("。！？；…”’」』）】》")
 
 
 def _plain(s):
@@ -223,6 +250,31 @@ def _plain(s):
 
 
 def _ends_open(text):
+    LABEL_SOLO = {'问答题', '深入思考题', '讨论题', '说明', '背景', '既然：', '那么：', '异端被政府接受', '加入教会是信徒的责任', '第六条诫命', '主日 40', '或者', '定我们的罪', '把我们带到基督面前', '教导我们怎样过感恩的生活', '总结'}
+    t0 = (text or '').strip()
+    if t0 in LABEL_SOLO:
+        return False
+    if re.match(r'^礼拜[一二三四五六天]', t0):
+        return False
+    # margin/sidebar notes and reference-list lines are complete units
+    if t0.startswith("📝"):
+        return False
+    if t0.startswith(("《要理问答》", "《赞美手册》", "《多特信经》", "《比利时信条》", "《敬拜手册》")):
+        return False
+    if t0.startswith(("第一部分", "第二部分", "第三部分", "：")):
+        return False
+    if re.match(r"^第[一二三]部分\s", t0):
+        return False
+    if t0.endswith(("：", ":")):
+        return False
+    if re.match(r'^(问答题|深入思考题|讨论题)$', t0):
+        return False
+    if t0.startswith('请用实例') or t0 in {'既然：', '那么：'}:
+        return False
+    if re.match(r'^\d+[．.]\s*\S', t0) and len(t0) < 80 and not t0.endswith(('。','？','?','！')):
+        # short numbered title-like line
+        if '？' not in t0 and '?' not in t0:
+            return False
     t = _plain(text)
     if not t:
         return False
@@ -230,6 +282,47 @@ def _ends_open(text):
     if ch in _END_PUNCT:
         return False
     if ch in ".!?":
+        return False
+    # footnote marker at end of Q/A line: "...依据的 1"
+    if re.search(r"\s\d{1,2}$", t):
+        return False
+    # scripture list / reading line ending in chap:verse
+    if re.search(r"\d+:\d[\d\-–—,，;；]*\d\s*$", t):
+        return False
+    # reading / title directives must not absorb the next paragraph
+    if re.match(r"^(请阅读|阅读：|阅读:|阅读经文)", t):
+        return False
+    if "请阅读" in t and len(t) < 80:
+        return False
+    # Belgian Confession article title / bare number lines
+    if re.match(r"^第[一二三四五六七八九十百零〇两]+条(\s+论|\s*$)", t):
+        return False
+    # outline / label lines ending with colon or enumeration comma
+    if t.endswith(("：", ":", "，", "、")) and len(t) <= 40:
+        return False
+    if re.match(r"^[一二三四五六七八九十百]+[、．.\)）]", t) and len(t) <= 60:
+        return False
+    if re.match(r"^[\(（]?[一二三四五六七八九十\d]+[）\)]", t) and len(t) <= 60:
+        return False
+    if t in ("以上两个事实：", "带出了两个结论：", "一、两个事实", "二、两个结论"):
+        return False
+    # short numbered subsection titles that landed as <p>
+    if re.match(r"^\d{1,2}[．.]\s*\S", t) and len(t) <= 40 and not t.endswith(("？", "?", "。")):
+        return False
+    # scripture chip / short ref lists must not absorb the next verse paragraph
+    if re.search(r"(创|出|利|民|申|书|士|得|撒|王|代|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约|徒|罗|林|加|弗|腓|西|帖|提|多|门|来|雅|彼|约|犹|启)\s*\d+[\d:\-–—,，;；]*\s*$", t):
+        return False
+    if re.match(r"^\d+[．.]\s*\S+\s+\d+:\d", t) and len(t) <= 40:
+        return False
+    # short parenthetical table/chart notes
+    if re.match(r"^[（(].+[）)]$", t) and len(t) <= 80:
+        return False
+    if t.endswith((")", "）")) and len(t) <= 80 and t.lstrip().startswith(("（", "(", "以上")):
+        return False
+    # short bilingual/table / chart labels
+    if re.match(r"^(希伯来|希伯来文|希腊文|希腊|英语|英文)[：:]", t) and len(t) <= 20:
+        return False
+    if t in ("圣灵所赐的重生", "肉体的死亡", "永生") and len(t) <= 20:
         return False
     return True
 
@@ -277,7 +370,19 @@ def _merge_siblings(inner, tag="p"):
             continue
         m = val
         open_, body, close = m.group(1), m.group(2), m.group(3)
-        if buf is not None and buf[0]==open_ and _ends_open(buf[1]):
+        nxt_plain = _plain(body).lstrip()
+        block_next = (
+            nxt_plain.startswith(("我们相信", "我们都相信", "我们都心里相信", "我们相信并", "问与答 ", "一）", "二）", "三）", "📝"))
+            or nxt_plain.startswith(("《要理问答》", "《赞美手册》", "《多特信经》", "《比利时信条》", "《敬拜手册》", "《尼西亚", "《亚他那修"))
+            or nxt_plain.startswith(("第一部分", "第二部分", "第三部分", "："))
+            or bool(re.match(r"^第[一二三]部分\s", nxt_plain))
+            or bool(re.match(r"^第[一二三四五六七八九十百零〇两]+条(\s|$)", nxt_plain))
+            or bool(re.match(r"^\d+[．.]\s*\S+\s+\d+:\d", nxt_plain))
+            or bool(re.match(r"^[\(（]?[一二三四五六七八九十\d]+[）\)]", nxt_plain))
+            or bool(re.match(r"^(希伯来|希腊文|英语|所以|因为)[：:]", nxt_plain))
+            or nxt_plain in {"因为：", "所以：", "既然：", "那么："}
+        )
+        if buf is not None and buf[0]==open_ and _ends_open(buf[1]) and not block_next:
             buf = (buf[0], _join_cn(buf[1], body), close)
         else:
             if buf is not None:
