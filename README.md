@@ -1,26 +1,27 @@
 # 三项联合信条 · 欧陆改革宗深读
 
-**版本标签：three-forms-of-unity-study-continental-20261211-v31-GROKstudy**（页脚版本 v20261211-31）
+**版本标签：three-forms-of-unity-study-continental-20261226-v32-GROKstudy**（页脚版本 v20261226-32）
 
 比利时信条（BC）、海德堡要理问答（HC）、多特信经（Dort）的中文多页学习站：先从整本圣经与圣约看，再逐条深读，并附比较、签署书、威斯敏斯特对照、背诵与自测。
 
 **三项联合信条与三大信经原文，以及全站中文引号引文，均逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)**（构建时由程序核对）。
 
-## 当前版本链接（v31）
+## 当前版本链接（v32）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/ |
-| Netlify | https://three-forms-of-unity-study-continental-20261211-v31-grokstudy.netlify.app/ |
-| Surge | https://three-forms-of-unity-study-continental-20261211-v31-grokstudy.surge.sh/ |
+| Netlify | https://three-forms-of-unity-study-continental-20261226-v32-grokstudy.netlify.app/ |
+| Surge | https://three-forms-of-unity-study-continental-20261226-v32-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy |
 
-姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20261211-v34-grokstudy.surge.sh/
+姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20261226-v35-grokstudy.surge.sh/
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261226-32` | v32（2026-12-26 北京时间）：参照整本圣经研读站重构全站分组编号顶栏（①–⑦ + 1.1/2.1…）与同步侧栏目录；原圣经页升为首页 `index.html`（标题「圣经」，去除「全本圣经」），原首页移至倒数第二项 `guide.html`；全站清除正文冗余括号与时间线来源徽章/图例；重构 `.dps/details.dp/.dpr` 分色卡片排版；补齐 66 卷和合本修订版 2010（RCUV）数据并全站接入 3,644 处可点击经文弹窗（二次点击关闭）；新增 `topics.html` 欧陆改革宗深化专题与 5 模式记忆导图；性能优化（rAF 被动滚动、去除卡片 blur storm）。CCI verify_exact 513/0，svg_overlap 0，多端多主题 0 溢出。域名 three-forms-of-unity-study-continental-20261226-v32-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261226-32 |
 | `v20261211-31` | v31（2026-12-12 台北）：重修全部 lec-*「本站要点」为站点撰写的 3–5 条欧陆改革宗要旨（字字珠玑，非讲座摘句）；结构大纲去碎片；对照 lec103 修复逐字抽取残损（经文插入句中、跨元素断词、脚注串入、栏位交错等），并加自动损伤扫描。donut「感恩」防断字；重页 lec-verbatim 懒渲染。**刻意不变**：出处仍在原文块末；首页首屏不加站点标题；不移动 v30/v33。CCI verify_exact 513/0。域名 three-forms-of-unity-study-continental-20261211-v31-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261211-31 |
 | `v20261211-30` | v30（2026-12-11 台北）：落实 t124 审查优化。域名 three-forms-of-unity-study-continental-20261211-v30-grokstudy。不移动更早标签。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261211-30 |
 
