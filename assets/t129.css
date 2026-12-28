@@ -1,0 +1,695 @@
+/* t129: restore the beloved 深夜星空 default palette and every historical palette */
+:root{
+  --A:212,175,55;
+  --A2:243,217,139;
+  --D:10,18,44;
+  --W:255,255,255;
+  --abd:#81b29a;
+  --abg:rgba(255,255,255,.035);
+  --ac:#e3e8f4;
+  --acc:#d4af37;
+  --acc2:#f3d98b;
+  --bg:#070d22;
+  --bg2:#0d1838;
+  --c-ch:#4fd1c5;
+  --c-chr:#f2c94c;
+  --c-cov:#c3a6ff;
+  --c-god:#6cb8ff;
+  --c-hl:rgba(255,200,60,.55);
+  --c-ref:#ffb86b;
+  --c-sal:#ff8f7e;
+  --c-sp:#6fd3a0;
+  --c-x:#ff7b8a;
+  --c1:#e9b949;
+  --c2:#3b8fd9;
+  --c3:#2fa36b;
+  --c4:#8b5cf6;
+  --c5:#e0573e;
+  --c6:#f08a24;
+  --c7:#14a3a3;
+  --coral:#ff8f7e;
+  --dk:0%;
+  --dkc:#000;
+  --f:#5aa9e6;
+  --g:#81b29a;
+  --gb:rgba(212,175,55,.22);
+  --gl:rgba(255,255,255,.055);
+  --gold:#d4af37;
+  --gold2:#f3d98b;
+  --hi:#fff;
+  --k1:#d4af37;
+  --k2:#5aa9e6;
+  --k3:#81b29a;
+  --k4:#e07a5f;
+  --leaf:#81b29a;
+  --mk-u:#d4af37;
+  --mkhl:rgba(255,214,90,.28);
+  --mut:#a9b3cc;
+  --pnl:#0b1636;
+  --pnl2:#14224b;
+  --qbg:rgba(212,175,55,.14);
+  --qc:#ffd77a;
+  --rose:#f28ba8;
+  --s:#d4af37;
+  --sky:#5aa9e6;
+  --teal:#4fd1c5;
+  --tx:#e8ecf6;
+  --vio:#a78bfa;
+  --violet:#b49cff;
+  --gtx:var(--gold2);
+  --halo:var(--bg);
+  color-scheme:dark;
+}
+body{--bgimg:radial-gradient(1100px 650px at 85% -12%,rgba(79,209,197,.16) 0,transparent 60%),radial-gradient(1000px 640px at -12% 30%,rgba(167,139,250,.18) 0,transparent 58%),radial-gradient(900px 600px at 60% 110%,rgba(242,139,168,.12) 0,transparent 60%),radial-gradient(1200px 700px at 50% 40%,#13244f 0,transparent 70%),linear-gradient(180deg,#060b1f,#0b1736 50%,#070d22)}
+
+html[data-theme=starry]{
+  --A:212,175,55;
+  --A2:243,217,139;
+  --D:10,18,44;
+  --W:255,255,255;
+  --abd:#81b29a;
+  --abg:rgba(255,255,255,.035);
+  --ac:#e3e8f4;
+  --acc:#d4af37;
+  --acc2:#f3d98b;
+  --bg:#070d22;
+  --bg2:#0d1838;
+  --c-ch:#4fd1c5;
+  --c-chr:#f2c94c;
+  --c-cov:#c3a6ff;
+  --c-god:#6cb8ff;
+  --c-hl:rgba(255,200,60,.55);
+  --c-ref:#ffb86b;
+  --c-sal:#ff8f7e;
+  --c-sp:#6fd3a0;
+  --c-x:#ff7b8a;
+  --c1:#e9b949;
+  --c2:#3b8fd9;
+  --c3:#2fa36b;
+  --c4:#8b5cf6;
+  --c5:#e0573e;
+  --c6:#f08a24;
+  --c7:#14a3a3;
+  --coral:#ff8f7e;
+  --dk:0%;
+  --dkc:#000;
+  --f:#5aa9e6;
+  --g:#81b29a;
+  --gb:rgba(212,175,55,.22);
+  --gl:rgba(255,255,255,.055);
+  --gold:#d4af37;
+  --gold2:#f3d98b;
+  --hi:#fff;
+  --k1:#d4af37;
+  --k2:#5aa9e6;
+  --k3:#81b29a;
+  --k4:#e07a5f;
+  --leaf:#81b29a;
+  --mk-u:#d4af37;
+  --mkhl:rgba(255,214,90,.28);
+  --mut:#a9b3cc;
+  --pnl:#0b1636;
+  --pnl2:#14224b;
+  --qbg:rgba(212,175,55,.14);
+  --qc:#ffd77a;
+  --rose:#f28ba8;
+  --s:#d4af37;
+  --sky:#5aa9e6;
+  --teal:#4fd1c5;
+  --tx:#e8ecf6;
+  --vio:#a78bfa;
+  --violet:#b49cff;
+  --gtx:var(--gold2);
+  --halo:var(--bg);
+  color-scheme:dark;
+}
+html[data-theme=starry] body{--bgimg:radial-gradient(1100px 650px at 85% -12%,rgba(79,209,197,.16) 0,transparent 60%),radial-gradient(1000px 640px at -12% 30%,rgba(167,139,250,.18) 0,transparent 58%),radial-gradient(900px 600px at 60% 110%,rgba(242,139,168,.12) 0,transparent 60%),radial-gradient(1200px 700px at 50% 40%,#13244f 0,transparent 70%),linear-gradient(180deg,#060b1f,#0b1736 50%,#070d22)}
+
+html[data-theme=graphite]{
+  --A:94,106,210;
+  --A2:139,147,232;
+  --D:15,16,17;
+  --W:255,255,255;
+  --abd:#6db8a8;
+  --abg:rgba(255,255,255,.04);
+  --ac:#f7f8f8;
+  --acc:#5e6ad2;
+  --acc2:#8b93e8;
+  --bg:#0f1011;
+  --bg2:#141516;
+  --c-ch:#5ec4bc;
+  --c-chr:#d4b56a;
+  --c-cov:#b8a4e8;
+  --c-god:#89b8f0;
+  --c-hl:rgba(94,106,210,.4);
+  --c-ref:#e0a86a;
+  --c-sal:#e89580;
+  --c-sp:#6fc9a8;
+  --c-x:#e88890;
+  --c1:#8b93e8;
+  --c2:#6cb7f5;
+  --c3:#5aa88a;
+  --c4:#b8a4e8;
+  --c5:#e07060;
+  --c6:#e0a86a;
+  --c7:#5ec4bc;
+  --coral:#e08b7a;
+  --dk:0%;
+  --dkc:#000;
+  --f:#7aa3f0;
+  --g:#6db8a8;
+  --gb:rgba(94,106,210,.28);
+  --gl:rgba(255,255,255,.05);
+  --gold:#8b93e8;
+  --gold2:#b0b6f0;
+  --gtx:#b0b6f0;
+  --halo:#121314;
+  --hi:#ffffff;
+  --k1:#8b93e8;
+  --k2:#6cb7f5;
+  --k3:#6db8a8;
+  --k4:#e08b7a;
+  --leaf:#6db8a8;
+  --mk-u:#8b93e8;
+  --mkhl:rgba(94,106,210,.28);
+  --mut:#8a8f98;
+  --pnl:#191a1b;
+  --pnl2:#202122;
+  --qbg:rgba(94,106,210,.16);
+  --qc:#c5c9f5;
+  --rose:#e8a0b0;
+  --s:#8b93e8;
+  --sky:#6cb7f5;
+  --teal:#5ec4bc;
+  --tx:#f7f8f8;
+  --vio:#b8a8e8;
+  --violet:#b8a8e8;
+  color-scheme:dark;
+}
+html[data-theme=graphite] body{--bgimg:#0f1011}
+
+html[data-theme=inkjade]{
+  --A:201,177,122;
+  --A2:228,211,166;
+  --D:11,17,16;
+  --W:255,255,255;
+  --abd:#6fafa0;
+  --abg:rgba(255,255,255,.035);
+  --ac:#e3eee8;
+  --acc:#c9b17a;
+  --acc2:#e4d3a6;
+  --bg:#0b1110;
+  --bg2:#141c1a;
+  --c-ch:#5ed0c6;
+  --c-chr:#e8c86a;
+  --c-cov:#cbb0ff;
+  --c-god:#8ec4ff;
+  --c-hl:rgba(232,200,106,.55);
+  --c-ref:#ffc082;
+  --c-sal:#ff9a8a;
+  --c-sp:#7ed8b0;
+  --c-x:#ff8a96;
+  --c1:#e0c078;
+  --c2:#5aa0d8;
+  --c3:#3db88a;
+  --c4:#a888f0;
+  --c5:#f07060;
+  --c6:#f0a040;
+  --c7:#20b0b0;
+  --coral:#e08b74;
+  --dk:0%;
+  --dkc:#000;
+  --f:#7eb8c9;
+  --g:#6fafa0;
+  --gb:rgba(201,177,122,.22);
+  --gl:rgba(255,255,255,.055);
+  --gold:#c9b17a;
+  --gold2:#e4d3a6;
+  --gtx:#e4d3a6;
+  --halo:#121916;
+  --hi:#f4f7f5;
+  --k1:#c9b17a;
+  --k2:#7eb8c9;
+  --k3:#6fafa0;
+  --k4:#e08b74;
+  --leaf:#6fafa0;
+  --mk-u:#c9b17a;
+  --mkhl:rgba(201,177,122,.32);
+  --mut:#9eada7;
+  --pnl:#151e1c;
+  --pnl2:#1c2825;
+  --qbg:rgba(201,177,122,.14);
+  --qc:#e6d6a4;
+  --rose:#f0a0b0;
+  --s:#c9b17a;
+  --sky:#7eb8c9;
+  --teal:#4fd1c5;
+  --tx:#e7eeea;
+  --vio:#b8a0e0;
+  --violet:#c0a8f0;
+  color-scheme:dark;
+}
+html[data-theme=inkjade] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#1a3a32 0,transparent 58%),radial-gradient(900px 600px at -10% 45%,#1c2420 0,transparent 55%),linear-gradient(180deg,#0b1110,#141c1a 50%,#0b1110)}
+
+html[data-theme=court]{
+  --A:138,106,50;
+  --A2:160,124,62;
+  --D:255,250,240;
+  --W:70,52,24;
+  --abd:#2a6b52;
+  --abg:rgba(255,255,255,.72);
+  --ac:#2a241c;
+  --acc:#8a6a32;
+  --acc2:#a07c3e;
+  --bg:#f3ead8;
+  --bg2:#e9dcc4;
+  --c-ch:#0e6a64;
+  --c-chr:#7a4e00;
+  --c-cov:#5a3a90;
+  --c-god:#155a9c;
+  --c-hl:rgba(200,150,40,.5);
+  --c-ref:#8a4a00;
+  --c-sal:#9a2a22;
+  --c-sp:#1a5c3a;
+  --c-x:#9a1c28;
+  --c1:#8a5a10;
+  --c2:#155a9c;
+  --c3:#1a6a3e;
+  --c4:#5a3a90;
+  --c5:#9a2010;
+  --c6:#8a4a00;
+  --c7:#0e6a6a;
+  --coral:#e08b74;
+  --dk:64%;
+  --dkc:#1a160f;
+  --f:#215a8c;
+  --g:#2a6b52;
+  --gb:rgba(138,106,50,.28);
+  --gl:rgba(70,52,24,.055);
+  --gold:#8a6a32;
+  --gold2:#a07c3e;
+  --gtx:#6a4e20;
+  --halo:#f7f1e4;
+  --hi:#1a160f;
+  --k1:#8a6a32;
+  --k2:#215a8c;
+  --k3:#2a6b52;
+  --k4:#a84430;
+  --leaf:#2a6b52;
+  --mk-u:#8a6a32;
+  --mkhl:rgba(200,160,60,.45);
+  --mut:#5c5348;
+  --pnl:#fffaf0;
+  --pnl2:#efe4cf;
+  --qbg:rgba(138,106,50,.12);
+  --qc:#6a4e20;
+  --rose:#f0a0b0;
+  --s:#8a6a32;
+  --sky:#215a8c;
+  --teal:#4fd1c5;
+  --tx:#2a241c;
+  --vio:#b8a0e0;
+  --violet:#5a3a90;
+  color-scheme:light;
+}
+html[data-theme=court] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#fff6e8 0,transparent 58%),radial-gradient(900px 600px at -10% 45%,#e4d5b8 0,transparent 55%),linear-gradient(180deg,#f3ead8,#e9dcc4 50%,#f3ead8)}
+
+html[data-theme=cloud]{
+  --A:52,86,140;
+  --A2:38,68,120;
+  --D:255,255,255;
+  --W:28,38,58;
+  --abd:#2f7d5b;
+  --abg:rgba(255,255,255,.8);
+  --ac:#232833;
+  --acc:#d4af37;
+  --acc2:#f3d98b;
+  --bg:#f4f5f7;
+  --bg2:#e8ebef;
+  --c-ch:#4fd1c5;
+  --c-chr:#f2c94c;
+  --c-cov:#c3a6ff;
+  --c-god:#6cb8ff;
+  --c-hl:rgba(255,210,40,.5);
+  --c-ref:#7a4300;
+  --c-sal:#ff8f7e;
+  --c-sp:#6fd3a0;
+  --c-x:#b8233f;
+  --c1:#e9b949;
+  --c2:#3b8fd9;
+  --c3:#2fa36b;
+  --c4:#8b5cf6;
+  --c5:#e0573e;
+  --c6:#f08a24;
+  --c7:#14a3a3;
+  --coral:#ff8f7e;
+  --dk:64%;
+  --dkc:#05080f;
+  --f:#2a64b0;
+  --g:#2f7d5b;
+  --gb:rgba(52,86,140,.26);
+  --gl:rgba(28,38,58,.055);
+  --gold:#3a5a8e;
+  --gold2:#33517f;
+  --gtx:#1d3a68;
+  --halo:#f7f8fa;
+  --hi:#0e121a;
+  --k1:#d4af37;
+  --k2:#5aa9e6;
+  --k3:#81b29a;
+  --k4:#e07a5f;
+  --leaf:#81b29a;
+  --mk-u:#33517f;
+  --mkhl:rgba(255,214,60,.5);
+  --mut:#545c6b;
+  --pnl:#ffffff;
+  --pnl2:#eef1f5;
+  --qbg:rgba(52,86,140,.09);
+  --qc:#1d3a68;
+  --rose:#f28ba8;
+  --s:#3a5a8e;
+  --sky:#5aa9e6;
+  --teal:#4fd1c5;
+  --tx:#262b36;
+  --vio:#a78bfa;
+  --violet:#b49cff;
+  color-scheme:light;
+}
+html[data-theme=cloud] body{--bgimg:radial-gradient(1100px 700px at 85% -10%,#ffffff 0,transparent 60%),radial-gradient(900px 600px at -10% 45%,#e1e7f0 0,transparent 55%),linear-gradient(180deg,#f4f5f7,#e8ebef 50%,#f4f5f7)}
+
+
+/* t129 light-theme contrast: extend paper/warm/mono fixes to restored light palettes */
+/* from t90.css */
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) figure svg{filter:none}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .btn:not(.ghost){--dk:0%;color:#17130b}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc a.on,html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc a.on *{color:#2a1a00!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc a.on{background:linear-gradient(90deg,#f1cf78,#f8e4b0)!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc{box-shadow:1px 0 0 rgba(176,124,18,.25)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .fab{background:rgba(255,250,240,.9)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .mk-d{text-decoration-color:#2a6fb0}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cwc{color:color-mix(in srgb,var(--cc) 50%,#140d02)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .kchip,html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .hchip{color:#3a2500}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(-n+2){stop-color:#9cc3ea;stop-opacity:.5}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(n+3),html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:last-child{stop-color:#e8c78c;stop-opacity:.5}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .mk-core{background:linear-gradient(transparent 56%,#ffe08a 56%)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .core1{background:#fff6dc}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .sno{color:#8a5a00}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#5aa9e6"]{color:#1d5f96!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#81b29a"]{color:#2f6b4f!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#d4af37"]{color:#7a4f00!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#e07a5f"]{color:#a8412a!important}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .rm-leg em{color:#7a4f00}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .cml{fill:#2a2118}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .cml.hl{fill:#7a4f00}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .ldr{stroke:rgba(42,33,24,.45)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .msteps b{color:#7a4f00}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #navc button,html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #navc a{background:rgba(255,250,240,.94);color:#5a3a00}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .hxy{color:color-mix(in srgb,var(--c) 42%,#1a1206)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]):not(.mkoff) .mk-ref{background:rgba(185,131,20,.14)}
+html:is([data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=dawn],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .core-n{background:var(--gtx);color:#fff}
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main h1{background-image:linear-gradient(90deg,var(--gtx),var(--gold) 60%,var(--gold2))}
+/* from t91.css */
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]):not(.mkoff) .mk-chip{color:#1a1206}
+/* from t93.css */
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=paper],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t91steps li{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+/* from t114.css */
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) figure svg{filter:none}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .btn:not(.ghost){--dk:0%;color:#17130b}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) #toc a.on,
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) #toc a.on *{color:#2a1a00!important}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) #toc{box-shadow:1px 0 0 rgba(70,52,24,.18)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .fab{background:rgba(255,250,240,.9)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .mk-d{text-decoration-color:#215a8c}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cwc{color:color-mix(in srgb,var(--cc) 50%,#140d02)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .kchip,
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .hchip{color:#3a2500}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(-n+2){stop-color:#9cc3ea;stop-opacity:.5}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(n+3),
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .map stop:last-child{stop-color:#e8c78c;stop-opacity:.5}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .mk-core{background:linear-gradient(transparent 56%,#ffe08a 56%)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .core1{background:#fff6dc}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .sno{color:#8a5a00}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) main b[style="color:#5aa9e6"]{color:#1d5f96!important}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) main b[style="color:#81b29a"]{color:#2f6b4f!important}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) main b[style="color:#d4af37"]{color:#7a4f00!important}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) main b[style="color:#e07a5f"]{color:#a8412a!important}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .rm-leg em{color:#7a4f00}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cmap .cml{fill:#2a2118}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cmap .cml.hl{fill:#7a4f00}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cmap .ldr{stroke:rgba(42,33,24,.45)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .msteps b{color:#7a4f00}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) #navc button,
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) #navc a{background:rgba(255,250,240,.94);color:#5a3a00}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .hxy{color:color-mix(in srgb,var(--c) 42%,#1a1206)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]):not(.mkoff) .mk-ref{background:rgba(185,131,20,.14)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .core-n{background:var(--gtx);color:#fff}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) main h1{background-image:linear-gradient(90deg,var(--gtx),var(--gold) 60%,var(--gold2))}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .lb,
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .l3 .lb,
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .l3 p.k .lb{color:#1a160f;
+  background:color-mix(in srgb,var(--gold2) 28%,#fff);}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .ychip{color:#3a2500}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .sot-poster .banner{color:color-mix(in srgb,var(--gold2),var(--dkc) 45%)}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cq-q .cq-lab{color:#3a2500}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cq-a .cq-lab{color:#1a160f}
+html:is([data-theme=paper],[data-theme=celadon],[data-theme=wisteria],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=cloud]) .cq-ref{color:#3a2500}
+/* from t117.css */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) figure svg{filter:none}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .btn:not(.ghost){--dk:0%;color:#fff;background:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc a.on,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc a.on *{color:#050505!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #toc{box-shadow:1px 0 0 rgba(0,0,0,.08)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .fab{background:rgba(255,255,255,.92)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .mk-d{text-decoration-color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cwc{color:color-mix(in srgb,var(--cc) 50%,#140d02)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .kchip,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .hchip{color:#1a160f}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(-n+2){stop-color:#9cc3ea;stop-opacity:.5}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:nth-child(n+3),
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .map stop:last-child{stop-color:#c5d4ea;stop-opacity:.5}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .mk-core{background:linear-gradient(transparent 56%,color-mix(in srgb,var(--acc) 35%,#fff) 56%)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .core1{background:color-mix(in srgb,var(--acc) 10%,#fff)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .sno{color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#5aa9e6"]{color:#1558c0!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#81b29a"]{color:#2f6b4f!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#d4af37"]{color:#7a4f00!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main b[style="color:#e07a5f"]{color:#a8412a!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .rm-leg em{color:#7a4f00}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .cml{fill:#2a2118}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .cml.hl{fill:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cmap .ldr{stroke:rgba(42,33,24,.45)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .msteps b{color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .hxy{color:color-mix(in srgb,var(--c) 42%,#1a1206)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]):not(.mkoff) .mk-ref{background:rgba(24,119,242,.12)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .core-n{background:var(--gold);color:#fff}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) main h1{background-image:none;color:var(--hi)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lb,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .l3 .lb,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .l3 p.k .lb{color:#1a160f;
+  background:color-mix(in srgb,var(--gold) 22%,#fff);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .ychip{color:#1a160f}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .sot-poster .banner{color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .l2 h3 .n{color:#fff;background:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-q .cq-lab{color:#1a160f}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-a .cq-lab{color:#1a160f}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-ref{color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #tochd,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #nvdock #tocbtn.fab,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #nvlaunch > summary.nvlaunch-btn{background:rgba(255,255,255,.86);
+  color:var(--gold);
+  border-color:rgba(0,0,0,.08);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .sno{color:var(--gold)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qac-n,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qac-n span{color:color-mix(in srgb,var(--mut),var(--dkc) 30%)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .aq small,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .aa small{color:var(--hi)!important}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-ref{color:#0550ae}
+/* from t119.css */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-q .cq-lab,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qa-badge{color:#120c02!important;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-a .cq-lab,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qa-badge.a{color:#06140a!important;}
+/* from t120.css */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #nvdock #tocbtn.fab,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #nvdock .nv-toc-fallback,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #nvlaunch > summary.nvlaunch-btn{background: rgba(255,255,255, .62);
+  color: var(--gold);
+  border-color: rgba(0,0,0, .08);}
+/* from t125.css */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lec-struct{background:var(--pnl2,var(--pnl,#fff));
+  color:var(--tx,#111);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lec-struct b,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lec-struct li,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lec-struct .mk-k{color:var(--hi,var(--tx,#111))}
+/* from t128.css */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-top{background:color-mix(in srgb,var(--bg,#f5f6f8) 90%,transparent);
+  border-bottom-color:rgba(15,23,42,.12);
+  box-shadow:0 2px 12px rgba(15,23,42,.08);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ibtn{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.15);color:#0f172a;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-brand{color:#0f172a}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-brand small{background:#fef3c7;color:#78350f;border-color:#d97706;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ngb{background:rgba(15,23,42,.05);color:#1e293b;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ng.on>.t128-ngb{background:#1d4ed8!important;color:#ffffff!important;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd{background:#ffffff;border-color:rgba(15,23,42,.16);
+  box-shadow:0 14px 36px rgba(15,23,42,.16);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndh{color:#1d4ed8;border-bottom-color:rgba(15,23,42,.1);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd a{color:#0f172a}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd a .pn{background:#eff6ff;color:#1d4ed8}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd a .pt{color:#0f172a}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd a small{color:#475569}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ndd a.on{background:#eff6ff;border-color:#93c5fd}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-toclv{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.12)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-toclv span{color:#475569}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-toclv button{color:#1e293b}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-toclv button[aria-pressed="true"]{background:#1d4ed8;color:#ffffff}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) #t128-tocq{background:#ffffff;border-color:rgba(15,23,42,.18);color:#0f172a;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) details.dp{background:#ffffff;
+  border-color:rgba(15,23,42,.12);
+  border-left:4px solid var(--c,#1d4ed8);
+  box-shadow:0 2px 10px rgba(15,23,42,.06);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) details.dp>summary{color:#0f172a;background:rgba(15,23,42,.025);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) details.dp>summary::before{background:rgba(29,78,216,.12);color:#1e3a8a;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr{background:#f8fafc;border-color:rgba(15,23,42,.09);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpt{color:#1e293b}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="cause"] .dpl{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="content"] .dpl{background:#ccfbf1;color:#115e59;border-color:#5eead4}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="link"] .dpl{background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="hard"] .dpl{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="hard"]{background:#fffbeb;border-color:#fcd34d}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpr[data-dpl="app"] .dpl{background:#dcfce7;color:#166534;border-color:#86efac}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .dpl{background:#e2e8f0;color:#1e293b;border-color:#cbd5e1}
+@media(max-width:700px){
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) table.t125-stack td[data-th]::before{background:#eff6ff!important;color:#1e40af!important;}
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .bvr,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .mk-ref.bvr{background:#e0f2fe;color:#0c4a6e;border-bottom-color:#0284c7;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .bvr:hover{background:#bae6fd;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .bvr.vp-open{background:#1d4ed8!important;color:#ffffff!important;}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpop{background:#ffffff;color:#0f172a;border-color:rgba(29,78,216,.28);
+  box-shadow:0 18px 48px rgba(15,23,42,.22);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vph{background:#f8fafc;border-bottom-color:rgba(15,23,42,.1);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpt b{color:#1d4ed8}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpver{background:#e0f2fe;color:#0369a1}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpx{background:rgba(15,23,42,.07);color:#0f172a}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpb{color:#1e293b}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vp-sh{color:#1d4ed8}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpv sup{color:#2563eb}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vpf{border-top-color:rgba(15,23,42,.1);color:#475569}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-vp-more{border-color:#1d4ed8;color:#1d4ed8}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-card{background:#ffffff;border-color:rgba(15,23,42,.12);border-top:3px solid var(--c,#1d4ed8);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-card h4{color:#0f172a}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-svgbox{background:#f8fafc;border-color:rgba(15,23,42,.12);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-mm-bar button{background:#f1f5f9;color:#1e293b;border-color:#cbd5e1}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-mm-bar button[aria-pressed="true"]{background:#1d4ed8;color:#ffffff}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-fc{background:#ffffff;border-color:rgba(15,23,42,.14)}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .t128-ng.on>.t128-ngb{background:#1d4ed8!important;color:#ffffff!important;border-color:transparent!important}
+
+/* t129: restore the bottom-right translucent 2-dot dock (t128 hid it) */
+#nvdock{display:flex!important;z-index:130!important}
+#nvdock #nvlaunch{display:block!important}
+#nvdock #nvlaunch > summary.nvlaunch-btn{
+  opacity:.55;
+  background:color-mix(in srgb, var(--bg2, #0d1838) 55%, transparent) !important;
+  border:1px solid color-mix(in srgb, var(--gold, #d4af37) 38%, transparent) !important;
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:0 4px 16px rgba(0,0,0,.18);
+}
+#nvdock #tocbtn.fab{
+  opacity:.62;
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+}
+#nvdock #nvlaunch > summary.nvlaunch-btn:hover,
+#nvdock #nvlaunch[open] > summary.nvlaunch-btn{opacity:1}
+
+#nvlaunch #thm.open #thmm,
+#nvlaunch #thmm{
+  display:grid;
+  grid-template-columns:1fr !important;
+  gap:3px !important;
+  max-height:min(58vh, 460px) !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  min-width:11.5rem !important;
+  width:max-content !important;
+  padding:6px !important;
+  border-radius:14px !important;
+  background:color-mix(in srgb, var(--bg2, #0d1838) 94%, #000) !important;
+  border:1px solid color-mix(in srgb, var(--gold, #d4af37) 34%, transparent) !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.35) !important;
+}
+#nvlaunch #thmm button{
+  width:auto !important;
+  min-width:11rem !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:34px !important;
+  flex:0 0 auto !important;
+  padding:5px 10px !important;
+  overflow:visible !important;
+  justify-content:flex-start !important;
+  white-space:nowrap !important;
+  color:var(--tx, #e8ecf6) !important;
+  font-size:.86rem !important;
+}
+#nvlaunch #nvpop, #nvlaunch .nvlaunch-pop{overflow:visible !important}
+
+body > .t128-ndd{position:fixed;z-index:240}
+body > .t128-ndd.t129-open{
+  display:grid;
+  gap:4px;
+  animation:t128dd .16s cubic-bezier(.2,.8,.2,1) both;
+}
+
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .aq small,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .aa small{
+  color:var(--hi, #1a160f) !important;
+}
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .cq-a .cq-lab,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .own,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) span.own,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qac-n,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .qac-n span,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) details>summary small,
+html:is([data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=celadon],[data-theme=wisteria],[data-theme=court],[data-theme=cloud]) .lyi small{
+  color:var(--tx, #2a241c) !important;
+}
+
+/* t129 specificity: beat multi-:not dark-theme label colors */
+html[data-theme="dawn"] body #main .aq small, html[data-theme="dawn"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="dawn"] body #main .cq-a .cq-lab, html[data-theme="dawn"] body #main .own, html[data-theme="dawn"] body #main span.own, html[data-theme="dawn"] body #main .qac-n, html[data-theme="dawn"] body #main .qac-n span, html[data-theme="dawn"] body #main details>summary small, html[data-theme="dawn"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="sakura"] body #main .aq small, html[data-theme="sakura"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="sakura"] body #main .cq-a .cq-lab, html[data-theme="sakura"] body #main .own, html[data-theme="sakura"] body #main span.own, html[data-theme="sakura"] body #main .qac-n, html[data-theme="sakura"] body #main .qac-n span, html[data-theme="sakura"] body #main details>summary small, html[data-theme="sakura"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="eye"] body #main .aq small, html[data-theme="eye"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="eye"] body #main .cq-a .cq-lab, html[data-theme="eye"] body #main .own, html[data-theme="eye"] body #main span.own, html[data-theme="eye"] body #main .qac-n, html[data-theme="eye"] body #main .qac-n span, html[data-theme="eye"] body #main details>summary small, html[data-theme="eye"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="celadon"] body #main .aq small, html[data-theme="celadon"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="celadon"] body #main .cq-a .cq-lab, html[data-theme="celadon"] body #main .own, html[data-theme="celadon"] body #main span.own, html[data-theme="celadon"] body #main .qac-n, html[data-theme="celadon"] body #main .qac-n span, html[data-theme="celadon"] body #main details>summary small, html[data-theme="celadon"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="wisteria"] body #main .aq small, html[data-theme="wisteria"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="wisteria"] body #main .cq-a .cq-lab, html[data-theme="wisteria"] body #main .own, html[data-theme="wisteria"] body #main span.own, html[data-theme="wisteria"] body #main .qac-n, html[data-theme="wisteria"] body #main .qac-n span, html[data-theme="wisteria"] body #main details>summary small, html[data-theme="wisteria"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="court"] body #main .aq small, html[data-theme="court"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="court"] body #main .cq-a .cq-lab, html[data-theme="court"] body #main .own, html[data-theme="court"] body #main span.own, html[data-theme="court"] body #main .qac-n, html[data-theme="court"] body #main .qac-n span, html[data-theme="court"] body #main details>summary small, html[data-theme="court"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+html[data-theme="cloud"] body #main .aq small, html[data-theme="cloud"] body #main .aa small{color:var(--hi,#1a160f)!important}
+html[data-theme="cloud"] body #main .cq-a .cq-lab, html[data-theme="cloud"] body #main .own, html[data-theme="cloud"] body #main span.own, html[data-theme="cloud"] body #main .qac-n, html[data-theme="cloud"] body #main .qac-n span, html[data-theme="cloud"] body #main details>summary small, html[data-theme="cloud"] body #main .lyi small{color:var(--tx,#2a241c)!important}
+
+/* theme list sits above the quick-action row and stays inside the viewport */
+#nvlaunch #thm.open #thmm,
+#nvlaunch #thmm{
+  position:absolute !important;
+  left:8px !important;
+  right:8px !important;
+  bottom:52px !important;
+  top:auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:none !important;
+  grid-template-columns:1fr 1fr !important;
+}
+#nvlaunch #thmm button{
+  min-width:0 !important;
+  width:100% !important;
+}
+
+#nvlaunch #navc{contain:none!important}
+
+#nvlaunch .nv-dock, #nvlaunch #thm, #nvlaunch #navc{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transform:none!important}

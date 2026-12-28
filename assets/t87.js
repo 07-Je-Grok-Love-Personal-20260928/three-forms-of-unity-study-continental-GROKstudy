@@ -1,9 +1,9 @@
 /* t87：主题切换 + 背诵版全部展开/收起 */
-(function(){var d=document,de=d.documentElement,K='ui.theme',C={night:'#0f1011',lights:'#000000',dim:'#15202b',paper:'#f0f2f5',warm:'#fbfbfa',mono:'#ffffff'},AL={dawn:'paper',jade:'dim',grape:'mono',sakura:'mono',ocean:'dim',amber:'lights',eye:'warm',navy:'dim',celadon:'warm',wisteria:'mono',charcoal:'lights'};
+(function(){var d=document,de=d.documentElement,K='ui.theme',C={starry:'#070d22',graphite:'#0f1011',inkjade:'#0b1110',dawn:'#f7f1e6',jade:'#03201e',grape:'#140a26',sakura:'#fbf1f4',ocean:'#031a2e',amber:'#1c1108',cloud:'#f4f5f7',eye:'#e6f0df',navy:'#0a1020',court:'#f3ead8',celadon:'#e8f0ea',wisteria:'#efeaf4',charcoal:'#161314',lights:'#000000',dim:'#15202b',paper:'#f0f2f5',warm:'#fbfbfa',mono:'#ffffff',night:'#070d22'},AL={};
 var box=d.getElementById('thm'),btn=d.getElementById('thmb');
-function cur(){return de.getAttribute('data-theme')||'night'}
+function cur(){var t=de.getAttribute('data-theme');return (!t||t==='night')?'starry':t}
 function mark(){[].forEach.call(d.querySelectorAll('[data-theme-set]'),function(b){b.setAttribute('aria-checked',b.getAttribute('data-theme-set')===cur())})}
-function ap(t){if(t==='night')de.removeAttribute('data-theme');else de.setAttribute('data-theme',t);var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',C[t]);mark()}function set(t){t=AL[t]||t;if(!C[t])t='night';try{localStorage.setItem(K,t)}catch(e){}var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(d.startViewTransition&&!rm){d.startViewTransition(function(){ap(t)})}else ap(t)}
+function ap(t){if(!t||t==='night')t='starry';de.setAttribute('data-theme',t);var m=d.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',C[t]);mark()}function set(t){t=AL[t]||t;if(!C[t])t='starry';try{localStorage.setItem(K,t)}catch(e){}var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(d.startViewTransition&&!rm){d.startViewTransition(function(){ap(t)})}else ap(t)}
 if(box&&btn){btn.addEventListener('click',function(e){e.stopPropagation();var o=box.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
  [].forEach.call(d.querySelectorAll('[data-theme-set]'),function(b){b.addEventListener('click',function(){set(b.getAttribute('data-theme-set'));box.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
  d.addEventListener('click',function(e){if(!box.contains(e.target)){box.classList.remove('open');btn.setAttribute('aria-expanded','false')}});

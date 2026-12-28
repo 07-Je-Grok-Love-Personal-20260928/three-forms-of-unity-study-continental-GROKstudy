@@ -1,14 +1,14 @@
 /* t114: migrate stored themes; hideable top section tabs */
 (function(){
-  var AL={dawn:'paper',jade:'dim',grape:'mono',sakura:'mono',ocean:'dim',amber:'lights',eye:'warm',navy:'dim',celadon:'warm',wisteria:'mono',charcoal:'lights'};
-  var OK={night:1,lights:1,dim:1,paper:1,warm:1,mono:1};
+  var AL={};
+  var OK={starry:1,graphite:1,inkjade:1,dawn:1,jade:1,grape:1,sakura:1,ocean:1,amber:1,cloud:1,eye:1,navy:1,court:1,celadon:1,wisteria:1,charcoal:1,lights:1,dim:1,paper:1,warm:1,mono:1,night:1};
   var META={night:'#0f1011',lights:'#000000',dim:'#15202b',paper:'#f0f2f5',warm:'#fbfbfa',mono:'#ffffff'};
   try{
     var t=localStorage.getItem('ui.theme');
-    var n=AL[t]||(OK[t]?t:'night');
+    var n=AL[t]||(OK[t]?t:'starry'); if(!n||n==='night')n='starry';
     if(n!==t){localStorage.setItem('ui.theme',n);t=n;
       var de=document.documentElement;
-      if(t==='night')de.removeAttribute('data-theme');else de.setAttribute('data-theme',t);
+      de.setAttribute('data-theme', (!t||t==='night')?'starry':t);
       var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',META[t]);
     }
   }catch(e){}
