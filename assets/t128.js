@@ -165,7 +165,7 @@
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 
     function parseList(raw){
-      var s=String(raw||'').replace(/^[（(【\[]+|[）)】\]]+$/g,'').trim();
+      var s=String(raw||'').replace(/^[（(【\[]+|[）)】\]]+$/g,'').replace(/^\d+(?=[\u4e00-\u9fff])/,'').trim();
       var parts=s.split(/[;；、,，]/);
       var out=[], lastBook=null, lastChap=null;
       parts.forEach(function(p){

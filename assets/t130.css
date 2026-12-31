@@ -1,0 +1,565 @@
+/* t130: mobile TOC close+backdrop, 2-dot vertical dock, clean topbar, toggleable multi-layer memory highlights, ultra-fluid scroll */
+
+/* === 1. Ultra-Fluid Native Scroll Performance === */
+html { scroll-behavior: auto; scroll-padding-top: 60px; overflow-x: clip; }
+body { overflow-x: clip; -webkit-overflow-scrolling: touch; }
+#main .ld, #main .art, #main .l3, #main .lec-chunk, #main .dp, #main .rcs, #main .card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+#main .card, #main .dp, #main .call, #main .sl-st, #main .ld, #main .art, #main .l3 {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+/* Full-width edge-to-edge layout across all viewports */
+#main { max-width: 100% !important; }
+@media (max-width: 700px) {
+  #main { padding-left: 10px !important; padding-right: 10px !important; }
+}
+
+/* === 2. Clean Topbar (Zero Brand/Version Clutter) === */
+.t128-brand { display: none !important; }
+.t128-top {
+  height: 50px !important;
+  padding: 0 8px !important;
+  gap: 6px !important;
+  z-index: 85 !important;
+}
+body.t128-has-top #main { padding-top: 58px !important; }
+@media (max-width: 700px) {
+  body.t128-has-top #main { padding-top: 54px !important; }
+}
+.t128-nav { gap: 5px !important; }
+.t128-ngb { height: 34px !important; padding: 0 11px !important; font-size: 13.5px !important; }
+
+/* === 3. Mobile & Desktop Left Sidebar TOC (Guaranteed Close + Backdrop + Auto-Hide) === */
+#t130-toc-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  background: rgba(4, 8, 22, 0.56);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+@media (max-width: 1099px) {
+  body.tocopen #t130-toc-bg {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  body.t128-has-top #toc {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    height: 100dvh !important;
+    width: min(320px, 86vw) !important;
+    max-width: 86vw !important;
+    z-index: 96 !important;
+    padding-top: 12px !important;
+    transform: translate3d(-108%, 0, 0) !important;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    will-change: transform;
+    visibility: visible !important;
+    display: block !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  body.t128-has-top.tocopen #toc {
+    transform: translate3d(0, 0, 0) !important;
+  }
+  #tocx {
+    display: none !important;
+  }
+}
+@media (min-width: 1100px) {
+  #t130-toc-bg { display: none !important; }
+  body.t128-has-top #toc {
+    top: 50px !important;
+    height: calc(100vh - 50px) !important;
+    z-index: 70 !important;
+  }
+}
+#toc .tochead {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-bottom: 6px;
+}
+.t130-toc-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gb, rgba(255, 255, 255, 0.22));
+  background: color-mix(in srgb, var(--gold, #d4af37) 18%, transparent);
+  color: var(--hi, var(--tx, #e8ecf6));
+  font: 700 12.5px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  flex: none;
+}
+.t130-toc-close:hover {
+  background: color-mix(in srgb, var(--gold, #d4af37) 32%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-toc-close {
+  background: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.2);
+  color: #0f172a;
+}
+
+/* === 4. Bottom-Right Translucent 2-Dot Launcher ONLY + Vertical Column Menu === */
+#nvdock {
+  display: block !important;
+  position: fixed !important;
+  right: 12px !important;
+  bottom: 14px !important;
+  z-index: 90 !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#nvdock #tocbtn,
+#nvdock #tocbtn.fab,
+#nvdock .nv-toc-fallback {
+  display: none !important;
+}
+#nvdock #nvlaunch {
+  display: block !important;
+  position: relative !important;
+}
+#nvdock #nvlaunch > summary.nvlaunch-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, var(--bg2, #0d1838) 72%, transparent) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 42%, var(--gb, rgba(255,255,255,0.22))) !important;
+  opacity: 0.78 !important;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+  transition: opacity 0.18s ease, transform 0.16s ease;
+  list-style: none;
+}
+#nvdock #nvlaunch > summary.nvlaunch-btn::-webkit-details-marker { display: none; }
+#nvdock #nvlaunch > summary.nvlaunch-btn:hover,
+#nvdock #nvlaunch[open] > summary.nvlaunch-btn {
+  opacity: 1 !important;
+  transform: scale(1.04);
+}
+#nvdock #nvlaunch .nv-dots {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#nvdock #nvlaunch .nv-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold2, var(--gold, #d4af37));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvdock #nvlaunch > summary.nvlaunch-btn {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvdock #nvlaunch .nv-dots i {
+  background: #1e293b;
+}
+
+/* Strict Vertical Column Popup */
+#nvlaunch #nvpop,
+#nvlaunch .nvlaunch-pop {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 52px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 118px !important;
+  min-width: 112px !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 8px !important;
+  border-radius: 16px !important;
+  background: color-mix(in srgb, var(--bg2, #0d1838) 94%, #000) !important;
+  backdrop-filter: blur(16px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+  border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 35%, var(--gb, rgba(255,255,255,0.18))) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+  overflow: visible !important;
+  z-index: 95 !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvlaunch #nvpop {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18) !important;
+}
+#nvlaunch #navc,
+#nvlaunch #nvl,
+#nvlaunch .nv-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 5px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  position: static !important;
+}
+#nvlaunch #nvl > button,
+#nvlaunch #nvl > a,
+#nvlaunch #thmb {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  height: auto !important;
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 14%, transparent) !important;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 6%, transparent) !important;
+  color: var(--hi, var(--tx, #e8ecf6)) !important;
+  font: 600 13px/1.2 system-ui, -apple-system, sans-serif !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  margin: 0 !important;
+}
+#nvlaunch #nvl > button:hover,
+#nvlaunch #nvl > a:hover,
+#nvlaunch #thmb:hover {
+  background: color-mix(in srgb, var(--gold, #d4af37) 22%, transparent) !important;
+  border-color: color-mix(in srgb, var(--gold, #d4af37) 48%, transparent) !important;
+}
+#nvlaunch #nvl > button b,
+#nvlaunch #nvl > a b,
+#nvlaunch #thmb b {
+  font-weight: 700;
+  font-size: 12.5px;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvlaunch #nvl > button,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvlaunch #nvl > a,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #nvlaunch #thmb {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+/* Theme menu opens neatly to the left of the vertical dock, always within viewport */
+#nvlaunch #thm { position: relative !important; width: 100% !important; }
+#nvlaunch #thm.open #thmm {
+  position: fixed !important;
+  right: 138px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  top: auto !important;
+  width: min(216px, calc(100vw - 148px)) !important;
+  max-height: min(68vh, 460px) !important;
+  overflow-y: auto !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 4px !important;
+  z-index: 110 !important;
+  padding: 8px !important;
+  border-radius: 14px !important;
+}
+@media (max-width: 380px) {
+  #nvlaunch #thm.open #thmm {
+    right: 132px !important;
+    width: min(196px, calc(100vw - 140px)) !important;
+  }
+}
+
+/* === 5. Quick-Switch Bar & Toggleable Multi-Layered Memory Highlights === */
+.t130-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 5%, transparent);
+  border: 1px solid var(--gb, rgba(255, 255, 255, 0.14));
+}
+.t130-subbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: 700 13px/1.2 system-ui, -apple-system, sans-serif;
+  color: var(--tx, #e8ecf6);
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 6%, transparent);
+  border: 1px solid transparent;
+}
+.t130-subbar a.on {
+  background: var(--gold, #d4af37);
+  color: #100c02 !important;
+}
+.t130-subbar a:hover:not(.on) {
+  border-color: color-mix(in srgb, var(--gold, #d4af37) 48%, transparent);
+  background: color-mix(in srgb, var(--gold, #d4af37) 14%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-subbar {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-subbar a {
+  color: #1e293b;
+  background: rgba(15, 23, 42, 0.05);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-subbar a.on {
+  background: #1d4ed8;
+  color: #ffffff !important;
+}
+
+/* Sticky / Accessible Study Highlight Control Bar */
+.t130-hlbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 8px 0 14px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--gold, #d4af37) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 30%, var(--gb, rgba(255,255,255,0.14)));
+}
+.t130-hl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 55%, transparent);
+  background: var(--gold, #d4af37);
+  color: #110d02;
+  font: 800 13px/1.1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.16s ease;
+}
+.t130-hl-btn[aria-pressed="false"] {
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 10%, transparent);
+  color: var(--hi, var(--tx, #e8ecf6));
+  border-color: var(--gb, rgba(255,255,255,0.22));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-hl-btn {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t130-hl-btn[aria-pressed="false"] {
+  background: rgba(15, 23, 42, 0.07);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+.t130-hl-leg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.t130-hl-leg i {
+  font-style: normal;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Clean Q&A Typography without Latin Q/A badges */
+.qa-badge { display: none !important; }
+h4.qh.qq {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 18px 0 6px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  border-left: 4px solid var(--gold, #d4af37) !important;
+  background: color-mix(in srgb, var(--gold, #d4af37) 10%, transparent) !important;
+  font-size: 1.04em !important;
+  line-height: 1.65 !important;
+}
+h4.qh.qq .qnum {
+  font-weight: 900;
+  color: var(--gold2, var(--gold, #d4af37));
+  flex: none;
+}
+p.ex.qa {
+  margin: 0 0 12px !important;
+  padding: 12px 15px !important;
+  border-radius: 12px !important;
+  border-left: 3px solid color-mix(in srgb, var(--teal, #4fd1c5) 60%, var(--gb, rgba(255,255,255,0.2))) !important;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 3.5%, transparent) !important;
+  font-size: 1.02em !important;
+  line-height: 1.88 !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq {
+  background: rgba(29, 78, 216, 0.065) !important;
+  border-left-color: #1d4ed8 !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq .qnum {
+  color: #1d4ed8 !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) p.ex.qa {
+  background: rgba(15, 23, 42, 0.028) !important;
+  border-left-color: #0f766e !important;
+}
+
+/* Multi-layered Memory Highlights (Dark Themes Default) */
+.hl-core {
+  background: rgba(245, 196, 65, 0.22);
+  color: #ffe89e;
+  font-weight: 800;
+  font-size: 1.05em;
+  padding: 1px 4px;
+  border-radius: 5px;
+  border-bottom: 1.5px solid rgba(245, 196, 65, 0.65);
+}
+.hl-christ {
+  background: rgba(90, 169, 230, 0.20);
+  color: #9ed8ff;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+.hl-logic {
+  background: rgba(79, 209, 197, 0.18);
+  color: #7bf0e2;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 5px;
+  border-bottom: 1px dashed rgba(79, 209, 197, 0.6);
+}
+.hl-key {
+  background: rgba(242, 139, 168, 0.18);
+  color: #ffc2d4;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+/* High-Contrast Memory Highlights for ALL Light Themes */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  background: #fef08a;
+  color: #713f12;
+  border-bottom-color: #ca8a04;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  background: #ccfbf1;
+  color: #115e59;
+  border-bottom-color: #0d9488;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-key {
+  background: #ffe4e6;
+  color: #881337;
+}
+
+/* Toggle OFF state: Pure clean reading text with zero visual noise */
+html.hl-off .hl-core,
+html.hl-off .hl-christ,
+html.hl-off .hl-logic,
+html.hl-off .hl-key {
+  background: transparent !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html.hl-off .t130-hl-leg { opacity: 0.45; }
+
+/* t130 high-specificity vertical dock override */
+html body #nvdock #nvlaunch #nvpop,
+html body #nvdock #nvlaunch .nvlaunch-pop {
+  display: block !important;
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 52px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 122px !important;
+  min-width: 116px !important;
+  max-width: calc(100vw - 24px) !important;
+  padding: 8px !important;
+}
+html body #nvdock #nvlaunch #nvpop #navc,
+html body #nvdock #nvlaunch #nvpop #navc #nvl,
+html body #nvdock #nvlaunch #nvpop #navc .nv-l,
+html body #nvdock #nvlaunch #nvpop #navc .nv-dock,
+html body #nvdock #nvlaunch #nvpop #navc #thm {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  position: static !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  grid-template-columns: none !important;
+}
+html body #nvdock #nvlaunch #nvpop #navc #nvl > button,
+html body #nvdock #nvlaunch #nvpop #navc #nvl > a,
+html body #nvdock #nvlaunch #nvpop #navc #thmb {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep #thmm hidden unless #thm.open so it NEVER covers vertical dock buttons */
+html body #nvdock #nvlaunch #thm:not(.open) #thmm {
+  display: none !important;
+  pointer-events: none !important;
+}
+html body #nvdock #nvlaunch #thm.open #thmm {
+  display: grid !important;
+  pointer-events: auto !important;
+  position: fixed !important;
+  right: 142px !important;
+  bottom: 16px !important;
+  left: auto !important;
+  top: auto !important;
+  width: min(216px, calc(100vw - 152px)) !important;
+  max-height: min(68vh, 460px) !important;
+  overflow-y: auto !important;
+  z-index: 120 !important;
+}
