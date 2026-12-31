@@ -1,0 +1,231 @@
+/* t133: hide legacy #toc .tocpages, restore #tocgrip drag-resize, sleek compact 2-dot pill, live-tinted theme buttons & reading controls, animated Five Solas SVG */
+
+/* === 1. Hide redundant legacy 全站页面 list in #toc === */
+#toc .tocpages { display: none !important; }
+
+/* === 2. Restore Smooth Horizontal Drag-Resize Handle (#tocgrip) on Desktop & Mobile === */
+@media (min-width: 1100px) {
+  body.t128-has-top #toc {
+    width: var(--tw, 290px) !important;
+  }
+  body.t128-has-top:not(.tochide) #main {
+    margin-left: var(--tw, 290px) !important;
+  }
+  body.t128-has-top.tochide #main {
+    margin-left: 0 !important;
+  }
+  body.t128-has-top:not(.tochide) #tocgrip {
+    display: flex !important;
+    position: fixed !important;
+    top: 50px !important;
+    bottom: 0 !important;
+    left: calc(var(--tw, 290px) - 7px) !important;
+    width: 14px !important;
+    z-index: 98 !important;
+    cursor: col-resize !important;
+    touch-action: none !important;
+  }
+  body.t128-has-top.tochide #tocgrip {
+    display: none !important;
+  }
+}
+@media (max-width: 1099px) {
+  body.t128-has-top #toc {
+    width: var(--twm, min(310px, 84vw)) !important;
+    max-width: 90vw !important;
+  }
+  body.t128-has-top:not(.tocopen) #tocgrip {
+    display: none !important;
+  }
+  body.t128-has-top.tocopen #tocgrip {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: calc(var(--twm, min(310px, 84vw)) - 10px) !important;
+    width: 20px !important;
+    z-index: 99 !important;
+    cursor: col-resize !important;
+    touch-action: none !important;
+  }
+}
+body.tocdrag #toc,
+body.tocdrag #main,
+body.tocdrag #tocgrip {
+  transition: none !important;
+  user-select: none !important;
+}
+
+/* === 3. Smaller, Sleeker Bottom-Right 2-Dot Launcher === */
+html body #nvdock {
+  right: 10px !important;
+  bottom: 12px !important;
+}
+html body #nvdock #nvlaunch > summary.nvlaunch-btn {
+  width: 34px !important;
+  height: 24px !important;
+  min-width: 34px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  opacity: 0.72 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24) !important;
+}
+html body #nvdock #nvlaunch .nv-dots {
+  gap: 4px !important;
+}
+html body #nvdock #nvlaunch .nv-dots i {
+  width: 4px !important;
+  height: 4px !important;
+}
+html body #nvdock #nvlaunch #nvpop,
+html body #nvdock #nvlaunch .nvlaunch-pop {
+  bottom: 34px !important;
+}
+
+/* === 4. Upgraded Top-Right Theme & Reading Controls Panel === */
+#t131-thpop {
+  width: min(322px, calc(100vw - 18px)) !important;
+  max-height: min(82vh, 580px) !important;
+  padding: 12px !important;
+}
+.t133-ctrl-grid {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--gb, rgba(255, 255, 255, 0.12));
+}
+.t133-ctrl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.t133-ctrl-lbl {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--hi, var(--tx, #e8ecf6));
+  white-space: nowrap;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t133-ctrl-lbl {
+  color: #0f172a;
+}
+.t133-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 14%, transparent);
+}
+.t133-seg button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--tx, #e8ecf6);
+  font: 700 11.5px/1.1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.t133-seg button:hover {
+  background: color-mix(in srgb, var(--gold, #d4af37) 18%, transparent);
+}
+.t133-seg button[aria-pressed="true"] {
+  background: var(--gold, #d4af37);
+  color: #100c02;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t133-seg {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t133-seg button {
+  color: #1e293b;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t133-seg button[aria-pressed="true"] {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* Live-Tinted Theme Buttons (Real bg + real text + real accent dot!) */
+.t131-thbtn.t133-tinted {
+  background: var(--tbg, #080f26) !important;
+  color: var(--ttx, #eaf0fa) !important;
+  border: 1.5px solid color-mix(in srgb, var(--tacc, #d4af37) 42%, rgba(128, 128, 128, 0.25)) !important;
+  padding: 7px 9px !important;
+  font-weight: 700 !important;
+}
+.t131-thbtn.t133-tinted .sw {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--tacc, #d4af37) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+.t131-thbtn.t133-tinted[aria-checked="true"] {
+  border-color: var(--tacc, #d4af37) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tacc, #d4af37) 55%, transparent) !important;
+}
+
+/* Vivid Highlight Mode (when user picks 醒目) */
+html.hl-vivid:not(.hl-off) .hl-core {
+  background: rgba(245, 196, 65, 0.34) !important;
+  font-size: 1.06em !important;
+}
+html.hl-vivid:not(.hl-off) .hl-christ {
+  background: rgba(96, 175, 240, 0.28) !important;
+}
+html.hl-vivid:not(.hl-off) .hl-logic {
+  background: rgba(79, 209, 197, 0.26) !important;
+}
+html.hl-vivid:not(.hl-off) .hl-key {
+  background: rgba(244, 134, 168, 0.26) !important;
+}
+
+/* Reading Font-Size Scaling */
+html[data-fs="sm"] #main { font-size: 0.93rem !important; }
+html[data-fs="lg"] #main { font-size: 1.12rem !important; }
+
+/* === 5. Five Solas Redesigned SVG Subtle Animation === */
+.t133-sola-fig {
+  margin: 14px auto 18px;
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+}
+.t133-sola-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.t133-sola-orbit {
+  transform-origin: 320px 220px;
+  animation: t133spin 48s linear infinite;
+}
+.t133-sola-core {
+  transform-origin: 320px 220px;
+  animation: t133pulse 4.5s ease-in-out infinite;
+}
+.t133-sola-node {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.22s ease;
+  cursor: default;
+}
+.t133-sola-node:hover {
+  filter: drop-shadow(0 0 10px rgba(224, 184, 76, 0.45));
+}
+@keyframes t133spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes t133pulse {
+  0%, 100% { opacity: 0.94; }
+  50% { opacity: 1; }
+}
+html.no-motion .t133-sola-orbit,
+html.no-motion .t133-sola-core,
+@media (prefers-reduced-motion: reduce) {
+  .t133-sola-orbit, .t133-sola-core { animation: none !important; }
+}

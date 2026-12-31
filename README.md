@@ -1,26 +1,27 @@
 # 三项联合信条 · 欧陆改革宗深读
 
-**版本标签：three-forms-of-unity-study-continental-20261231-v36-GROKstudy**（页脚版本 v20261231-36）
+**版本标签：three-forms-of-unity-study-continental-20261231-v37-GROKstudy**（页脚版本 v20261231-37）
 
 比利时信条（BC）、海德堡要理问答（HC）、多特信经（Dort）的中文多页学习站：先从整本圣经与圣约看，再逐条深读，并附比较、签署书、威斯敏斯特对照、背诵与自测。
 
 **三项联合信条与三大信经原文，以及全站中文引号引文，均逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)**（构建时由程序核对）。
 
-## 当前版本链接（v36）
+## 当前版本链接（v37）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/ |
-| Netlify | https://three-forms-of-unity-study-continental-20261231-v36-grokstudy.netlify.app/ |
-| Surge | https://three-forms-of-unity-study-continental-20261231-v36-grokstudy.surge.sh/ |
+| Netlify | https://three-forms-of-unity-study-continental-20261231-v37-grokstudy.netlify.app/ |
+| Surge | https://three-forms-of-unity-study-continental-20261231-v37-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy |
 
-姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20261231-v39-grokstudy.surge.sh/
+姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20261231-v40-grokstudy.surge.sh/
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20261231-37` | v37（2026-12-31）：移除左侧目录底部冗余「全站页面」旧序号列表，全面恢复电脑端与手机端侧栏右缘横向拖拽调宽手柄并持久化；全面删除全站背诵工具条、「背诵版」字样及正文中残余的 CCI 导言/逐字/原文/本站原作示意图等来源与说明性文字，修正救恩专题旧序号面包屑；重构「五个唯独」SVG 图谱为精致清晰的动态星环徽章（大字号、零重叠、微动效）；缩小右下角两点导航按钮为极简纤巧胶囊；升级右上角主题面板使 21 套主题按钮以各自真实底色与文字色直观呈现，并新增实时同步的笔记风格（柔和/醒目）、阅读字号（A-/标准/A+）、图谱动效与全页折叠控制。CCI verify_exact 513/0，全站 37,221 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v37-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-37 |
 | `v20261231-36` | v36（2026-12-31）：修复左侧目录 `.t2` 等条目在 WebKit/窄栏下被压成单字竖排的问题（改用标准 flex 行布局）；重构全站图标记忆地图（`.mmap`）在宽屏下的布局为上下竖向堆叠，标题/图例/模式切换栏置顶，52主日等图块网格横向 100% 铺满无留白空洞；核查全部顶栏分组均含 2–5 个二级条目。CCI verify_exact 513/0，全站 37,178 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v36-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-36 |
 | `v20261231-35` | v35（2026-12-31）：全面同步更新全站侧栏目录与页面标题序号（1.1–7.2，清除旧章号与（CCI））；删除侧栏已读对勾图标；右下角两点竖排目录按钮改为纯图标并把重点笔记开关移入右上角主题面板；全面清除儿童要理问答与全站残余 Q/A 字母徽章与内联 HC 等来源标签；主题②「圣经」扩充为 4 个二级标题（救赎历史主线、旧新约合一、唯独圣经与信条、核心经卷索引）并接入和合本修订版 2010 弹窗；清除讲座页双圆点与多余左右留白实现自然横向铺满；全面升级全站四层细腻重点记忆笔记（去除刺眼红色波浪线）；重设计右上角极简 SVG 主题按钮与 21 套主题双列色块弹窗并润色配色。CCI verify_exact 513/0，全站 37,135 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v35-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-35 |
 | `v20261230-34` | v34（2026-12-30）：修好手机端左侧目录关闭按钮、遮罩点击关闭与点链自动隐藏；右下角独立目录按钮并入半透明两点按钮且展开改为竖排列表；首页直达「① 信条」海德堡要理问答核心原文并清掉顶栏多余站点/版本文字（移入来源与版本说明）；重排①信条–⑦指南七大主题顺序；原文页「导言与结构」移至页底、删除所有 Q/A 字母徽章与 7.2.1 冗余标题序号、为问答与条目新增可一键显隐的四层彩色重点记忆笔记；清除全站正文内联来源括号；新增 content-visibility 懒渲染并停用旧版滚动碰撞扫描提升流畅度。CCI verify_exact 513/0，全站 37,135 链接 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261230-v34-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261230-34 |
