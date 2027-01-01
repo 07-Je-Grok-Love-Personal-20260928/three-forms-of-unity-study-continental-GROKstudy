@@ -1,0 +1,667 @@
+/* t137: Normal body typography for all questions + 10 dramatically distinct Continental Reformed semantic annotation systems + off mode */
+
+/* ============================================================================
+   1. QUESTION TYPOGRAPHY NORMALIZATION (NO UNIFORM BOLD BLUE!)
+   Questions use normal body weight (400) & normal body color, with clean
+   structural breathing space so semantic marks shine directly on the text.
+   ============================================================================ */
+h4.qh.qq,
+main h4.qh.qq,
+article.cq .cq-q,
+main .cq-q,
+p.cq-q,
+.hc-q,
+.qa-q {
+  font-weight: 400 !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  color: color-mix(in srgb, var(--tx, #e8ecf6), var(--dkc, #000) var(--dk, 0%)) !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-top: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 11%, transparent) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 4px !important;
+  margin: 16px 0 4px !important;
+  box-shadow: none !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh:not(.pdv),
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh:not(.pdv),
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) article.cq .cq-q,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main .cq-q,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) p.cq-q {
+  font-weight: 400 !important;
+  color: color-mix(in srgb, var(--tx, #1e293b), var(--dkc, #000) var(--dk, 0%)) !important;
+  background: transparent !important;
+  border-top-color: rgba(15, 23, 42, 0.11) !important;
+}
+h4.qh.qq .qnum,
+main h4.qh.qq .qnum,
+h4.qh.qq .qa-text,
+main h4.qh.qq .qa-text,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq .qnum,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq .qnum,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq .qa-text,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq .qa-text {
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+article.cq .cq-q {
+  border-top: none !important;
+  padding: 4px 0 4px !important;
+  margin: 0 0 6px !important;
+}
+
+/* Clean prose rhythm */
+.t135-lead {
+  margin: 4px 0 16px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 14.8px;
+  line-height: 1.78;
+  color: color-mix(in srgb, var(--tx, #e8ecf6), var(--dkc, #000) var(--dk, 0%));
+  background: color-mix(in srgb, var(--gold, #d4af37) 8%, transparent);
+  border-left: 3px solid var(--gold, #d4af37);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t135-lead {
+  background: rgba(217, 155, 18, 0.08);
+  border-left-color: #b47818;
+}
+#main p.ex, #main .t137-ann {
+  line-height: 1.84;
+}
+
+/* Base inline mark behavior */
+:is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, text-shadow 0.16s ease;
+}
+
+/* ============================================================================
+   2. POPOVER SWITCHER UI IN #t131-thpop (10 SYSTEMS + OFF + LIVE LEGEND)
+   ============================================================================ */
+#t131-thpop {
+  max-height: min(82vh, 640px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+.t137-sys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 6px;
+}
+.t137-sys-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 15%, transparent);
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 5%, transparent);
+  color: var(--tx, #e8ecf6);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.t137-sys-btn:hover {
+  background: color-mix(in srgb, var(--gold, #d4af37) 14%, transparent);
+  border-color: color-mix(in srgb, var(--gold, #d4af37) 45%, transparent);
+}
+.t137-sys-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--gold, #d4af37) 24%, transparent);
+  border-color: var(--gold, #d4af37);
+  color: var(--gold2, #ffe58f);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold, #d4af37) 35%, transparent);
+}
+.t137-sys-btn.t137-off-btn {
+  grid-column: 1 / -1;
+  justify-content: center;
+  font-size: 11.8px;
+  opacity: 0.9;
+}
+.t137-sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+.t137-sw i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t137-sys-btn {
+  color: #1e293b;
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.13);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t137-sys-btn:hover {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.35);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t137-sys-btn[aria-pressed="true"] {
+  background: rgba(29, 78, 216, 0.13);
+  border-color: #1d4ed8;
+  color: #1e3a8a;
+  box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.25);
+}
+.t137-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--tx, #e8ecf6) 15%, transparent);
+  font-size: 11px;
+  line-height: 1.5;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t137-legend {
+  border-top-color: rgba(15, 23, 42, 0.13);
+}
+
+/* ============================================================================
+   SYSTEM 1: aurora — ✨ 晨曦彩韵 (Default)
+   Fresh translucent pastel glass tints, luminous modern hierarchy
+   ============================================================================ */
+html[data-hl-sys="aurora"] .m-core {
+  font-size: 1.06em; font-weight: 700; color: #ffe793;
+  background: linear-gradient(135deg, rgba(245, 196, 68, 0.22), rgba(245, 158, 11, 0.11));
+  padding: 1px 6px; border-radius: 6px;
+  border-bottom: 1.5px solid rgba(251, 211, 109, 0.72);
+}
+html[data-hl-sys="aurora"] .m-struct {
+  font-weight: 700; color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+  padding: 0 5px; border-radius: 5px;
+  border-left: 2px solid rgba(125, 211, 252, 0.7);
+}
+html[data-hl-sys="aurora"] .m-logic {
+  font-weight: 600; color: #d8b4fe;
+  background: rgba(192, 132, 252, 0.14);
+  padding: 0 4px; border-radius: 4px;
+}
+html[data-hl-sys="aurora"] .m-gospel {
+  font-weight: 600; color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.14);
+  padding: 0 5px; border-radius: 5px;
+}
+html[data-hl-sys="aurora"] .m-covenant {
+  color: #5eead4;
+  background: rgba(45, 212, 191, 0.11);
+  padding: 0 4px; border-radius: 4px;
+}
+html[data-hl-sys="aurora"] .m-warn {
+  font-weight: 600; color: #fda4af;
+  background: rgba(251, 113, 133, 0.15);
+  padding: 0 5px; border-radius: 5px;
+}
+html[data-hl-sys="aurora"] .m-pivot {
+  font-weight: 600; color: #fde68a;
+  background: rgba(251, 191, 36, 0.11);
+  padding: 0 5px; border-radius: 5px;
+}
+/* Aurora Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-core {
+  color: #7c3a00; background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.14));
+  border-bottom-color: rgba(180, 83, 9, 0.65);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-struct { color: #0369a1; background: rgba(14, 165, 233, 0.13); border-left-color: #0284c7; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-logic { color: #6d28d9; background: rgba(139, 92, 246, 0.12); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-gospel { color: #047857; background: rgba(16, 185, 129, 0.13); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-covenant { color: #0f766e; background: rgba(20, 184, 166, 0.11); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-warn { color: #be123c; background: rgba(244, 63, 94, 0.12); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="aurora"] .m-pivot { color: #92400e; background: rgba(245, 158, 11, 0.12); }
+
+/* ============================================================================
+   SYSTEM 2: watercolor — 🎨 水彩晕染
+   Soft organic multi-stop watercolor washes fading smoothly at edges
+   ============================================================================ */
+html[data-hl-sys="watercolor"] .m-core {
+  font-size: 1.07em; font-weight: 700; color: #ffedd5;
+  background: linear-gradient(96deg, rgba(251, 146, 60, 0.06) 0%, rgba(245, 158, 11, 0.34) 22%, rgba(251, 191, 36, 0.28) 78%, rgba(251, 146, 60, 0.05) 100%);
+  padding: 2px 8px; border-radius: 12px 4px 12px 4px;
+}
+html[data-hl-sys="watercolor"] .m-struct {
+  font-weight: 700; color: #bae6fd;
+  background: linear-gradient(94deg, rgba(56, 189, 248, 0.05), rgba(56, 189, 248, 0.26) 35%, rgba(99, 102, 241, 0.16) 80%, transparent);
+  padding: 1px 7px; border-radius: 10px;
+}
+html[data-hl-sys="watercolor"] .m-logic {
+  font-style: italic; font-weight: 600; color: #e9d5ff;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.06), rgba(168, 85, 247, 0.24) 50%, rgba(168, 85, 247, 0.05));
+  padding: 1px 6px; border-radius: 8px;
+}
+html[data-hl-sys="watercolor"] .m-gospel {
+  font-weight: 600; color: #bbf7d0;
+  background: linear-gradient(96deg, rgba(52, 211, 153, 0.05), rgba(34, 197, 94, 0.26) 45%, rgba(16, 185, 129, 0.06));
+  padding: 1px 7px; border-radius: 10px 4px;
+}
+html[data-hl-sys="watercolor"] .m-covenant {
+  color: #99f6e4;
+  background: linear-gradient(92deg, transparent, rgba(20, 184, 166, 0.22) 50%, transparent);
+  padding: 1px 6px; border-radius: 8px;
+}
+html[data-hl-sys="watercolor"] .m-warn {
+  font-weight: 600; color: #fecdd3;
+  background: linear-gradient(95deg, rgba(244, 63, 94, 0.05), rgba(244, 63, 94, 0.27) 50%, rgba(244, 63, 94, 0.05));
+  padding: 1px 7px; border-radius: 10px 4px;
+}
+html[data-hl-sys="watercolor"] .m-pivot {
+  font-weight: 600; color: #fef08a;
+  background: linear-gradient(94deg, transparent, rgba(250, 204, 21, 0.2) 50%, transparent);
+  padding: 1px 6px; border-radius: 10px;
+}
+/* Watercolor Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-core {
+  color: #7c2d12;
+  background: linear-gradient(96deg, rgba(253, 186, 116, 0.14), rgba(251, 191, 36, 0.44) 30%, rgba(253, 186, 116, 0.34) 76%, rgba(253, 186, 116, 0.08));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-struct {
+  color: #0c4a6e;
+  background: linear-gradient(94deg, rgba(125, 211, 252, 0.12), rgba(125, 211, 252, 0.38) 50%, rgba(165, 180, 252, 0.14));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-logic {
+  color: #581c87;
+  background: linear-gradient(90deg, rgba(216, 180, 254, 0.1), rgba(216, 180, 254, 0.38) 50%, rgba(216, 180, 254, 0.1));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-gospel {
+  color: #14532d;
+  background: linear-gradient(96deg, rgba(134, 239, 172, 0.12), rgba(134, 239, 172, 0.42) 50%, rgba(134, 239, 172, 0.1));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-covenant {
+  color: #115e59;
+  background: linear-gradient(92deg, transparent, rgba(153, 246, 228, 0.48) 50%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-warn {
+  color: #881337;
+  background: linear-gradient(95deg, rgba(254, 205, 211, 0.14), rgba(253, 164, 175, 0.44) 50%, rgba(254, 205, 211, 0.1));
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="watercolor"] .m-pivot {
+  color: #713f12;
+  background: linear-gradient(94deg, transparent, rgba(254, 240, 138, 0.55) 50%, transparent);
+}
+
+/* ============================================================================
+   SYSTEM 3: highlighter — 🖍️ 荧光手账
+   Authentic angled bottom-65% physical highlighter strokes + crisp dark ink
+   ============================================================================ */
+html[data-hl-sys="highlighter"] .m-core {
+  font-size: 1.05em; font-weight: 800; color: #1a1200;
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0.96) 0%, rgba(253, 224, 71, 0.95) 60%, rgba(250, 204, 21, 0.92) 100%);
+  padding: 1px 6px; border-radius: 5px 2px 5px 2px;
+}
+html[data-hl-sys="highlighter"] .m-struct {
+  font-weight: 800; color: #052038;
+  background: linear-gradient(104deg, rgba(125, 211, 252, 0.92), rgba(56, 189, 248, 0.85));
+  padding: 1px 5px; border-radius: 4px 2px;
+}
+html[data-hl-sys="highlighter"] .m-logic {
+  font-weight: 700; color: #240942;
+  background: linear-gradient(104deg, rgba(233, 213, 255, 0.92), rgba(216, 180, 254, 0.88));
+  padding: 0 5px; border-radius: 4px;
+}
+html[data-hl-sys="highlighter"] .m-gospel {
+  font-weight: 700; color: #042818;
+  background: linear-gradient(104deg, rgba(134, 239, 172, 0.92), rgba(74, 222, 128, 0.86));
+  padding: 1px 5px; border-radius: 4px 2px;
+}
+html[data-hl-sys="highlighter"] .m-covenant {
+  font-weight: 600; color: #052e2b;
+  background: linear-gradient(180deg, transparent 42%, rgba(94, 234, 212, 0.82) 42%, rgba(94, 234, 212, 0.82) 96%, transparent 96%);
+  padding: 0 4px; border-radius: 2px;
+}
+html[data-hl-sys="highlighter"] .m-warn {
+  font-weight: 700; color: #380716;
+  background: linear-gradient(104deg, rgba(254, 205, 211, 0.94), rgba(253, 164, 175, 0.9));
+  padding: 1px 5px; border-radius: 4px 2px;
+}
+html[data-hl-sys="highlighter"] .m-pivot {
+  font-weight: 700; color: #271a00;
+  background: linear-gradient(180deg, transparent 40%, rgba(254, 240, 138, 0.88) 40%, rgba(253, 224, 71, 0.86) 96%, transparent 96%);
+  padding: 0 4px; border-radius: 2px;
+}
+/* Highlighter Light (keep ink crisp dark & marker slightly softer bottom-stroke on covenant/pivot) */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="highlighter"] .m-covenant { color: #0f172a; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="highlighter"] .m-pivot { color: #0f172a; }
+html:not(:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]))[data-hl-sys="highlighter"] .m-covenant {
+  color: #ccfbf1;
+  background: linear-gradient(180deg, transparent 58%, rgba(45, 212, 191, 0.45) 58%, rgba(45, 212, 191, 0.45) 95%, transparent 95%);
+}
+html:not(:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]))[data-hl-sys="highlighter"] .m-pivot {
+  color: #fef9c3;
+  background: linear-gradient(180deg, transparent 58%, rgba(250, 204, 21, 0.42) 58%, rgba(250, 204, 21, 0.42) 95%, transparent 95%);
+}
+
+/* ============================================================================
+   SYSTEM 4: calligraphy — 🖋️ 钢笔精批
+   ZERO background boxes! Pure fountain-pen colored inks + varied underlines
+   ============================================================================ */
+html[data-hl-sys="calligraphy"] :is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) {
+  background: none !important;
+  padding: 0 1px;
+  border-radius: 0;
+}
+html[data-hl-sys="calligraphy"] .m-core {
+  font-size: 1.06em; font-weight: 700; color: #ffd966;
+  border-bottom: 3px double #f5c542; padding-bottom: 1px;
+}
+html[data-hl-sys="calligraphy"] .m-struct {
+  font-weight: 700; color: #60a5fa;
+  border-bottom: 2px solid #60a5fa;
+}
+html[data-hl-sys="calligraphy"] .m-logic {
+  font-weight: 700; color: #c084fc;
+  border-bottom: 1.5px dashed #c084fc;
+}
+html[data-hl-sys="calligraphy"] .m-gospel {
+  font-weight: 600; color: #34d399;
+  text-decoration: underline wavy rgba(52, 211, 153, 0.85) 1.5px;
+  text-underline-offset: 4px;
+}
+html[data-hl-sys="calligraphy"] .m-covenant {
+  font-weight: 600; color: #2dd4bf;
+  border-bottom: 1.5px dotted #2dd4bf;
+}
+html[data-hl-sys="calligraphy"] .m-warn {
+  font-weight: 700; color: #fb7185;
+  text-decoration: underline wavy rgba(251, 113, 133, 0.9) 1.5px;
+  text-underline-offset: 4px;
+}
+html[data-hl-sys="calligraphy"] .m-pivot {
+  font-weight: 600; color: #fcd34d;
+  border-bottom: 1.5px solid rgba(252, 211, 77, 0.72);
+}
+/* Calligraphy Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-core { color: #9a3412; border-bottom-color: #c2410c; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-struct { color: #1d4ed8; border-bottom-color: #2563eb; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-logic { color: #7e22ce; border-bottom-color: #9333ea; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-gospel { color: #047857; text-decoration-color: #059669; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-covenant { color: #0f766e; border-bottom-color: #0d9488; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-warn { color: #be123c; text-decoration-color: #e11d48; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="calligraphy"] .m-pivot { color: #a16207; border-bottom-color: #ca8a04; }
+
+/* ============================================================================
+   SYSTEM 5: spotlight — 🎯 聚光背诵
+   Dims unmarked prose softly while core, structure, logic & gospel glow at 1.0
+   ============================================================================ */
+html[data-hl-sys="spotlight"] .t137-ann {
+  color: color-mix(in srgb, var(--tx, #e8ecf6) 44%, transparent) !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .t137-ann {
+  color: rgba(30, 41, 59, 0.42) !important;
+}
+html[data-hl-sys="spotlight"] .t137-ann a,
+html[data-hl-sys="spotlight"] .t137-ann .vref,
+html[data-hl-sys="spotlight"] .t137-ann .bref {
+  opacity: 0.92;
+}
+html[data-hl-sys="spotlight"] .m-core {
+  font-size: 1.08em; font-weight: 800; color: #fff3b0;
+  background: rgba(245, 196, 68, 0.2);
+  padding: 1px 6px; border-radius: 6px;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.38);
+}
+html[data-hl-sys="spotlight"] .m-struct { font-weight: 800; color: #7dd3fc; text-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
+html[data-hl-sys="spotlight"] .m-logic { font-weight: 700; color: #e9d5ff; }
+html[data-hl-sys="spotlight"] .m-gospel { font-weight: 700; color: #6ee7b7; }
+html[data-hl-sys="spotlight"] .m-covenant { font-weight: 600; color: #5eead4; }
+html[data-hl-sys="spotlight"] .m-warn { font-weight: 700; color: #fda4af; }
+html[data-hl-sys="spotlight"] .m-pivot { font-weight: 700; color: #fde68a; }
+/* Spotlight Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-core {
+  color: #7c2d12; background: rgba(251, 191, 36, 0.26); text-shadow: none;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-struct { color: #0369a1; text-shadow: none; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-logic { color: #6d28d9; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-gospel { color: #047857; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-covenant { color: #0f766e; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-warn { color: #be123c; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .m-pivot { color: #92400e; }
+
+/* ============================================================================
+   SYSTEM 6: rubric — 📜 改教朱批
+   16th-century Geneva & Heidelberg printed confession rubrication
+   ============================================================================ */
+html[data-hl-sys="rubric"] .m-core {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  font-size: 1.08em; font-weight: 700; color: #ff8b7b;
+  border-bottom: 1.5px solid rgba(255, 139, 123, 0.72);
+  padding: 0 3px;
+}
+html[data-hl-sys="rubric"] .m-struct {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-weight: 700; color: #f6cc6c;
+  border: 1px solid rgba(246, 204, 108, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  padding: 0 5px; border-radius: 3px;
+}
+html[data-hl-sys="rubric"] .m-logic {
+  font-weight: 700; color: #93c5fd;
+}
+html[data-hl-sys="rubric"] .m-gospel {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-weight: 600; color: #86efac;
+  border-bottom: 1px solid rgba(134, 239, 172, 0.5);
+}
+html[data-hl-sys="rubric"] .m-covenant {
+  color: #e7c896;
+  border-bottom: 1px dotted rgba(231, 200, 150, 0.65);
+}
+html[data-hl-sys="rubric"] .m-warn {
+  font-weight: 700; color: #f87171;
+  background: rgba(220, 38, 38, 0.14);
+  padding: 0 4px; border-radius: 3px;
+}
+html[data-hl-sys="rubric"] .m-pivot {
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  font-weight: 600; color: #fca5a5;
+}
+/* Rubric Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-core { color: #b91c1c; border-bottom-color: rgba(185, 28, 28, 0.6); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-struct { color: #854d0e; border-color: rgba(161, 98, 7, 0.45); background: rgba(234, 179, 8, 0.1); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-logic { color: #1e40af; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-gospel { color: #166534; border-bottom-color: rgba(22, 101, 52, 0.45); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-covenant { color: #713f12; border-bottom-color: rgba(113, 63, 18, 0.5); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-warn { color: #991b1b; background: rgba(220, 38, 38, 0.1); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="rubric"] .m-pivot { color: #9a3412; }
+
+/* ============================================================================
+   SYSTEM 7: capsule — 🏷️ 逻辑胶囊
+   Crisp micro-bordered geometric knowledge badges & logical tag chips
+   ============================================================================ */
+html[data-hl-sys="capsule"] .m-core {
+  font-size: 1.04em; font-weight: 700; color: #fef08a;
+  background: rgba(234, 179, 8, 0.18);
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  padding: 1px 8px; border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+html[data-hl-sys="capsule"] .m-struct {
+  font-size: 0.96em; font-weight: 700; color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-left: 3px solid #38bdf8;
+  padding: 1px 7px; border-radius: 5px;
+}
+html[data-hl-sys="capsule"] .m-logic {
+  font-size: 0.93em; font-weight: 700; color: #d8b4fe;
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  padding: 0 6px; border-radius: 999px;
+}
+html[data-hl-sys="capsule"] .m-gospel {
+  font-size: 0.96em; font-weight: 600; color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  padding: 0 7px; border-radius: 999px;
+}
+html[data-hl-sys="capsule"] .m-covenant {
+  font-size: 0.95em; color: #5eead4;
+  border: 1px dashed rgba(45, 212, 191, 0.52);
+  padding: 0 6px; border-radius: 6px;
+}
+html[data-hl-sys="capsule"] .m-warn {
+  font-size: 0.95em; font-weight: 700; color: #fda4af;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(251, 113, 133, 0.58);
+  padding: 0 7px; border-radius: 6px;
+}
+html[data-hl-sys="capsule"] .m-pivot {
+  font-size: 0.96em; font-weight: 600; color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  padding: 0 7px; border-radius: 999px;
+}
+/* Capsule Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-core { color: #78350f; background: rgba(254, 243, 199, 0.85); border-color: #d97706; box-shadow: 0 1px 3px rgba(180, 83, 9, 0.12); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-struct { color: #075985; background: rgba(224, 242, 254, 0.85); border-color: #0284c7; border-left-color: #0284c7; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-logic { color: #6b21a8; background: rgba(243, 232, 255, 0.65); border-color: #9333ea; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-gospel { color: #065f46; background: rgba(209, 250, 229, 0.82); border-color: #059669; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-covenant { color: #115e59; border-color: #0d9488; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-warn { color: #9f1239; background: rgba(255, 228, 230, 0.82); border-color: #e11d48; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="capsule"] .m-pivot { color: #92400e; background: rgba(254, 249, 195, 0.72); border-color: #ca8a04; }
+
+/* ============================================================================
+   SYSTEM 8: editorial — 📰 精装书评
+   Refined academic monograph: muted jewel tones + top/bottom hairline rules
+   ============================================================================ */
+html[data-hl-sys="editorial"] .m-core {
+  font-size: 1.07em; font-weight: 700; color: #f5d08a;
+  border-top: 1px solid rgba(245, 208, 138, 0.42);
+  border-bottom: 1.5px solid rgba(245, 208, 138, 0.75);
+  padding: 1px 4px;
+}
+html[data-hl-sys="editorial"] .m-struct {
+  font-weight: 700; letter-spacing: 0.04em; color: #93c5fd;
+  background: rgba(59, 130, 246, 0.11);
+  padding: 0 5px; border-radius: 3px;
+}
+html[data-hl-sys="editorial"] .m-logic {
+  font-weight: 600; color: #c4b5fd;
+  text-decoration: underline rgba(196, 181, 253, 0.45) 1px;
+  text-underline-offset: 3px;
+}
+html[data-hl-sys="editorial"] .m-gospel {
+  font-weight: 600; color: #86c9a8;
+}
+html[data-hl-sys="editorial"] .m-covenant {
+  color: #a5b4fc;
+}
+html[data-hl-sys="editorial"] .m-warn {
+  font-weight: 600; color: #e5989b;
+  border-bottom: 1px solid rgba(229, 152, 155, 0.65);
+}
+html[data-hl-sys="editorial"] .m-pivot {
+  font-weight: 600; color: #e9c46a;
+  border-bottom: 1px solid rgba(233, 196, 106, 0.45);
+}
+/* Editorial Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-core { color: #78350f; border-top-color: rgba(146, 64, 14, 0.35); border-bottom-color: #92400e; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-struct { color: #1e3a8a; background: rgba(30, 58, 138, 0.07); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-logic { color: #4c1d95; text-decoration-color: rgba(76, 29, 149, 0.4); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-gospel { color: #14532d; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-covenant { color: #312e81; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-warn { color: #881337; border-bottom-color: rgba(136, 19, 55, 0.55); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="editorial"] .m-pivot { color: #854d0e; border-bottom-color: rgba(133, 77, 14, 0.45); }
+
+/* ============================================================================
+   SYSTEM 9: gemstone — 💎 晶钻流光
+   Vivid high-saturation jewel palette with subtle luminous glow
+   ============================================================================ */
+html[data-hl-sys="gemstone"] .m-core {
+  font-size: 1.07em; font-weight: 800; color: #fff7cc;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.34), rgba(249, 115, 22, 0.24));
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  padding: 1px 7px; border-radius: 7px;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+}
+html[data-hl-sys="gemstone"] .m-struct {
+  font-weight: 800; color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.28));
+  padding: 1px 6px; border-radius: 6px;
+}
+html[data-hl-sys="gemstone"] .m-logic {
+  font-weight: 700; color: #f3e8ff;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.24));
+  padding: 0 5px; border-radius: 5px;
+}
+html[data-hl-sys="gemstone"] .m-gospel {
+  font-weight: 700; color: #d1fae5;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(6, 182, 212, 0.22));
+  padding: 1px 6px; border-radius: 6px;
+}
+html[data-hl-sys="gemstone"] .m-covenant {
+  font-weight: 600; color: #ccfbf1;
+  background: rgba(20, 184, 166, 0.25);
+  padding: 0 5px; border-radius: 5px;
+}
+html[data-hl-sys="gemstone"] .m-warn {
+  font-weight: 700; color: #ffe4e6;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.36), rgba(225, 29, 72, 0.24));
+  padding: 1px 6px; border-radius: 6px;
+}
+html[data-hl-sys="gemstone"] .m-pivot {
+  font-weight: 700; color: #fef3c7;
+  background: rgba(245, 158, 11, 0.26);
+  padding: 0 6px; border-radius: 5px;
+}
+/* Gemstone Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-core { color: #7c2d12; background: linear-gradient(135deg, rgba(254, 215, 170, 0.72), rgba(253, 224, 71, 0.65)); border-color: #ea580c; text-shadow: none; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-struct { color: #0c4a6e; background: linear-gradient(135deg, rgba(186, 230, 253, 0.78), rgba(199, 210, 254, 0.72)); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-logic { color: #581c87; background: linear-gradient(135deg, rgba(233, 213, 255, 0.78), rgba(251, 207, 232, 0.68)); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-gospel { color: #064e3b; background: linear-gradient(135deg, rgba(167, 243, 208, 0.78), rgba(165, 243, 252, 0.68)); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-covenant { color: #134e4a; background: rgba(153, 246, 228, 0.62); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-warn { color: #881337; background: linear-gradient(135deg, rgba(254, 205, 211, 0.8), rgba(253, 164, 175, 0.65)); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="gemstone"] .m-pivot { color: #78350f; background: rgba(253, 230, 138, 0.72); }
+
+/* ============================================================================
+   SYSTEM 10: breeze — 🍃 清风微注
+   Ultra-light minimalist study aesthetic for calm long reading sessions
+   ============================================================================ */
+html[data-hl-sys="breeze"] .m-core {
+  font-size: 1.03em; font-weight: 600; color: #f6d57a;
+  background: rgba(246, 213, 122, 0.08);
+  border-bottom: 1px solid rgba(246, 213, 122, 0.55);
+  padding: 0 3px; border-radius: 3px;
+}
+html[data-hl-sys="breeze"] .m-struct { font-weight: 600; color: #93c5fd; border-bottom: 1px solid rgba(147, 197, 253, 0.35); }
+html[data-hl-sys="breeze"] .m-logic { color: #d8b4fe; }
+html[data-hl-sys="breeze"] .m-gospel { color: #86efac; border-bottom: 1px solid rgba(134, 239, 172, 0.3); }
+html[data-hl-sys="breeze"] .m-covenant { color: #99f6e4; }
+html[data-hl-sys="breeze"] .m-warn { color: #fca5a5; border-bottom: 1px dotted rgba(252, 165, 165, 0.48); }
+html[data-hl-sys="breeze"] .m-pivot { color: #fde68a; }
+/* Breeze Light */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-core { color: #92400e; background: rgba(251, 191, 36, 0.11); border-bottom-color: rgba(180, 83, 9, 0.45); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-struct { color: #1d4ed8; border-bottom-color: rgba(29, 78, 216, 0.28); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-logic { color: #6d28d9; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-gospel { color: #047857; border-bottom-color: rgba(4, 120, 87, 0.26); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-covenant { color: #0f766e; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-warn { color: #be123c; border-bottom-color: rgba(190, 18, 60, 0.38); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="breeze"] .m-pivot { color: #a16207; }
+
+/* ============================================================================
+   SYSTEM 11: off — 🚫 纯读关闭
+   ============================================================================ */
+html[data-hl-sys="off"] :is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) {
+  color: inherit !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  font-family: inherit !important;
+  letter-spacing: inherit !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html[data-hl-sys="off"] .t137-ann {
+  color: inherit !important;
+}

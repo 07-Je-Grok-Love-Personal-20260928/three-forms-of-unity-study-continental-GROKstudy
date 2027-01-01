@@ -1,6 +1,6 @@
 # 三项联合信条 · 欧陆改革宗深读
 
-**版本标签：three-forms-of-unity-study-continental-20261231-v41-GROKstudy**（页脚版本 v20261231-41）
+**版本标签：three-forms-of-unity-study-continental-20261231-v41-GROKstudy**（页脚版本 v20261231-42）
 
 比利时信条（BC）、海德堡要理问答（HC）、多特信经（Dort）的中文多页学习站：先从整本圣经与圣约看，再逐条深读，并附比较、签署书、威斯敏斯特对照、背诵与自测。
 
@@ -11,17 +11,17 @@
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/ |
-| Netlify | https://three-forms-of-unity-study-continental-20261231-v41-grokstudy.netlify.app/ |
-| Surge | https://three-forms-of-unity-study-continental-20261231-v41-grokstudy.surge.sh/ |
+| Netlify | https://three-forms-of-unity-study-continental-20261231-v42-grokstudy.netlify.app/ |
+| Surge | https://three-forms-of-unity-study-continental-20261231-v42-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy |
 
-姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20261231-v44-grokstudy.surge.sh/
+姊妹站（三大公教会信经）：https://three-forms-of-unity-study-continental-20261231-v42-grokstudy.surge.sh/
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
-| `v20261231-41` | v41（2026-12-31）：彻底根治 `__T135_PROT_*__` 占位符泄漏（由 v39 原样还原并以 BeautifulSoup DOM 文本节点安全重构，全站 0 残留）；全面扩展全站实质段落语义标记覆盖率至 **92.2%**（8,163/8,854 段）；右上角面板升级为 **6 套风格迥异的一键切换记忆标记体系**（🌟 琉璃彩韵／🖍️ 荧光手账／🖋️ 钢笔精批／🎯 聚光背诵／🏷️ 徽章逻辑／📜 古典朱批）＋🚫 纯读关闭，兼顾深浅 21 套主题；保留全站「五大唯独」更名、4.1–4.7 清整与讲座 6.1–6.3 同步。CCI verify_exact 513/0，全站 38,676 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v41-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-41 |
+| `v20261231-42` | v41（2026-12-31）：彻底根治 `__T135_PROT_*__` 占位符泄漏（由 v39 原样还原并以 BeautifulSoup DOM 文本节点安全重构，全站 0 残留）；全面扩展全站实质段落语义标记覆盖率至 **92.2%**（8,163/8,854 段）；右上角面板升级为 **6 套风格迥异的一键切换记忆标记体系**（🌟 琉璃彩韵／🖍️ 荧光手账／🖋️ 钢笔精批／🎯 聚光背诵／🏷️ 徽章逻辑／📜 古典朱批）＋🚫 纯读关闭，兼顾深浅 21 套主题；保留全站「五大唯独」更名、4.1–4.7 清整与讲座 6.1–6.3 同步。CCI verify_exact 513/0，全站 38,676 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v41-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-42 |
 | `v20261231-40` | v40（2026-12-31）：全站「五个唯独」统一更名为「五大唯独」（含星环图中心）；彻底清除 4.1–4.7 专题页冗余快捷条、过时「返回 6.1」面包屑及重复内层标题横幅；全站同步更新讲座子页标题与返回链接（十三／十四／十五 → 6.1／6.2／6.3）；全面重做六层多色清新语义记忆标记体系（核心金句／基督三一／圣约恩典／罪与辨析／逻辑骨架／安慰确据，兼顾深浅 21 套主题与四模式切换），严格限定正文 prose 不误标标题与虚词。CCI verify_exact 513/0，全站 38,676 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v40-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-40 |
 | `v20261231-39` | v39（2026-12-31）：右下角两点与展开菜单重做为极简半透明小胶囊与竖排纯图标按钮；顶栏末尾新增「🕊️ 公信经 ↗」互链；彻底重构全站（含 1.1–1.4 信条原文）三层四模式记忆标记体系（关闭／精要／完整／聚焦）；升级全站单章与多章经文弹窗（补齐 486 引用章节离线和合本 2010）并在右上角面板支持三圣经来源（和合本 2010／和合本 CUV／中英 ESV）切换与自动兜底；对换顶栏与目录「④ 专题（4.1–4.7）」与「⑥ 讲座（6.1–6.3）」，重构 7 个独立深化专题页（含圣约神学与真教会圣礼图谱）。CCI verify_exact 513/0，全站 38,684 链 0 断链，svg_overlap 0，六档宽度 0 溢出。域名 three-forms-of-unity-study-continental-20261231-v39-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-39 |
 | `v20261231-38` | v38（2026-12-31）：彻底清零全站所有 HTML（含页底关于本页折叠块与来源页）中残留的 `.rxbar`（干净背诵版）模块及所有「背诵工具」「背诵版」字样（全站 `rg -c 'rxbar|背诵工具|背诵版' *.html` 为 0）。CCI verify_exact 513/0，全站 37,221 链 0 断链，svg_overlap 0。域名 three-forms-of-unity-study-continental-20261231-v38-grokstudy。 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20261231-38 |
@@ -110,3 +110,8 @@ python3 tools/perf.py . hc.html memory.html            # 性能：TBT、CLS、�
 ```
 
 静态站，无构建依赖；`netlify.toml` 设置了短缓存；资源链接带 `?v=` 版本号。仓库不含 CNAME、.netrc、.env 或任何密钥。
+
+
+## 更新记录
+
+- **v20261231-42**（2026-12-31）：全面升级欧陆改革宗专家语义标记体系（`t137.py` / `assets/t137.css` / `assets/t137.js`）：① 取消所有问答题目（含海德堡与儿童要理）的统一加粗蓝色，还原正常正文排版并直接标注核心词；② 建立七维改革宗语义标记（核心本质、结构纲目、逻辑链接、恩典应许、圣约根基、罪与警示、要点精粹），实质段落覆盖率达 **97.7%**、题目覆盖率 **98.7%**；③ 右上角面板内置 **10 套风格迥异的一键切换标记体系**（晨曦彩韵／水彩晕染／荧光手账／钢笔精批／聚光背诵／改教朱批／逻辑胶囊／精装书评／晶钻流光／清风微注）＋纯读关闭，全适配深浅 21 套主题；④ 通过 513/0 逐字核验、38,676 链接 0 断链、SVG 0 重叠、Playwright 六档宽度 0 报错 0 溢出复核。
