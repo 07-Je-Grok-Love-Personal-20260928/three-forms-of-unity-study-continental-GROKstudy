@@ -1,0 +1,179 @@
+/* t135: High-craft 6-tier harmonious visual memory annotation system (dark + light themes),
+   clean topic lead styling, zero redundant subbars/breadcrumbs */
+
+/* === 1. Clean Topic Lead Paragraph === */
+.t135-lead {
+  margin: 4px 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--hi, var(--tx, #e8ecf6));
+  background: color-mix(in srgb, var(--gold, #d4af37) 8%, transparent);
+  border-left: 3px solid var(--gold, #d4af37);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t135-lead {
+  color: #1e293b;
+  background: rgba(217, 155, 18, 0.08);
+  border-left-color: #b47818;
+}
+
+/* === 2. Museum-Grade 6-Tier Visual Memory Annotation System (Dark Themes Default) === */
+/* Tier 1: 核心金句 / 本质结论 — larger, luminous warm honey-gold wash + crisp gold underline */
+.hl-core {
+  font-size: 1.07em;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 190, 66, 0.16);
+  padding: 1px 5px;
+  border-radius: 5px;
+  border-bottom: 1.5px solid rgba(245, 190, 66, 0.58);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* Tier 2: 三一神与基督位格工作 — fresh cerulean-sky text + airy sky wash */
+.hl-christ {
+  font-weight: 600;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.13);
+  padding: 0.5px 4px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* Tier 3: 圣约与救赎恩典 — fresh emerald-jade text + soft mint wash + teal hairline */
+.hl-cov {
+  font-weight: 600;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 0.5px 4px;
+  border-radius: 4px;
+  border-bottom: 1.5px solid rgba(52, 211, 153, 0.48);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* Tier 4: 罪、败坏与对比辨析 — refined rose-coral text + soft petal tint */
+.hl-warn {
+  font-weight: 600;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.13);
+  padding: 0.5px 4px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* Tier 5: 结构编号与逻辑骨架 — crisp royal-lavender text + delicate underline (NO loud pill box!) */
+.hl-logic {
+  font-size: 0.98em !important;
+  font-weight: 700 !important;
+  color: #c4b5fd !important;
+  background: transparent !important;
+  padding: 0 1px !important;
+  border-radius: 0 !important;
+  border-bottom: 1.5px solid rgba(167, 139, 250, 0.65) !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease;
+}
+
+/* Tier 6: 安慰、确据与永生颂赞 — slightly larger, soft iris-plum wash */
+.hl-glory {
+  font-size: 1.04em;
+  font-weight: 650;
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.16);
+  padding: 1px 4px;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+/* === 3. Vivid Mode Boost (.hl-vivid) === */
+html.hl-vivid .hl-core { background: rgba(245, 190, 66, 0.26); border-bottom-color: rgba(251, 191, 36, 0.9); }
+html.hl-vivid .hl-christ { background: rgba(56, 189, 248, 0.22); }
+html.hl-vivid .hl-cov { background: rgba(16, 185, 129, 0.22); border-bottom-color: rgba(52, 211, 153, 0.8); }
+html.hl-vivid .hl-warn { background: rgba(244, 63, 94, 0.22); }
+html.hl-vivid .hl-logic { background: rgba(167, 139, 250, 0.16); padding: 0 3px; border-radius: 4px; }
+html.hl-vivid .hl-glory { background: rgba(168, 85, 247, 0.26); }
+
+/* === 4. Light Themes — Crisp, Fresh, Editorial Ink Palette (WCAG AA+) === */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.15);
+  border-bottom-color: rgba(217, 119, 6, 0.55);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.11);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.11);
+  border-bottom-color: rgba(5, 150, 105, 0.45);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn {
+  color: #be123c;
+  background: rgba(225, 29, 72, 0.09);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  color: #6d28d9 !important;
+  background: transparent !important;
+  border-bottom-color: rgba(124, 58, 237, 0.52) !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory {
+  color: #6b21a8;
+  background: rgba(147, 51, 234, 0.10);
+}
+
+/* === 5. Four Live Modes (off / core / full / focus) === */
+html[data-hlmode="off"] :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory),
+html.mkoff :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory) {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Mode: core (精要) — only 核心金句 + 逻辑骨架 */
+html[data-hlmode="core"] :is(.hl-christ,.hl-cov,.hl-warn,.hl-glory) {
+  background: transparent !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Mode: focus (记忆聚焦) — gently dim secondary prose, keep all 6 semantic tiers crisp */
+html[data-hlmode="focus"] .t135-ann {
+  color: color-mix(in srgb, var(--tx, #e2e8f0) 54%, transparent);
+}
+html[data-hlmode="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t135-ann {
+  color: rgba(30, 41, 59, 0.52);
+}
+
+/* Compact 6-swatch legend in top-right panel */
+.t134-hl-legend {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 5px !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+.t134-hl-legend span {
+  font-size: 11px !important;
+}
