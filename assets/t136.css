@@ -1,0 +1,398 @@
+/* t136: 6 dramatically distinct one-click visual memory annotation systems + pure reading off mode,
+   tuned for both dark themes and all 10 light themes, plus refined typography & rhythm */
+
+/* === 0. Clean Typography & Rhythm Polish === */
+.t135-lead {
+  margin: 4px 0 16px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 14.8px;
+  line-height: 1.75;
+  color: var(--hi, var(--tx, #e8ecf6));
+  background: color-mix(in srgb, var(--gold, #d4af37) 9%, transparent);
+  border-left: 3px solid var(--gold, #d4af37);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t135-lead {
+  color: #1e293b;
+  background: rgba(217, 155, 18, 0.08);
+  border-left-color: #b47818;
+}
+#main p.ex, #main p.t136-ann {
+  line-height: 1.82;
+}
+#main .t136-ann :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory) {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+
+/* === Control Grid in #t131-thpop (7 one-click pills: 6 systems + off) === */
+.t136-sys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 5px;
+  width: 100%;
+}
+.t136-sys-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 6px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 15%, transparent);
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 6%, transparent);
+  color: var(--tx, #e8ecf6);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.t136-sys-btn.t136-off-btn {
+  grid-column: 1 / -1;
+}
+.t136-sys-btn[aria-pressed="true"] {
+  background: var(--gold, #d4af37);
+  color: #0b1020 !important;
+  border-color: transparent;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.28);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t136-sys-btn {
+  color: #1e293b;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.t136-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.t136-legend span {
+  font-size: 11px !important;
+}
+
+/* ==========================================================================
+   SYSTEM 1: glass — 🌟 琉璃彩韵 (Default: airy jewel glassmorphism)
+   ========================================================================== */
+html[data-hl-sys="glass"] .hl-core,
+html:not([data-hl-sys]) .hl-core {
+  font-size: 1.07em !important; font-weight: 700 !important;
+  color: #fde68a !important; background: rgba(245, 190, 66, 0.16) !important;
+  padding: 1px 5px !important; border-radius: 5px !important;
+  border-bottom: 1.5px solid rgba(245, 190, 66, 0.62) !important;
+}
+html[data-hl-sys="glass"] .hl-christ,
+html:not([data-hl-sys]) .hl-christ {
+  font-weight: 600 !important; color: #7dd3fc !important;
+  background: rgba(56, 189, 248, 0.13) !important;
+  padding: 0.5px 4px !important; border-radius: 4px !important; border: 0 !important;
+}
+html[data-hl-sys="glass"] .hl-cov,
+html:not([data-hl-sys]) .hl-cov {
+  font-weight: 600 !important; color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+  padding: 0.5px 4px !important; border-radius: 4px !important;
+  border-bottom: 1.5px solid rgba(52, 211, 153, 0.48) !important;
+}
+html[data-hl-sys="glass"] .hl-warn,
+html:not([data-hl-sys]) .hl-warn {
+  font-weight: 600 !important; color: #fda4af !important;
+  background: rgba(244, 63, 94, 0.13) !important;
+  padding: 0.5px 4px !important; border-radius: 4px !important; border: 0 !important;
+}
+html[data-hl-sys="glass"] .hl-logic,
+html:not([data-hl-sys]) .hl-logic {
+  font-size: 0.98em !important; font-weight: 700 !important;
+  color: #c4b5fd !important; background: transparent !important;
+  padding: 0 1px !important; border-radius: 0 !important;
+  border-bottom: 1.5px solid rgba(167, 139, 250, 0.65) !important;
+}
+html[data-hl-sys="glass"] .hl-glory,
+html:not([data-hl-sys]) .hl-glory {
+  font-size: 1.04em !important; font-weight: 650 !important;
+  color: #e9d5ff !important; background: rgba(168, 85, 247, 0.16) !important;
+  padding: 1px 4px !important; border-radius: 5px !important; border: 0 !important;
+}
+/* Glass Light */
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #92400e !important; background: rgba(245, 158, 11, 0.15) !important; border-bottom-color: rgba(217, 119, 6, 0.58) !important;
+}
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  color: #0369a1 !important; background: rgba(14, 165, 233, 0.11) !important;
+}
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov {
+  color: #047857 !important; background: rgba(16, 185, 129, 0.11) !important; border-bottom-color: rgba(5, 150, 105, 0.45) !important;
+}
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn {
+  color: #be123c !important; background: rgba(225, 29, 72, 0.09) !important;
+}
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  color: #6d28d9 !important; border-bottom-color: rgba(124, 58, 237, 0.55) !important;
+}
+html:is([data-hl-sys="glass"],:not([data-hl-sys])):is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory {
+  color: #6b21a8 !important; background: rgba(147, 51, 234, 0.11) !important;
+}
+
+/* ==========================================================================
+   SYSTEM 2: marker — 🖍️ 荧光手账 (Vibrant angled fluorescent highlighter swashes)
+   ========================================================================== */
+html[data-hl-sys="marker"] .hl-core {
+  font-size: 1.05em !important; font-weight: 800 !important;
+  color: #1c1402 !important;
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0.92) 0%, rgba(250, 204, 21, 0.95) 92%, rgba(253, 224, 71, 0.72) 100%) !important;
+  padding: 1px 6px !important; border-radius: 6px 2px 6px 2px !important; border: 0 !important;
+}
+html[data-hl-sys="marker"] .hl-christ {
+  font-weight: 700 !important; color: #082f49 !important;
+  background: linear-gradient(104deg, rgba(186, 230, 253, 0.9) 0%, rgba(125, 211, 252, 0.92) 100%) !important;
+  padding: 1px 5px !important; border-radius: 5px 2px 5px 2px !important; border: 0 !important;
+}
+html[data-hl-sys="marker"] .hl-cov {
+  font-weight: 700 !important; color: #022c22 !important;
+  background: linear-gradient(104deg, rgba(167, 243, 208, 0.9) 0%, rgba(110, 231, 183, 0.92) 100%) !important;
+  padding: 1px 5px !important; border-radius: 5px 2px 5px 2px !important; border: 0 !important;
+}
+html[data-hl-sys="marker"] .hl-warn {
+  font-weight: 700 !important; color: #4c0519 !important;
+  background: linear-gradient(104deg, rgba(254, 205, 211, 0.92) 0%, rgba(253, 164, 175, 0.92) 100%) !important;
+  padding: 1px 5px !important; border-radius: 5px 2px 5px 2px !important; border: 0 !important;
+}
+html[data-hl-sys="marker"] .hl-logic {
+  font-weight: 800 !important; color: #2e1065 !important;
+  background: linear-gradient(104deg, rgba(221, 214, 254, 0.92) 0%, rgba(196, 181, 253, 0.92) 100%) !important;
+  padding: 0.5px 5px !important; border-radius: 4px !important; border: 0 !important;
+}
+html[data-hl-sys="marker"] .hl-glory {
+  font-size: 1.03em !important; font-weight: 750 !important; color: #3b0764 !important;
+  background: linear-gradient(104deg, rgba(245, 208, 254, 0.92) 0%, rgba(232, 121, 249, 0.65) 100%) !important;
+  padding: 1px 5px !important; border-radius: 5px 2px 5px 2px !important; border: 0 !important;
+}
+
+/* ==========================================================================
+   SYSTEM 3: ink — 🖋️ 钢笔精批 (ZERO background boxes! Fountain-pen ink + varied underlines)
+   ========================================================================== */
+html[data-hl-sys="ink"] :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory) {
+  background: transparent !important;
+  padding: 0 1px !important;
+  border-radius: 0 !important;
+}
+html[data-hl-sys="ink"] .hl-core {
+  font-size: 1.06em !important; font-weight: 800 !important;
+  color: #fbbf24 !important;
+  border-bottom: 3px double #f59e0b !important;
+}
+html[data-hl-sys="ink"] .hl-christ {
+  font-weight: 700 !important; color: #38bdf8 !important;
+  border-bottom: 1.5px solid #38bdf8 !important;
+}
+html[data-hl-sys="ink"] .hl-cov {
+  font-weight: 700 !important; color: #34d399 !important;
+  border-bottom: 1.5px dotted #34d399 !important;
+}
+html[data-hl-sys="ink"] .hl-warn {
+  font-weight: 700 !important; color: #fb7185 !important;
+  text-decoration: underline wavy #fb7185 1.3px !important;
+  text-underline-offset: 4px !important;
+  border-bottom: 0 !important;
+}
+html[data-hl-sys="ink"] .hl-logic {
+  font-weight: 800 !important; color: #a78bfa !important;
+  border-bottom: 1.5px dashed #a78bfa !important;
+}
+html[data-hl-sys="ink"] .hl-glory {
+  font-size: 1.03em !important; font-weight: 700 !important; color: #e879f9 !important;
+  border-bottom: 1.5px solid rgba(232, 121, 249, 0.72) !important;
+}
+/* Ink Light */
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #9a5b0c !important; border-bottom-color: #b45309 !important;
+}
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  color: #0369a1 !important; border-bottom-color: #0284c7 !important;
+}
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov {
+  color: #047857 !important; border-bottom-color: #059669 !important;
+}
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn {
+  color: #be123c !important; text-decoration-color: #e11d48 !important;
+}
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  color: #6d28d9 !important; border-bottom-color: #7c3aed !important;
+}
+html[data-hl-sys="ink"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory {
+  color: #7e22ce !important; border-bottom-color: #9333ea !important;
+}
+
+/* ==========================================================================
+   SYSTEM 4: focus — 🎯 聚光背诵 (Dims filler text to 0.42; core & anchors glow at 1.0)
+   ========================================================================== */
+html[data-hl-sys="focus"] .t136-ann {
+  color: color-mix(in srgb, var(--tx, #e2e8f0) 42%, transparent) !important;
+}
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t136-ann {
+  color: rgba(30, 41, 59, 0.40) !important;
+}
+html[data-hl-sys="focus"] .hl-core {
+  font-size: 1.09em !important; font-weight: 800 !important;
+  color: #fef08a !important; background: rgba(234, 179, 8, 0.24) !important;
+  padding: 1px 6px !important; border-radius: 6px !important;
+  border-bottom: 2px solid #facc15 !important;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+html[data-hl-sys="focus"] .hl-christ {
+  font-weight: 700 !important; color: #bae6fd !important;
+  background: rgba(56, 189, 248, 0.20) !important; padding: 0.5px 4px !important; border-radius: 4px !important;
+}
+html[data-hl-sys="focus"] .hl-cov {
+  font-weight: 700 !important; color: #a7f3d0 !important;
+  background: rgba(16, 185, 129, 0.20) !important; padding: 0.5px 4px !important; border-radius: 4px !important;
+}
+html[data-hl-sys="focus"] .hl-warn {
+  font-weight: 700 !important; color: #fecdd3 !important;
+  background: rgba(244, 63, 94, 0.20) !important; padding: 0.5px 4px !important; border-radius: 4px !important;
+}
+html[data-hl-sys="focus"] .hl-logic {
+  font-weight: 800 !important; color: #ddd6fe !important;
+  background: rgba(139, 92, 246, 0.22) !important; padding: 0.5px 5px !important; border-radius: 4px !important;
+}
+html[data-hl-sys="focus"] .hl-glory {
+  font-size: 1.05em !important; font-weight: 750 !important; color: #f5d0fe !important;
+  background: rgba(192, 38, 211, 0.22) !important; padding: 1px 5px !important; border-radius: 5px !important;
+}
+/* Focus Light */
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #78350f !important; background: rgba(245, 158, 11, 0.24) !important; border-bottom-color: #d97706 !important; text-shadow: none;
+}
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ { color: #075985 !important; }
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov { color: #065f46 !important; }
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn { color: #9f1239 !important; }
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic { color: #5b21b6 !important; }
+html[data-hl-sys="focus"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory { color: #6b21a8 !important; }
+
+/* ==========================================================================
+   SYSTEM 5: pill — 🏷️ 徽章逻辑 (Crisp bordered rounded knowledge capsules)
+   ========================================================================== */
+html[data-hl-sys="pill"] :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory) {
+  padding: 1px 8px !important;
+  margin: 0 1.5px !important;
+  border-radius: 999px !important;
+  font-size: 0.96em !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+html[data-hl-sys="pill"] .hl-core {
+  font-size: 1.02em !important; color: #fef08a !important;
+  background: rgba(234, 179, 8, 0.18) !important; border: 1.2px solid rgba(250, 204, 21, 0.65) !important;
+}
+html[data-hl-sys="pill"] .hl-christ {
+  color: #bae6fd !important; background: rgba(14, 165, 233, 0.16) !important; border: 1.2px solid rgba(56, 189, 248, 0.58) !important;
+}
+html[data-hl-sys="pill"] .hl-cov {
+  color: #a7f3d0 !important; background: rgba(16, 185, 129, 0.16) !important; border: 1.2px solid rgba(52, 211, 153, 0.58) !important;
+}
+html[data-hl-sys="pill"] .hl-warn {
+  color: #fecdd3 !important; background: rgba(244, 63, 94, 0.16) !important; border: 1.2px solid rgba(251, 113, 133, 0.58) !important;
+}
+html[data-hl-sys="pill"] .hl-logic {
+  color: #ddd6fe !important; background: rgba(139, 92, 246, 0.18) !important; border: 1.2px solid rgba(167, 139, 250, 0.62) !important;
+}
+html[data-hl-sys="pill"] .hl-glory {
+  color: #f5d0fe !important; background: rgba(192, 38, 211, 0.18) !important; border: 1.2px solid rgba(232, 121, 249, 0.58) !important;
+}
+/* Pill Light */
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #92400e !important; background: rgba(245, 158, 11, 0.14) !important; border-color: rgba(217, 119, 6, 0.5) !important;
+}
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  color: #0369a1 !important; background: rgba(14, 165, 233, 0.1) !important; border-color: rgba(2, 132, 199, 0.42) !important;
+}
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov {
+  color: #047857 !important; background: rgba(16, 185, 129, 0.1) !important; border-color: rgba(5, 150, 105, 0.42) !important;
+}
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn {
+  color: #be123c !important; background: rgba(225, 29, 72, 0.08) !important; border-color: rgba(225, 29, 72, 0.4) !important;
+}
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  color: #6d28d9 !important; background: rgba(124, 58, 237, 0.1) !important; border-color: rgba(124, 58, 237, 0.42) !important;
+}
+html[data-hl-sys="pill"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory {
+  color: #7e22ce !important; background: rgba(147, 51, 234, 0.1) !important; border-color: rgba(147, 51, 234, 0.42) !important;
+}
+
+/* ==========================================================================
+   SYSTEM 6: rubric — 📜 古典朱批 (16th-century Geneva/Heidelberg crimson & antique gold)
+   ========================================================================== */
+html[data-hl-sys="rubric"] .hl-core {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif !important;
+  font-size: 1.08em !important; font-weight: 800 !important;
+  color: #ff8a80 !important; background: rgba(200, 58, 50, 0.14) !important;
+  padding: 1px 5px !important; border-radius: 3px !important;
+  border-bottom: 2px solid rgba(255, 122, 112, 0.72) !important;
+}
+html[data-hl-sys="rubric"] .hl-christ {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif !important;
+  font-weight: 700 !important; color: #f5c85c !important;
+  background: transparent !important; border-bottom: 1.5px solid rgba(245, 200, 92, 0.65) !important;
+}
+html[data-hl-sys="rubric"] .hl-cov {
+  font-weight: 700 !important; color: #eab676 !important;
+  background: rgba(212, 163, 115, 0.12) !important; padding: 0 3px !important; border-radius: 3px !important;
+}
+html[data-hl-sys="rubric"] .hl-warn {
+  font-weight: 700 !important; color: #ff6b6b !important;
+  background: transparent !important; border-bottom: 1.5px dotted rgba(255, 107, 107, 0.75) !important;
+}
+html[data-hl-sys="rubric"] .hl-logic {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif !important;
+  font-weight: 800 !important; color: #ff9e80 !important;
+  background: transparent !important; border-bottom: 1.5px double rgba(255, 158, 128, 0.72) !important;
+}
+html[data-hl-sys="rubric"] .hl-glory {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif !important;
+  font-size: 1.05em !important; font-weight: 700 !important; color: #ffd54f !important;
+  background: rgba(255, 213, 79, 0.12) !important; padding: 0.5px 4px !important; border-radius: 3px !important;
+}
+/* Rubric Light (authentic vermilion-crimson & antique ochre on parchment) */
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-core {
+  color: #a61c1c !important; background: rgba(185, 28, 28, 0.08) !important; border-bottom-color: rgba(166, 28, 28, 0.65) !important;
+}
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-christ {
+  color: #9a5b0c !important; border-bottom-color: rgba(154, 91, 12, 0.62) !important;
+}
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-cov {
+  color: #7c4a15 !important; background: rgba(161, 98, 7, 0.08) !important;
+}
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-warn {
+  color: #b91c1c !important; border-bottom-color: rgba(185, 28, 28, 0.65) !important;
+}
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-logic {
+  color: #991b1b !important; border-bottom-color: rgba(153, 27, 27, 0.65) !important;
+}
+html[data-hl-sys="rubric"]:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .hl-glory {
+  color: #854d0e !important; background: rgba(202, 138, 4, 0.1) !important;
+}
+
+/* ==========================================================================
+   SYSTEM 7: off — 🚫 纯读关闭 (Pure clean text, zero marks)
+   ========================================================================== */
+html[data-hl-sys="off"] :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory),
+html.mkoff :is(.hl-core,.hl-christ,.hl-cov,.hl-warn,.hl-logic,.hl-glory) {
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
