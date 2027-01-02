@@ -499,3 +499,26 @@ html[data-hl-sys="off"] .t138-ann, html[data-hl-sys="off"] .t137-ann { color: in
 .angs .ang{min-width:0;box-sizing:border-box;overflow-wrap:anywhere;}
 @media (max-width:960px){.angs{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
 @media (max-width:600px){.angs{grid-template-columns:1fr !important;}}
+
+
+/* t144 polish: contrast fixes for sister link, verse refs, jump pills, core badges */
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t134-sister-link,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t134-sister-link .t134-ext,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) button.vref,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .vref {
+  color: #6b3d06 !important;
+}
+.mm-jump {
+  background: #fffdf8 !important;
+  color: #5a3400 !important;
+  border-color: rgba(90, 52, 0, 0.45) !important;
+}
+html[data-theme=eye] .core-n,
+html[data-theme=eye] i.core-n {
+  color: #ffffff !important;
+}
+html:is([data-theme=starry],[data-theme=ocean],[data-theme=inkjade],[data-theme=navy],[data-theme=charcoal],[data-theme=graphite],[data-theme=lights],[data-theme=dim],[data-theme=grape],[data-theme=jade],[data-theme=amber]) .bref,
+html:is([data-theme=starry],[data-theme=ocean],[data-theme=inkjade],[data-theme=navy],[data-theme=charcoal],[data-theme=graphite],[data-theme=lights],[data-theme=dim],[data-theme=grape],[data-theme=jade],[data-theme=amber]) .vref,
+html:is([data-theme=starry],[data-theme=ocean],[data-theme=inkjade],[data-theme=navy],[data-theme=charcoal],[data-theme=graphite],[data-theme=lights],[data-theme=dim],[data-theme=grape],[data-theme=jade],[data-theme=amber]) button.vref {
+  color: #f3d98b !important;
+}

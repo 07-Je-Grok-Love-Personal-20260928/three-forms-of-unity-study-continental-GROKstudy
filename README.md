@@ -1,26 +1,27 @@
 # 三项联合信条 · 欧陆改革宗深读
 
-**版本标签：three-forms-of-unity-study-continental-20270102-v49-GROKstudy**（页脚版本 v20270102-49）
+**版本标签：three-forms-of-unity-study-continental-20270102-v50-GROKstudy**（页脚版本 v20270102-50）
 
 比利时信条（BC）、海德堡要理问答（HC）、多特信经（Dort）的中文多页学习站：先从整本圣经与圣约看，再逐条深读，并附比较、签署书、威斯敏斯特对照、背诵与自测。
 
 **三项联合信条与三大信经原文，以及全站中文引号引文，均逐字取自 [CCI《赞美手册》中文版](https://ccifellowship.org/books/book-of-praise)**（构建时由程序核对）。
 
-## 当前版本链接（v49）
+## 当前版本链接（v50）
 
 | 部署 | 地址 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/three-forms-of-unity-study-continental-GROKstudy/ |
-| Netlify | https://three-forms-of-unity-study-continental-20270102-v49-grokstudy.netlify.app/ |
-| Surge | https://three-forms-of-unity-study-continental-20270102-v49-grokstudy.surge.sh/ |
+| Netlify | https://three-forms-of-unity-study-continental-20270102-v50-grokstudy.netlify.app/ |
+| Surge | https://three-forms-of-unity-study-continental-20270102-v50-grokstudy.surge.sh/ |
 | 代码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy |
 
-姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20270102-v49-grokstudy.surge.sh/
+姊妹站（三大公教会信经）：https://three-ecumenical-creeds-continental-20270102-v50-grokstudy.surge.sh/
 
 ## 发布（Releases）——随时恢复
 
 | 标签 | 说明 | 链接 |
 |---|---|---|
+| `v20270102-50` | v50（2027-01-02）：在删除黄色导图横幅的基础上做全站细节打磨。页眉旧「第X部分」眉标改为当前编号；页签、上下页与检索数据中的「1.1 圣经」改为「2.1 圣经」；修正若干过时交叉引用。对比度：浅色主题姊妹站链接与经文按钮加深，导图跳转胶囊底色改为近白，护眼绿主题核心序号改为白字，深色主题经文引用改为浅金。CCI 513/0。 | [v20270102-50](https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20270102-50) |
 | `v20270102-49` | v49（2027-01-02）：删除海德堡 52 主日与威斯敏斯特小要理 31 专题原版排版导图中重复出现的黄色部分横幅（`.mm-part-bar`），将「前往 1.1 原文第 N 主日 →」／「对照海德堡 LD N →」跳转胶囊移至淡绿小节标题栏右侧；表格、大括号与四色高亮保持不变 | [v20270102-49](https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20270102-49) |
 | `v20270102-48` | v48（2027-01-02）：① 全站 46 页将所有三级目录与正文节标题由 `X.Y.Z` 统一优化为清爽中文序号 `一、二、三、…`（188 个节标题、351 处左侧目录、85 处核心徽章全部更新，0 处三段数字残留）；② 精简海德堡（52 主日）与威斯敏斯特小要理问答（107 问）思维导图表格：删除冗余最左列（`主日`／`问`）及表头括号说明，呈现极简 `主题｜要点｜概况` 与 `主题｜概况`；③ 修复正文卡片中 5 处旧交叉引用（如 `见第六部分` → `见 5.2 威斯敏斯特标准对照`）；CCI 513/0、链接 38,860/0、SVG 重叠 0、6 视口 0 溢出 | [v20270102-48](https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20270102-48) |
 | `v20270102-47` | v47（2027-01-02）：① 融合 Wes3 风格三行思维导图工具栏（`原版排版导图`／`全景思维导图`／`六阶教义流程图`＋`◀ 上一图 1/52 下一图 ▶`＋`📌 单图聚焦`＋部类筛选＋紧凑单行主日/专题胶囊）全面升级海德堡（52 主日）与威斯敏斯特小要理问答（107 问）交互图谱；② 全站 46 页实现 1/2/3 级目录规范编号（188 个二级节标题、351 处左侧目录链接与 85 处 `一句话核心` 徽章全部同步为 `X.Y.N`），优化 `3.1 海德堡深读` 章节逻辑顺序；③ 修复 `.angs` 六卡栅格排版为 3×2 均衡布局；CCI 513/0、链接 38,860/0、SVG 重叠 0、6 视口 0 溢出 | [v20270102-47](https://github.com/07-Je-Grok-Love-Personal-20260928/three-forms-of-unity-study-continental-GROKstudy/releases/tag/v20270102-47) |
