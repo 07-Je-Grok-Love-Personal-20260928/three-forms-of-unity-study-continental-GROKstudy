@@ -5,10 +5,10 @@
   var META={night:'#0f1011',lights:'#000000',dim:'#15202b',paper:'#f0f2f5',warm:'#fbfbfa',mono:'#ffffff'};
   try{
     var t=localStorage.getItem('ui.theme');
-    var n=AL[t]||(OK[t]?t:'starry'); if(!n||n==='night')n='starry';
+    var n=AL[t]||(OK[t]?t:'dawn'); if(!n||n==='night')n='dawn';
     if(n!==t){localStorage.setItem('ui.theme',n);t=n;
       var de=document.documentElement;
-      de.setAttribute('data-theme', (!t||t==='night')?'starry':t);
+      de.setAttribute('data-theme', (!t||t==='night')?'dawn':t);
       var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',META[t]);
     }
   }catch(e){}

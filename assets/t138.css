@@ -1,0 +1,495 @@
+/* t138: Flagship upgrade — dawn default light polish, 12 annotation systems x 12 WCAG-AA color palettes,
+   unified 3-tab top-right Settings Center, universal 5-source Bible popup, 60fps smooth scroll */
+
+/* ============================================================================
+   1. QUESTION TYPOGRAPHY NORMALIZATION (NO UNIFORM BOLD BLUE)
+   ============================================================================ */
+h4.qh.qq,
+main h4.qh.qq,
+article.cq .cq-q,
+main .cq-q,
+p.cq-q,
+.hc-q,
+.qa-q {
+  font-weight: 400 !important;
+  font-size: 1rem !important;
+  line-height: var(--t138-lh, 1.82) !important;
+  color: color-mix(in srgb, var(--tx, #e8ecf6), var(--dkc, #000) var(--dk, 0%)) !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  border-top: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 11%, transparent) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 4px !important;
+  margin: 16px 0 4px !important;
+  box-shadow: none !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) article.cq .cq-q,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main .cq-q,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) p.cq-q {
+  font-weight: 400 !important;
+  color: color-mix(in srgb, var(--tx, #1e293b), var(--dkc, #000) var(--dk, 0%)) !important;
+  background: transparent !important;
+  border-top-color: rgba(15, 23, 42, 0.11) !important;
+}
+h4.qh.qq .qnum,
+main h4.qh.qq .qnum,
+h4.qh.qq .qa-text,
+main h4.qh.qq .qa-text,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq .qnum,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq .qnum,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) h4.qh.qq .qa-text,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) main h4.qh.qq .qa-text {
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+article.cq .cq-q { border-top: none !important; padding: 4px 0 !important; margin: 0 0 6px !important; }
+
+/* Reading aids controlled from Settings Tab 3 */
+#main p, #main li, #main .t137-ann, #main .t138-ann {
+  line-height: var(--t138-lh, 1.84);
+  letter-spacing: var(--t138-ls, 0em);
+}
+html[data-prog="off"] #prog { display: none !important; }
+html[data-focus="on"] #main .t138-ann,
+html[data-focus="on"] #main .t137-ann {
+  color: color-mix(in srgb, var(--tx, #e8ecf6) 46%, transparent) !important;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-focus="on"] #main .t138-ann,
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-focus="on"] #main .t137-ann {
+  color: rgba(30, 41, 59, 0.44) !important;
+}
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ============================================================================
+   2. DAWN LIGHT THEME & GLASSMORPHISM CHROME POLISH
+   ============================================================================ */
+.t128-top {
+  backdrop-filter: blur(14px) saturate(1.18);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t128-top {
+  background: color-mix(in srgb, var(--bg, #f7f1e6) 86%, #ffffff 14%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+.bref, .vref {
+  cursor: pointer;
+  color: var(--gold2, #f3d98b);
+  border-bottom: 1px dotted color-mix(in srgb, var(--gold, #d4af37) 65%, transparent);
+  padding: 0 2px;
+  border-radius: 3px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.bref:hover, .vref:hover {
+  background: color-mix(in srgb, var(--gold, #d4af37) 18%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .bref, html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .vref {
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.06);
+  border-bottom-color: rgba(29, 78, 216, 0.45);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .bref:hover, html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .vref:hover {
+  background: rgba(29, 78, 216, 0.14);
+}
+.t135-lead {
+  margin: 4px 0 16px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 14.8px;
+  line-height: 1.78;
+  color: color-mix(in srgb, var(--tx, #e8ecf6), var(--dkc, #000) var(--dk, 0%));
+  background: color-mix(in srgb, var(--gold, #d4af37) 8%, transparent);
+  border-left: 3px solid var(--gold, #d4af37);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t135-lead { background: rgba(180, 120, 24, 0.08); border-left-color: #b47818; }
+
+/* ============================================================================
+   3. UNIFIED TOP-RIGHT 3-TAB SETTINGS CENTER (#t131-thpop)
+   ============================================================================ */
+#t131-thpop {
+  width: min(344px, calc(100vw - 16px)) !important;
+  max-height: min(82vh, 590px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: 10px 12px 12px !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+}
+.t138-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 8%, transparent);
+  margin-bottom: 10px;
+  position: sticky;
+  top: -2px;
+  z-index: 3;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-tabs { background: rgba(15, 23, 42, 0.06); }
+.t138-tab {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: transparent;
+  color: var(--mut, #94a3b8);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.t138-tab[aria-selected="true"] {
+  background: var(--gold, #d4af37);
+  color: #161003;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-tab { color: #475569; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-tab[aria-selected="true"] { background: #1d4ed8; color: #ffffff; }
+.t138-pane { display: none; }
+.t138-pane.act { display: block; }
+.t138-sec-hd {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mut, #94a3b8);
+  margin: 8px 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-sec-hd { color: #475569; }
+.t138-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.t138-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5.5px 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 15%, transparent);
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 5%, transparent);
+  color: var(--tx, #e8ecf6);
+  font-size: 11.8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t138-btn:hover { border-color: color-mix(in srgb, var(--gold, #d4af37) 55%, transparent); }
+.t138-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--gold, #d4af37) 24%, transparent);
+  border-color: var(--gold, #d4af37);
+  color: var(--gold2, #ffe58f);
+}
+.t138-btn.full { grid-column: 1 / -1; justify-content: center; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-btn { color: #1e293b; background: rgba(15, 23, 42, 0.035); border-color: rgba(15, 23, 42, 0.13); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-btn[aria-pressed="true"] { background: rgba(29, 78, 216, 0.12); border-color: #1d4ed8; color: #1e3a8a; }
+.t138-sw { display: inline-flex; gap: 2px; flex: none; }
+.t138-sw i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+.t138-th-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t138-th-btn[aria-pressed="true"] {
+  border-color: var(--gold, #d4af37) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold, #d4af37) 40%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-th-btn[aria-pressed="true"] { border-color: #1d4ed8 !important; box-shadow: 0 0 0 1.5px rgba(29, 78, 216, 0.3); }
+.t138-th-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; border: 1px solid rgba(128,128,128,0.35); }
+.t138-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed color-mix(in srgb, var(--tx, #e8ecf6) 11%, transparent);
+  font-size: 12px;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-row { border-bottom-color: rgba(15, 23, 42, 0.09); color: #1e293b; }
+.t138-seg { display: inline-flex; gap: 3px; }
+.t138-seg button {
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 16%, transparent);
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.t138-seg button[aria-pressed="true"] { background: var(--gold, #d4af37); border-color: var(--gold, #d4af37); color: #161003; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-seg button { border-color: rgba(15, 23, 42, 0.16); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-seg button[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.t138-src-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.t138-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed color-mix(in srgb, var(--tx, #e8ecf6) 15%, transparent);
+  font-size: 11px;
+  line-height: 1.5;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-legend { border-top-color: rgba(15, 23, 42, 0.12); }
+
+/* ============================================================================
+   4. UNIVERSAL 5-SOURCE GLASSMORPHIC BIBLE POPUP (#t138-vpop)
+   ============================================================================ */
+#t138-vpop {
+  position: fixed;
+  z-index: 260;
+  width: min(460px, calc(100vw - 20px));
+  max-height: min(72vh, 520px);
+  display: none;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 36%, rgba(255,255,255,0.16));
+  background: color-mix(in srgb, var(--bg2, #0d1838) 92%, transparent);
+  color: var(--tx, #e8ecf6);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+#t138-vpop.open { display: flex; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) #t138-vpop {
+  background: rgba(255, 253, 248, 0.95);
+  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 16px 42px rgba(15, 23, 42, 0.18);
+}
+.t138-vp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 12%, transparent);
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-vp-hd { border-bottom-color: rgba(15, 23, 42, 0.1); }
+.t138-vp-title { font-size: 14px; font-weight: 800; color: var(--gold2, #f3d98b); }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-vp-title { color: #1e3a8a; }
+.t138-vp-meta { display: flex; align-items: center; gap: 6px; flex: none; }
+.t138-vp-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold, #d4af37) 18%, transparent);
+  color: var(--gold2, #f3d98b);
+  white-space: nowrap;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-vp-badge { background: rgba(29, 78, 216, 0.1); color: #1d4ed8; }
+.t138-vp-x {
+  width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--tx, #e8ecf6) 12%, transparent);
+  color: inherit; font-size: 13px; line-height: 1;
+}
+.t138-vp-tabs {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 12px 0;
+}
+.t138-vp-tabs:empty { display: none; }
+.t138-vp-tab {
+  border: 1px solid color-mix(in srgb, var(--tx, #e8ecf6) 18%, transparent);
+  background: transparent; color: inherit; border-radius: 999px;
+  padding: 2px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.t138-vp-tab.act { background: var(--gold, #d4af37); border-color: var(--gold, #d4af37); color: #161003; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-vp-tab.act { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.t138-vp-bd {
+  padding: 10px 13px 13px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  line-height: 1.78;
+}
+.t138-vp-sub {
+  font-size: 12px; font-weight: 700; opacity: 0.78; margin: 2px 0 6px;
+}
+.t138-vp-v { margin: 0 0 6px; }
+.t138-vp-vn {
+  display: inline-block; min-width: 1.5em; font-size: 11px; font-weight: 700;
+  color: var(--gold2, #d4af37); margin-right: 4px;
+}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]) .t138-vp-vn { color: #1d4ed8; }
+.t138-vp-en { display: block; font-size: 12.6px; opacity: 0.8; margin-top: 2px; font-style: italic; }
+
+/* ============================================================================
+   5. 12 INDEPENDENT ANNOTATION COLOR PALETTES (WCAG AA >= 4.5:1)
+   ============================================================================ */
+:root,html[data-hlpal="classic"]{--mc:#ffe58f;--mc-bg:color-mix(in srgb,#ffe58f 18%,transparent);--mc-hi:color-mix(in srgb,#ffe58f 26%,transparent);--mc-bd:color-mix(in srgb,#ffe58f 58%,transparent);--ms:#7dd3fc;--ms-bg:color-mix(in srgb,#7dd3fc 18%,transparent);--ms-hi:color-mix(in srgb,#7dd3fc 26%,transparent);--ms-bd:color-mix(in srgb,#7dd3fc 58%,transparent);--ml:#d8b4fe;--ml-bg:color-mix(in srgb,#d8b4fe 18%,transparent);--ml-hi:color-mix(in srgb,#d8b4fe 26%,transparent);--ml-bd:color-mix(in srgb,#d8b4fe 58%,transparent);--mg:#6ee7b7;--mg-bg:color-mix(in srgb,#6ee7b7 18%,transparent);--mg-hi:color-mix(in srgb,#6ee7b7 26%,transparent);--mg-bd:color-mix(in srgb,#6ee7b7 58%,transparent);--mv:#5eead4;--mv-bg:color-mix(in srgb,#5eead4 18%,transparent);--mv-hi:color-mix(in srgb,#5eead4 26%,transparent);--mv-bd:color-mix(in srgb,#5eead4 58%,transparent);--mw:#fda4af;--mw-bg:color-mix(in srgb,#fda4af 18%,transparent);--mw-hi:color-mix(in srgb,#fda4af 26%,transparent);--mw-bd:color-mix(in srgb,#fda4af 58%,transparent);--mp:#fde68a;--mp-bg:color-mix(in srgb,#fde68a 18%,transparent);--mp-hi:color-mix(in srgb,#fde68a 26%,transparent);--mp-bd:color-mix(in srgb,#fde68a 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud]),html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="classic"]{--mc:#854d0e;--mc-bg:color-mix(in srgb,#854d0e 14%,transparent);--mc-hi:color-mix(in srgb,#854d0e 26%,transparent);--mc-bd:color-mix(in srgb,#854d0e 52%,transparent);--ms:#0369a1;--ms-bg:color-mix(in srgb,#0369a1 14%,transparent);--ms-hi:color-mix(in srgb,#0369a1 26%,transparent);--ms-bd:color-mix(in srgb,#0369a1 52%,transparent);--ml:#6d28d9;--ml-bg:color-mix(in srgb,#6d28d9 14%,transparent);--ml-hi:color-mix(in srgb,#6d28d9 26%,transparent);--ml-bd:color-mix(in srgb,#6d28d9 52%,transparent);--mg:#047857;--mg-bg:color-mix(in srgb,#047857 14%,transparent);--mg-hi:color-mix(in srgb,#047857 26%,transparent);--mg-bd:color-mix(in srgb,#047857 52%,transparent);--mv:#0f766e;--mv-bg:color-mix(in srgb,#0f766e 14%,transparent);--mv-hi:color-mix(in srgb,#0f766e 26%,transparent);--mv-bd:color-mix(in srgb,#0f766e 52%,transparent);--mw:#be123c;--mw-bg:color-mix(in srgb,#be123c 14%,transparent);--mw-hi:color-mix(in srgb,#be123c 26%,transparent);--mw-bd:color-mix(in srgb,#be123c 52%,transparent);--mp:#92400e;--mp-bg:color-mix(in srgb,#92400e 14%,transparent);--mp-hi:color-mix(in srgb,#92400e 26%,transparent);--mp-bd:color-mix(in srgb,#92400e 52%,transparent);}
+html[data-hlpal="parchment"]{--mc:#fca5a5;--mc-bg:color-mix(in srgb,#fca5a5 18%,transparent);--mc-hi:color-mix(in srgb,#fca5a5 26%,transparent);--mc-bd:color-mix(in srgb,#fca5a5 58%,transparent);--ms:#f6cc6c;--ms-bg:color-mix(in srgb,#f6cc6c 18%,transparent);--ms-hi:color-mix(in srgb,#f6cc6c 26%,transparent);--ms-bd:color-mix(in srgb,#f6cc6c 58%,transparent);--ml:#93c5fd;--ml-bg:color-mix(in srgb,#93c5fd 18%,transparent);--ml-hi:color-mix(in srgb,#93c5fd 26%,transparent);--ml-bd:color-mix(in srgb,#93c5fd 58%,transparent);--mg:#86efac;--mg-bg:color-mix(in srgb,#86efac 18%,transparent);--mg-hi:color-mix(in srgb,#86efac 26%,transparent);--mg-bd:color-mix(in srgb,#86efac 58%,transparent);--mv:#e7c896;--mv-bg:color-mix(in srgb,#e7c896 18%,transparent);--mv-hi:color-mix(in srgb,#e7c896 26%,transparent);--mv-bd:color-mix(in srgb,#e7c896 58%,transparent);--mw:#f87171;--mw-bg:color-mix(in srgb,#f87171 18%,transparent);--mw-hi:color-mix(in srgb,#f87171 26%,transparent);--mw-bd:color-mix(in srgb,#f87171 58%,transparent);--mp:#fdba74;--mp-bg:color-mix(in srgb,#fdba74 18%,transparent);--mp-hi:color-mix(in srgb,#fdba74 26%,transparent);--mp-bd:color-mix(in srgb,#fdba74 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="parchment"]{--mc:#991b1b;--mc-bg:color-mix(in srgb,#991b1b 14%,transparent);--mc-hi:color-mix(in srgb,#991b1b 26%,transparent);--mc-bd:color-mix(in srgb,#991b1b 52%,transparent);--ms:#854d0e;--ms-bg:color-mix(in srgb,#854d0e 14%,transparent);--ms-hi:color-mix(in srgb,#854d0e 26%,transparent);--ms-bd:color-mix(in srgb,#854d0e 52%,transparent);--ml:#1e40af;--ml-bg:color-mix(in srgb,#1e40af 14%,transparent);--ml-hi:color-mix(in srgb,#1e40af 26%,transparent);--ml-bd:color-mix(in srgb,#1e40af 52%,transparent);--mg:#166534;--mg-bg:color-mix(in srgb,#166534 14%,transparent);--mg-hi:color-mix(in srgb,#166534 26%,transparent);--mg-bd:color-mix(in srgb,#166534 52%,transparent);--mv:#713f12;--mv-bg:color-mix(in srgb,#713f12 14%,transparent);--mv-hi:color-mix(in srgb,#713f12 26%,transparent);--mv-bd:color-mix(in srgb,#713f12 52%,transparent);--mw:#b91c1c;--mw-bg:color-mix(in srgb,#b91c1c 14%,transparent);--mw-hi:color-mix(in srgb,#b91c1c 26%,transparent);--mw-bd:color-mix(in srgb,#b91c1c 52%,transparent);--mp:#9a3412;--mp-bg:color-mix(in srgb,#9a3412 14%,transparent);--mp-hi:color-mix(in srgb,#9a3412 26%,transparent);--mp-bd:color-mix(in srgb,#9a3412 52%,transparent);}
+html[data-hlpal="forest"]{--mc:#a7f3d0;--mc-bg:color-mix(in srgb,#a7f3d0 18%,transparent);--mc-hi:color-mix(in srgb,#a7f3d0 26%,transparent);--mc-bd:color-mix(in srgb,#a7f3d0 58%,transparent);--ms:#6ee7b7;--ms-bg:color-mix(in srgb,#6ee7b7 18%,transparent);--ms-hi:color-mix(in srgb,#6ee7b7 26%,transparent);--ms-bd:color-mix(in srgb,#6ee7b7 58%,transparent);--ml:#bef264;--ml-bg:color-mix(in srgb,#bef264 18%,transparent);--ml-hi:color-mix(in srgb,#bef264 26%,transparent);--ml-bd:color-mix(in srgb,#bef264 58%,transparent);--mg:#5eead4;--mg-bg:color-mix(in srgb,#5eead4 18%,transparent);--mg-hi:color-mix(in srgb,#5eead4 26%,transparent);--mg-bd:color-mix(in srgb,#5eead4 58%,transparent);--mv:#fde68a;--mv-bg:color-mix(in srgb,#fde68a 18%,transparent);--mv-hi:color-mix(in srgb,#fde68a 26%,transparent);--mv-bd:color-mix(in srgb,#fde68a 58%,transparent);--mw:#fca5a5;--mw-bg:color-mix(in srgb,#fca5a5 18%,transparent);--mw-hi:color-mix(in srgb,#fca5a5 26%,transparent);--mw-bd:color-mix(in srgb,#fca5a5 58%,transparent);--mp:#d9f99d;--mp-bg:color-mix(in srgb,#d9f99d 18%,transparent);--mp-hi:color-mix(in srgb,#d9f99d 26%,transparent);--mp-bd:color-mix(in srgb,#d9f99d 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="forest"]{--mc:#065f46;--mc-bg:color-mix(in srgb,#065f46 14%,transparent);--mc-hi:color-mix(in srgb,#065f46 26%,transparent);--mc-bd:color-mix(in srgb,#065f46 52%,transparent);--ms:#115e59;--ms-bg:color-mix(in srgb,#115e59 14%,transparent);--ms-hi:color-mix(in srgb,#115e59 26%,transparent);--ms-bd:color-mix(in srgb,#115e59 52%,transparent);--ml:#3f6212;--ml-bg:color-mix(in srgb,#3f6212 14%,transparent);--ml-hi:color-mix(in srgb,#3f6212 26%,transparent);--ml-bd:color-mix(in srgb,#3f6212 52%,transparent);--mg:#047857;--mg-bg:color-mix(in srgb,#047857 14%,transparent);--mg-hi:color-mix(in srgb,#047857 26%,transparent);--mg-bd:color-mix(in srgb,#047857 52%,transparent);--mv:#854d0e;--mv-bg:color-mix(in srgb,#854d0e 14%,transparent);--mv-hi:color-mix(in srgb,#854d0e 26%,transparent);--mv-bd:color-mix(in srgb,#854d0e 52%,transparent);--mw:#9f1239;--mw-bg:color-mix(in srgb,#9f1239 14%,transparent);--mw-hi:color-mix(in srgb,#9f1239 26%,transparent);--mw-bd:color-mix(in srgb,#9f1239 52%,transparent);--mp:#166534;--mp-bg:color-mix(in srgb,#166534 14%,transparent);--mp-hi:color-mix(in srgb,#166534 26%,transparent);--mp-bd:color-mix(in srgb,#166534 52%,transparent);}
+html[data-hlpal="ocean"]{--mc:#93c5fd;--mc-bg:color-mix(in srgb,#93c5fd 18%,transparent);--mc-hi:color-mix(in srgb,#93c5fd 26%,transparent);--mc-bd:color-mix(in srgb,#93c5fd 58%,transparent);--ms:#67e8f9;--ms-bg:color-mix(in srgb,#67e8f9 18%,transparent);--ms-hi:color-mix(in srgb,#67e8f9 26%,transparent);--ms-bd:color-mix(in srgb,#67e8f9 58%,transparent);--ml:#a5b4fc;--ml-bg:color-mix(in srgb,#a5b4fc 18%,transparent);--ml-hi:color-mix(in srgb,#a5b4fc 26%,transparent);--ml-bd:color-mix(in srgb,#a5b4fc 58%,transparent);--mg:#5eead4;--mg-bg:color-mix(in srgb,#5eead4 18%,transparent);--mg-hi:color-mix(in srgb,#5eead4 26%,transparent);--mg-bd:color-mix(in srgb,#5eead4 58%,transparent);--mv:#7dd3fc;--mv-bg:color-mix(in srgb,#7dd3fc 18%,transparent);--mv-hi:color-mix(in srgb,#7dd3fc 26%,transparent);--mv-bd:color-mix(in srgb,#7dd3fc 58%,transparent);--mw:#fda4af;--mw-bg:color-mix(in srgb,#fda4af 18%,transparent);--mw-hi:color-mix(in srgb,#fda4af 26%,transparent);--mw-bd:color-mix(in srgb,#fda4af 58%,transparent);--mp:#bae6fd;--mp-bg:color-mix(in srgb,#bae6fd 18%,transparent);--mp-hi:color-mix(in srgb,#bae6fd 26%,transparent);--mp-bd:color-mix(in srgb,#bae6fd 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="ocean"]{--mc:#1e3a8a;--mc-bg:color-mix(in srgb,#1e3a8a 14%,transparent);--mc-hi:color-mix(in srgb,#1e3a8a 26%,transparent);--mc-bd:color-mix(in srgb,#1e3a8a 52%,transparent);--ms:#0e7490;--ms-bg:color-mix(in srgb,#0e7490 14%,transparent);--ms-hi:color-mix(in srgb,#0e7490 26%,transparent);--ms-bd:color-mix(in srgb,#0e7490 52%,transparent);--ml:#3730a3;--ml-bg:color-mix(in srgb,#3730a3 14%,transparent);--ml-hi:color-mix(in srgb,#3730a3 26%,transparent);--ml-bd:color-mix(in srgb,#3730a3 52%,transparent);--mg:#0f766e;--mg-bg:color-mix(in srgb,#0f766e 14%,transparent);--mg-hi:color-mix(in srgb,#0f766e 26%,transparent);--mg-bd:color-mix(in srgb,#0f766e 52%,transparent);--mv:#0369a1;--mv-bg:color-mix(in srgb,#0369a1 14%,transparent);--mv-hi:color-mix(in srgb,#0369a1 26%,transparent);--mv-bd:color-mix(in srgb,#0369a1 52%,transparent);--mw:#be123c;--mw-bg:color-mix(in srgb,#be123c 14%,transparent);--mw-hi:color-mix(in srgb,#be123c 26%,transparent);--mw-bd:color-mix(in srgb,#be123c 52%,transparent);--mp:#1d4ed8;--mp-bg:color-mix(in srgb,#1d4ed8 14%,transparent);--mp-hi:color-mix(in srgb,#1d4ed8 26%,transparent);--mp-bd:color-mix(in srgb,#1d4ed8 52%,transparent);}
+html[data-hlpal="morandi"]{--mc:#f5d0c5;--mc-bg:color-mix(in srgb,#f5d0c5 18%,transparent);--mc-hi:color-mix(in srgb,#f5d0c5 26%,transparent);--mc-bd:color-mix(in srgb,#f5d0c5 58%,transparent);--ms:#b8d0eb;--ms-bg:color-mix(in srgb,#b8d0eb 18%,transparent);--ms-hi:color-mix(in srgb,#b8d0eb 26%,transparent);--ms-bd:color-mix(in srgb,#b8d0eb 58%,transparent);--ml:#d6c2e8;--ml-bg:color-mix(in srgb,#d6c2e8 18%,transparent);--ml-hi:color-mix(in srgb,#d6c2e8 26%,transparent);--ml-bd:color-mix(in srgb,#d6c2e8 58%,transparent);--mg:#b7e0c7;--mg-bg:color-mix(in srgb,#b7e0c7 18%,transparent);--mg-hi:color-mix(in srgb,#b7e0c7 26%,transparent);--mg-bd:color-mix(in srgb,#b7e0c7 58%,transparent);--mv:#c4dcd8;--mv-bg:color-mix(in srgb,#c4dcd8 18%,transparent);--mv-hi:color-mix(in srgb,#c4dcd8 26%,transparent);--mv-bd:color-mix(in srgb,#c4dcd8 58%,transparent);--mw:#f0b5be;--mw-bg:color-mix(in srgb,#f0b5be 18%,transparent);--mw-hi:color-mix(in srgb,#f0b5be 26%,transparent);--mw-bd:color-mix(in srgb,#f0b5be 58%,transparent);--mp:#ead9b7;--mp-bg:color-mix(in srgb,#ead9b7 18%,transparent);--mp-hi:color-mix(in srgb,#ead9b7 26%,transparent);--mp-bd:color-mix(in srgb,#ead9b7 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="morandi"]{--mc:#7c3f34;--mc-bg:color-mix(in srgb,#7c3f34 14%,transparent);--mc-hi:color-mix(in srgb,#7c3f34 26%,transparent);--mc-bd:color-mix(in srgb,#7c3f34 52%,transparent);--ms:#2d5575;--ms-bg:color-mix(in srgb,#2d5575 14%,transparent);--ms-hi:color-mix(in srgb,#2d5575 26%,transparent);--ms-bd:color-mix(in srgb,#2d5575 52%,transparent);--ml:#5b3f73;--ml-bg:color-mix(in srgb,#5b3f73 14%,transparent);--ml-hi:color-mix(in srgb,#5b3f73 26%,transparent);--ml-bd:color-mix(in srgb,#5b3f73 52%,transparent);--mg:#296146;--mg-bg:color-mix(in srgb,#296146 14%,transparent);--mg-hi:color-mix(in srgb,#296146 26%,transparent);--mg-bd:color-mix(in srgb,#296146 52%,transparent);--mv:#2b5e57;--mv-bg:color-mix(in srgb,#2b5e57 14%,transparent);--mv-hi:color-mix(in srgb,#2b5e57 26%,transparent);--mv-bd:color-mix(in srgb,#2b5e57 52%,transparent);--mw:#8c2f44;--mw-bg:color-mix(in srgb,#8c2f44 14%,transparent);--mw-hi:color-mix(in srgb,#8c2f44 26%,transparent);--mw-bd:color-mix(in srgb,#8c2f44 52%,transparent);--mp:#6e5524;--mp-bg:color-mix(in srgb,#6e5524 14%,transparent);--mp-hi:color-mix(in srgb,#6e5524 26%,transparent);--mp-bd:color-mix(in srgb,#6e5524 52%,transparent);}
+html[data-hlpal="amber"]{--mc:#fde047;--mc-bg:color-mix(in srgb,#fde047 18%,transparent);--mc-hi:color-mix(in srgb,#fde047 26%,transparent);--mc-bd:color-mix(in srgb,#fde047 58%,transparent);--ms:#fdba74;--ms-bg:color-mix(in srgb,#fdba74 18%,transparent);--ms-hi:color-mix(in srgb,#fdba74 26%,transparent);--ms-bd:color-mix(in srgb,#fdba74 58%,transparent);--ml:#fcd34d;--ml-bg:color-mix(in srgb,#fcd34d 18%,transparent);--ml-hi:color-mix(in srgb,#fcd34d 26%,transparent);--ml-bd:color-mix(in srgb,#fcd34d 58%,transparent);--mg:#86efac;--mg-bg:color-mix(in srgb,#86efac 18%,transparent);--mg-hi:color-mix(in srgb,#86efac 26%,transparent);--mg-bd:color-mix(in srgb,#86efac 58%,transparent);--mv:#fed7aa;--mv-bg:color-mix(in srgb,#fed7aa 18%,transparent);--mv-hi:color-mix(in srgb,#fed7aa 26%,transparent);--mv-bd:color-mix(in srgb,#fed7aa 58%,transparent);--mw:#fb7185;--mw-bg:color-mix(in srgb,#fb7185 18%,transparent);--mw-hi:color-mix(in srgb,#fb7185 26%,transparent);--mw-bd:color-mix(in srgb,#fb7185 58%,transparent);--mp:#fef08a;--mp-bg:color-mix(in srgb,#fef08a 18%,transparent);--mp-hi:color-mix(in srgb,#fef08a 26%,transparent);--mp-bd:color-mix(in srgb,#fef08a 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="amber"]{--mc:#92400e;--mc-bg:color-mix(in srgb,#92400e 14%,transparent);--mc-hi:color-mix(in srgb,#92400e 26%,transparent);--mc-bd:color-mix(in srgb,#92400e 52%,transparent);--ms:#9a3412;--ms-bg:color-mix(in srgb,#9a3412 14%,transparent);--ms-hi:color-mix(in srgb,#9a3412 26%,transparent);--ms-bd:color-mix(in srgb,#9a3412 52%,transparent);--ml:#78350f;--ml-bg:color-mix(in srgb,#78350f 14%,transparent);--ml-hi:color-mix(in srgb,#78350f 26%,transparent);--ml-bd:color-mix(in srgb,#78350f 52%,transparent);--mg:#166534;--mg-bg:color-mix(in srgb,#166534 14%,transparent);--mg-hi:color-mix(in srgb,#166534 26%,transparent);--mg-bd:color-mix(in srgb,#166534 52%,transparent);--mv:#7c2d12;--mv-bg:color-mix(in srgb,#7c2d12 14%,transparent);--mv-hi:color-mix(in srgb,#7c2d12 26%,transparent);--mv-bd:color-mix(in srgb,#7c2d12 52%,transparent);--mw:#be123c;--mw-bg:color-mix(in srgb,#be123c 14%,transparent);--mw-hi:color-mix(in srgb,#be123c 26%,transparent);--mw-bd:color-mix(in srgb,#be123c 52%,transparent);--mp:#854d0e;--mp-bg:color-mix(in srgb,#854d0e 14%,transparent);--mp-hi:color-mix(in srgb,#854d0e 26%,transparent);--mp-bd:color-mix(in srgb,#854d0e 52%,transparent);}
+html[data-hlpal="violet"]{--mc:#e9d5ff;--mc-bg:color-mix(in srgb,#e9d5ff 18%,transparent);--mc-hi:color-mix(in srgb,#e9d5ff 26%,transparent);--mc-bd:color-mix(in srgb,#e9d5ff 58%,transparent);--ms:#c4b5fd;--ms-bg:color-mix(in srgb,#c4b5fd 18%,transparent);--ms-hi:color-mix(in srgb,#c4b5fd 26%,transparent);--ms-bd:color-mix(in srgb,#c4b5fd 58%,transparent);--ml:#f5d0fe;--ml-bg:color-mix(in srgb,#f5d0fe 18%,transparent);--ml-hi:color-mix(in srgb,#f5d0fe 26%,transparent);--ml-bd:color-mix(in srgb,#f5d0fe 58%,transparent);--mg:#a5b4fc;--mg-bg:color-mix(in srgb,#a5b4fc 18%,transparent);--mg-hi:color-mix(in srgb,#a5b4fc 26%,transparent);--mg-bd:color-mix(in srgb,#a5b4fc 58%,transparent);--mv:#7dd3fc;--mv-bg:color-mix(in srgb,#7dd3fc 18%,transparent);--mv-hi:color-mix(in srgb,#7dd3fc 26%,transparent);--mv-bd:color-mix(in srgb,#7dd3fc 58%,transparent);--mw:#fda4af;--mw-bg:color-mix(in srgb,#fda4af 18%,transparent);--mw-hi:color-mix(in srgb,#fda4af 26%,transparent);--mw-bd:color-mix(in srgb,#fda4af 58%,transparent);--mp:#ddd6fe;--mp-bg:color-mix(in srgb,#ddd6fe 18%,transparent);--mp-hi:color-mix(in srgb,#ddd6fe 26%,transparent);--mp-bd:color-mix(in srgb,#ddd6fe 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="violet"]{--mc:#581c87;--mc-bg:color-mix(in srgb,#581c87 14%,transparent);--mc-hi:color-mix(in srgb,#581c87 26%,transparent);--mc-bd:color-mix(in srgb,#581c87 52%,transparent);--ms:#4c1d95;--ms-bg:color-mix(in srgb,#4c1d95 14%,transparent);--ms-hi:color-mix(in srgb,#4c1d95 26%,transparent);--ms-bd:color-mix(in srgb,#4c1d95 52%,transparent);--ml:#86198f;--ml-bg:color-mix(in srgb,#86198f 14%,transparent);--ml-hi:color-mix(in srgb,#86198f 26%,transparent);--ml-bd:color-mix(in srgb,#86198f 52%,transparent);--mg:#3730a3;--mg-bg:color-mix(in srgb,#3730a3 14%,transparent);--mg-hi:color-mix(in srgb,#3730a3 26%,transparent);--mg-bd:color-mix(in srgb,#3730a3 52%,transparent);--mv:#0369a1;--mv-bg:color-mix(in srgb,#0369a1 14%,transparent);--mv-hi:color-mix(in srgb,#0369a1 26%,transparent);--mv-bd:color-mix(in srgb,#0369a1 52%,transparent);--mw:#be123c;--mw-bg:color-mix(in srgb,#be123c 14%,transparent);--mw-hi:color-mix(in srgb,#be123c 26%,transparent);--mw-bd:color-mix(in srgb,#be123c 52%,transparent);--mp:#6b21a8;--mp-bg:color-mix(in srgb,#6b21a8 14%,transparent);--mp-hi:color-mix(in srgb,#6b21a8 26%,transparent);--mp-bd:color-mix(in srgb,#6b21a8 52%,transparent);}
+html[data-hlpal="celadon"]{--mc:#99f6e4;--mc-bg:color-mix(in srgb,#99f6e4 18%,transparent);--mc-hi:color-mix(in srgb,#99f6e4 26%,transparent);--mc-bd:color-mix(in srgb,#99f6e4 58%,transparent);--ms:#a7f3d0;--ms-bg:color-mix(in srgb,#a7f3d0 18%,transparent);--ms-hi:color-mix(in srgb,#a7f3d0 26%,transparent);--ms-bd:color-mix(in srgb,#a7f3d0 58%,transparent);--ml:#bae6fd;--ml-bg:color-mix(in srgb,#bae6fd 18%,transparent);--ml-hi:color-mix(in srgb,#bae6fd 26%,transparent);--ml-bd:color-mix(in srgb,#bae6fd 58%,transparent);--mg:#86efac;--mg-bg:color-mix(in srgb,#86efac 18%,transparent);--mg-hi:color-mix(in srgb,#86efac 26%,transparent);--mg-bd:color-mix(in srgb,#86efac 58%,transparent);--mv:#fde68a;--mv-bg:color-mix(in srgb,#fde68a 18%,transparent);--mv-hi:color-mix(in srgb,#fde68a 26%,transparent);--mv-bd:color-mix(in srgb,#fde68a 58%,transparent);--mw:#fca5a5;--mw-bg:color-mix(in srgb,#fca5a5 18%,transparent);--mw-hi:color-mix(in srgb,#fca5a5 26%,transparent);--mw-bd:color-mix(in srgb,#fca5a5 58%,transparent);--mp:#ccfbf1;--mp-bg:color-mix(in srgb,#ccfbf1 18%,transparent);--mp-hi:color-mix(in srgb,#ccfbf1 26%,transparent);--mp-bd:color-mix(in srgb,#ccfbf1 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="celadon"]{--mc:#115e59;--mc-bg:color-mix(in srgb,#115e59 14%,transparent);--mc-hi:color-mix(in srgb,#115e59 26%,transparent);--mc-bd:color-mix(in srgb,#115e59 52%,transparent);--ms:#065f46;--ms-bg:color-mix(in srgb,#065f46 14%,transparent);--ms-hi:color-mix(in srgb,#065f46 26%,transparent);--ms-bd:color-mix(in srgb,#065f46 52%,transparent);--ml:#0c4a6e;--ml-bg:color-mix(in srgb,#0c4a6e 14%,transparent);--ml-hi:color-mix(in srgb,#0c4a6e 26%,transparent);--ml-bd:color-mix(in srgb,#0c4a6e 52%,transparent);--mg:#166534;--mg-bg:color-mix(in srgb,#166534 14%,transparent);--mg-hi:color-mix(in srgb,#166534 26%,transparent);--mg-bd:color-mix(in srgb,#166534 52%,transparent);--mv:#854d0e;--mv-bg:color-mix(in srgb,#854d0e 14%,transparent);--mv-hi:color-mix(in srgb,#854d0e 26%,transparent);--mv-bd:color-mix(in srgb,#854d0e 52%,transparent);--mw:#9f1239;--mw-bg:color-mix(in srgb,#9f1239 14%,transparent);--mw-hi:color-mix(in srgb,#9f1239 26%,transparent);--mw-bd:color-mix(in srgb,#9f1239 52%,transparent);--mp:#0f766e;--mp-bg:color-mix(in srgb,#0f766e 14%,transparent);--mp-hi:color-mix(in srgb,#0f766e 26%,transparent);--mp-bd:color-mix(in srgb,#0f766e 52%,transparent);}
+html[data-hlpal="berry"]{--mc:#fbcfe8;--mc-bg:color-mix(in srgb,#fbcfe8 18%,transparent);--mc-hi:color-mix(in srgb,#fbcfe8 26%,transparent);--mc-bd:color-mix(in srgb,#fbcfe8 58%,transparent);--ms:#fda4af;--ms-bg:color-mix(in srgb,#fda4af 18%,transparent);--ms-hi:color-mix(in srgb,#fda4af 26%,transparent);--ms-bd:color-mix(in srgb,#fda4af 58%,transparent);--ml:#e9d5ff;--ml-bg:color-mix(in srgb,#e9d5ff 18%,transparent);--ml-hi:color-mix(in srgb,#e9d5ff 26%,transparent);--ml-bd:color-mix(in srgb,#e9d5ff 58%,transparent);--mg:#f9a8d4;--mg-bg:color-mix(in srgb,#f9a8d4 18%,transparent);--mg-hi:color-mix(in srgb,#f9a8d4 26%,transparent);--mg-bd:color-mix(in srgb,#f9a8d4 58%,transparent);--mv:#93c5fd;--mv-bg:color-mix(in srgb,#93c5fd 18%,transparent);--mv-hi:color-mix(in srgb,#93c5fd 26%,transparent);--mv-bd:color-mix(in srgb,#93c5fd 58%,transparent);--mw:#fb7185;--mw-bg:color-mix(in srgb,#fb7185 18%,transparent);--mw-hi:color-mix(in srgb,#fb7185 26%,transparent);--mw-bd:color-mix(in srgb,#fb7185 58%,transparent);--mp:#fde68a;--mp-bg:color-mix(in srgb,#fde68a 18%,transparent);--mp-hi:color-mix(in srgb,#fde68a 26%,transparent);--mp-bd:color-mix(in srgb,#fde68a 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="berry"]{--mc:#9d174d;--mc-bg:color-mix(in srgb,#9d174d 14%,transparent);--mc-hi:color-mix(in srgb,#9d174d 26%,transparent);--mc-bd:color-mix(in srgb,#9d174d 52%,transparent);--ms:#be123c;--ms-bg:color-mix(in srgb,#be123c 14%,transparent);--ms-hi:color-mix(in srgb,#be123c 26%,transparent);--ms-bd:color-mix(in srgb,#be123c 52%,transparent);--ml:#6b21a8;--ml-bg:color-mix(in srgb,#6b21a8 14%,transparent);--ml-hi:color-mix(in srgb,#6b21a8 26%,transparent);--ml-bd:color-mix(in srgb,#6b21a8 52%,transparent);--mg:#831843;--mg-bg:color-mix(in srgb,#831843 14%,transparent);--mg-hi:color-mix(in srgb,#831843 26%,transparent);--mg-bd:color-mix(in srgb,#831843 52%,transparent);--mv:#1d4ed8;--mv-bg:color-mix(in srgb,#1d4ed8 14%,transparent);--mv-hi:color-mix(in srgb,#1d4ed8 26%,transparent);--mv-bd:color-mix(in srgb,#1d4ed8 52%,transparent);--mw:#9f1239;--mw-bg:color-mix(in srgb,#9f1239 14%,transparent);--mw-hi:color-mix(in srgb,#9f1239 26%,transparent);--mw-bd:color-mix(in srgb,#9f1239 52%,transparent);--mp:#92400e;--mp-bg:color-mix(in srgb,#92400e 14%,transparent);--mp-hi:color-mix(in srgb,#92400e 26%,transparent);--mp-bd:color-mix(in srgb,#92400e 52%,transparent);}
+html[data-hlpal="contrast"]{--mc:#fff066;--mc-bg:color-mix(in srgb,#fff066 18%,transparent);--mc-hi:color-mix(in srgb,#fff066 26%,transparent);--mc-bd:color-mix(in srgb,#fff066 58%,transparent);--ms:#38bdf8;--ms-bg:color-mix(in srgb,#38bdf8 18%,transparent);--ms-hi:color-mix(in srgb,#38bdf8 26%,transparent);--ms-bd:color-mix(in srgb,#38bdf8 58%,transparent);--ml:#e879f9;--ml-bg:color-mix(in srgb,#e879f9 18%,transparent);--ml-hi:color-mix(in srgb,#e879f9 26%,transparent);--ml-bd:color-mix(in srgb,#e879f9 58%,transparent);--mg:#4ade80;--mg-bg:color-mix(in srgb,#4ade80 18%,transparent);--mg-hi:color-mix(in srgb,#4ade80 26%,transparent);--mg-bd:color-mix(in srgb,#4ade80 58%,transparent);--mv:#2dd4bf;--mv-bg:color-mix(in srgb,#2dd4bf 18%,transparent);--mv-hi:color-mix(in srgb,#2dd4bf 26%,transparent);--mv-bd:color-mix(in srgb,#2dd4bf 58%,transparent);--mw:#ff6b81;--mw-bg:color-mix(in srgb,#ff6b81 18%,transparent);--mw-hi:color-mix(in srgb,#ff6b81 26%,transparent);--mw-bd:color-mix(in srgb,#ff6b81 58%,transparent);--mp:#ffd43b;--mp-bg:color-mix(in srgb,#ffd43b 18%,transparent);--mp-hi:color-mix(in srgb,#ffd43b 26%,transparent);--mp-bd:color-mix(in srgb,#ffd43b 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="contrast"]{--mc:#713f12;--mc-bg:color-mix(in srgb,#713f12 14%,transparent);--mc-hi:color-mix(in srgb,#713f12 26%,transparent);--mc-bd:color-mix(in srgb,#713f12 52%,transparent);--ms:#075985;--ms-bg:color-mix(in srgb,#075985 14%,transparent);--ms-hi:color-mix(in srgb,#075985 26%,transparent);--ms-bd:color-mix(in srgb,#075985 52%,transparent);--ml:#701a75;--ml-bg:color-mix(in srgb,#701a75 14%,transparent);--ml-hi:color-mix(in srgb,#701a75 26%,transparent);--ml-bd:color-mix(in srgb,#701a75 52%,transparent);--mg:#14532d;--mg-bg:color-mix(in srgb,#14532d 14%,transparent);--mg-hi:color-mix(in srgb,#14532d 26%,transparent);--mg-bd:color-mix(in srgb,#14532d 52%,transparent);--mv:#134e4a;--mv-bg:color-mix(in srgb,#134e4a 14%,transparent);--mv-hi:color-mix(in srgb,#134e4a 26%,transparent);--mv-bd:color-mix(in srgb,#134e4a 52%,transparent);--mw:#9f1239;--mw-bg:color-mix(in srgb,#9f1239 14%,transparent);--mw-hi:color-mix(in srgb,#9f1239 26%,transparent);--mw-bd:color-mix(in srgb,#9f1239 52%,transparent);--mp:#7c2d12;--mp-bg:color-mix(in srgb,#7c2d12 14%,transparent);--mp-hi:color-mix(in srgb,#7c2d12 26%,transparent);--mp-bd:color-mix(in srgb,#7c2d12 52%,transparent);}
+html[data-hlpal="mint"]{--mc:#6ee7b7;--mc-bg:color-mix(in srgb,#6ee7b7 18%,transparent);--mc-hi:color-mix(in srgb,#6ee7b7 26%,transparent);--mc-bd:color-mix(in srgb,#6ee7b7 58%,transparent);--ms:#5eead4;--ms-bg:color-mix(in srgb,#5eead4 18%,transparent);--ms-hi:color-mix(in srgb,#5eead4 26%,transparent);--ms-bd:color-mix(in srgb,#5eead4 58%,transparent);--ml:#7dd3fc;--ml-bg:color-mix(in srgb,#7dd3fc 18%,transparent);--ml-hi:color-mix(in srgb,#7dd3fc 26%,transparent);--ml-bd:color-mix(in srgb,#7dd3fc 58%,transparent);--mg:#a7f3d0;--mg-bg:color-mix(in srgb,#a7f3d0 18%,transparent);--mg-hi:color-mix(in srgb,#a7f3d0 26%,transparent);--mg-bd:color-mix(in srgb,#a7f3d0 58%,transparent);--mv:#bef264;--mv-bg:color-mix(in srgb,#bef264 18%,transparent);--mv-hi:color-mix(in srgb,#bef264 26%,transparent);--mv-bd:color-mix(in srgb,#bef264 58%,transparent);--mw:#fda4af;--mw-bg:color-mix(in srgb,#fda4af 18%,transparent);--mw-hi:color-mix(in srgb,#fda4af 26%,transparent);--mw-bd:color-mix(in srgb,#fda4af 58%,transparent);--mp:#99f6e4;--mp-bg:color-mix(in srgb,#99f6e4 18%,transparent);--mp-hi:color-mix(in srgb,#99f6e4 26%,transparent);--mp-bd:color-mix(in srgb,#99f6e4 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="mint"]{--mc:#047857;--mc-bg:color-mix(in srgb,#047857 14%,transparent);--mc-hi:color-mix(in srgb,#047857 26%,transparent);--mc-bd:color-mix(in srgb,#047857 52%,transparent);--ms:#0f766e;--ms-bg:color-mix(in srgb,#0f766e 14%,transparent);--ms-hi:color-mix(in srgb,#0f766e 26%,transparent);--ms-bd:color-mix(in srgb,#0f766e 52%,transparent);--ml:#0369a1;--ml-bg:color-mix(in srgb,#0369a1 14%,transparent);--ml-hi:color-mix(in srgb,#0369a1 26%,transparent);--ml-bd:color-mix(in srgb,#0369a1 52%,transparent);--mg:#065f46;--mg-bg:color-mix(in srgb,#065f46 14%,transparent);--mg-hi:color-mix(in srgb,#065f46 26%,transparent);--mg-bd:color-mix(in srgb,#065f46 52%,transparent);--mv:#3f6212;--mv-bg:color-mix(in srgb,#3f6212 14%,transparent);--mv-hi:color-mix(in srgb,#3f6212 26%,transparent);--mv-bd:color-mix(in srgb,#3f6212 52%,transparent);--mw:#be123c;--mw-bg:color-mix(in srgb,#be123c 14%,transparent);--mw-hi:color-mix(in srgb,#be123c 26%,transparent);--mw-bd:color-mix(in srgb,#be123c 52%,transparent);--mp:#115e59;--mp-bg:color-mix(in srgb,#115e59 14%,transparent);--mp-hi:color-mix(in srgb,#115e59 26%,transparent);--mp-bd:color-mix(in srgb,#115e59 52%,transparent);}
+html[data-hlpal="coral"]{--mc:#fdba74;--mc-bg:color-mix(in srgb,#fdba74 18%,transparent);--mc-hi:color-mix(in srgb,#fdba74 26%,transparent);--mc-bd:color-mix(in srgb,#fdba74 58%,transparent);--ms:#fda4af;--ms-bg:color-mix(in srgb,#fda4af 18%,transparent);--ms-hi:color-mix(in srgb,#fda4af 26%,transparent);--ms-bd:color-mix(in srgb,#fda4af 58%,transparent);--ml:#fde047;--ml-bg:color-mix(in srgb,#fde047 18%,transparent);--ml-hi:color-mix(in srgb,#fde047 26%,transparent);--ml-bd:color-mix(in srgb,#fde047 58%,transparent);--mg:#6ee7b7;--mg-bg:color-mix(in srgb,#6ee7b7 18%,transparent);--mg-hi:color-mix(in srgb,#6ee7b7 26%,transparent);--mg-bd:color-mix(in srgb,#6ee7b7 58%,transparent);--mv:#7dd3fc;--mv-bg:color-mix(in srgb,#7dd3fc 18%,transparent);--mv-hi:color-mix(in srgb,#7dd3fc 26%,transparent);--mv-bd:color-mix(in srgb,#7dd3fc 58%,transparent);--mw:#f87171;--mw-bg:color-mix(in srgb,#f87171 18%,transparent);--mw-hi:color-mix(in srgb,#f87171 26%,transparent);--mw-bd:color-mix(in srgb,#f87171 58%,transparent);--mp:#fed7aa;--mp-bg:color-mix(in srgb,#fed7aa 18%,transparent);--mp-hi:color-mix(in srgb,#fed7aa 26%,transparent);--mp-bd:color-mix(in srgb,#fed7aa 58%,transparent);}
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hlpal="coral"]{--mc:#9a3412;--mc-bg:color-mix(in srgb,#9a3412 14%,transparent);--mc-hi:color-mix(in srgb,#9a3412 26%,transparent);--mc-bd:color-mix(in srgb,#9a3412 52%,transparent);--ms:#be123c;--ms-bg:color-mix(in srgb,#be123c 14%,transparent);--ms-hi:color-mix(in srgb,#be123c 26%,transparent);--ms-bd:color-mix(in srgb,#be123c 52%,transparent);--ml:#854d0e;--ml-bg:color-mix(in srgb,#854d0e 14%,transparent);--ml-hi:color-mix(in srgb,#854d0e 26%,transparent);--ml-bd:color-mix(in srgb,#854d0e 52%,transparent);--mg:#047857;--mg-bg:color-mix(in srgb,#047857 14%,transparent);--mg-hi:color-mix(in srgb,#047857 26%,transparent);--mg-bd:color-mix(in srgb,#047857 52%,transparent);--mv:#0369a1;--mv-bg:color-mix(in srgb,#0369a1 14%,transparent);--mv-hi:color-mix(in srgb,#0369a1 26%,transparent);--mv-bd:color-mix(in srgb,#0369a1 52%,transparent);--mw:#991b1b;--mw-bg:color-mix(in srgb,#991b1b 14%,transparent);--mw-hi:color-mix(in srgb,#991b1b 26%,transparent);--mw-bd:color-mix(in srgb,#991b1b 52%,transparent);--mp:#92400e;--mp-bg:color-mix(in srgb,#92400e 14%,transparent);--mp-hi:color-mix(in srgb,#92400e 26%,transparent);--mp-bd:color-mix(in srgb,#92400e 52%,transparent);}
+
+/* Base inline mark rules (ALWAYS box-decoration-break: clone, ZERO diagonal gradients!) */
+:is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+/* ============================================================================
+   6. 12 DRAMATICALLY DISTINCT ANNOTATION SYSTEMS (+ OFF)
+   All driven by palette variables (--mc..--mp) for 12 x 12 = 144 combinations!
+   ============================================================================ */
+
+/* 1. aurora — ✨ 晨曦彩韵 (Default): crisp translucent washes + golden focal core */
+html[data-hl-sys="aurora"] .m-core     { font-size: 1.06em; font-weight: 700; color: var(--mc); background: var(--mc-hi); padding: 1px 6px; border-radius: 6px; border-bottom: 1.5px solid var(--mc-bd); }
+html[data-hl-sys="aurora"] .m-struct   { font-weight: 700; color: var(--ms); background: var(--ms-bg); padding: 0 5px; border-radius: 5px; border-left: 2px solid var(--ms-bd); }
+html[data-hl-sys="aurora"] .m-logic    { font-weight: 600; color: var(--ml); background: var(--ml-bg); padding: 0 4px; border-radius: 4px; }
+html[data-hl-sys="aurora"] .m-gospel   { font-weight: 600; color: var(--mg); background: var(--mg-bg); padding: 0 5px; border-radius: 5px; }
+html[data-hl-sys="aurora"] .m-covenant { color: var(--mv); background: var(--mv-bg); padding: 0 4px; border-radius: 4px; }
+html[data-hl-sys="aurora"] .m-warn     { font-weight: 600; color: var(--mw); background: var(--mw-bg); padding: 0 5px; border-radius: 5px; }
+html[data-hl-sys="aurora"] .m-pivot    { font-weight: 600; color: var(--mp); background: var(--mp-bg); padding: 0 5px; border-radius: 5px; }
+
+/* 2. watercolor — 🎨 水彩晕染 (Pure horizontal wash, ZERO diagonal clipping) */
+html[data-hl-sys="watercolor"] .m-core     { font-size: 1.06em; font-weight: 700; color: var(--mc); background: linear-gradient(to bottom, transparent 10%, var(--mc-hi) 35%, var(--mc-hi) 88%, transparent 100%); padding: 1px 7px; border-radius: 10px 4px; }
+html[data-hl-sys="watercolor"] .m-struct   { font-weight: 700; color: var(--ms); background: linear-gradient(to bottom, transparent 14%, var(--ms-hi) 40%, var(--ms-bg) 92%, transparent 100%); padding: 1px 6px; border-radius: 9px; }
+html[data-hl-sys="watercolor"] .m-logic    { font-style: italic; font-weight: 600; color: var(--ml); background: linear-gradient(to bottom, transparent 18%, var(--ml-hi) 50%, transparent 100%); padding: 0 5px; border-radius: 8px; }
+html[data-hl-sys="watercolor"] .m-gospel   { font-weight: 600; color: var(--mg); background: linear-gradient(to bottom, transparent 14%, var(--mg-hi) 45%, var(--mg-bg) 92%, transparent 100%); padding: 1px 6px; border-radius: 10px 4px; }
+html[data-hl-sys="watercolor"] .m-covenant { color: var(--mv); background: linear-gradient(to bottom, transparent 22%, var(--mv-bg) 52%, transparent 100%); padding: 0 5px; border-radius: 8px; }
+html[data-hl-sys="watercolor"] .m-warn     { font-weight: 600; color: var(--mw); background: linear-gradient(to bottom, transparent 14%, var(--mw-hi) 45%, transparent 100%); padding: 1px 6px; border-radius: 10px 4px; }
+html[data-hl-sys="watercolor"] .m-pivot    { font-weight: 600; color: var(--mp); background: linear-gradient(to bottom, transparent 20%, var(--mp-bg) 55%, transparent 100%); padding: 0 5px; border-radius: 8px; }
+
+/* 3. highlighter — 🖍️ 荧光手账 (Pure horizontal bottom-60% physical highlighter stroke!) */
+html[data-hl-sys="highlighter"] .m-core     { font-size: 1.05em; font-weight: 800; color: var(--mc); background: linear-gradient(to bottom, transparent 34%, var(--mc-hi) 34%, var(--mc-hi) 96%, transparent 96%); padding: 0 5px; border-radius: 3px; }
+html[data-hl-sys="highlighter"] .m-struct   { font-weight: 800; color: var(--ms); background: linear-gradient(to bottom, transparent 38%, var(--ms-hi) 38%, var(--ms-hi) 95%, transparent 95%); padding: 0 4px; border-radius: 3px; }
+html[data-hl-sys="highlighter"] .m-logic    { font-weight: 700; color: var(--ml); background: linear-gradient(to bottom, transparent 44%, var(--ml-hi) 44%, var(--ml-hi) 95%, transparent 95%); padding: 0 4px; border-radius: 3px; }
+html[data-hl-sys="highlighter"] .m-gospel   { font-weight: 700; color: var(--mg); background: linear-gradient(to bottom, transparent 38%, var(--mg-hi) 38%, var(--mg-hi) 95%, transparent 95%); padding: 0 4px; border-radius: 3px; }
+html[data-hl-sys="highlighter"] .m-covenant { font-weight: 600; color: var(--mv); background: linear-gradient(to bottom, transparent 48%, var(--mv-hi) 48%, var(--mv-hi) 95%, transparent 95%); padding: 0 3px; border-radius: 2px; }
+html[data-hl-sys="highlighter"] .m-warn     { font-weight: 700; color: var(--mw); background: linear-gradient(to bottom, transparent 38%, var(--mw-hi) 38%, var(--mw-hi) 95%, transparent 95%); padding: 0 4px; border-radius: 3px; }
+html[data-hl-sys="highlighter"] .m-pivot    { font-weight: 700; color: var(--mp); background: linear-gradient(to bottom, transparent 44%, var(--mp-hi) 44%, var(--mp-hi) 95%, transparent 95%); padding: 0 4px; border-radius: 2px; }
+
+/* 4. calligraphy — 🖋️ 钢笔精批 (ZERO background boxes! Colored fountain-pen inks + varied underlines) */
+html[data-hl-sys="calligraphy"] :is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) { background: none !important; padding: 0 1px; border-radius: 0; }
+html[data-hl-sys="calligraphy"] .m-core     { font-size: 1.06em; font-weight: 700; color: var(--mc); border-bottom: 3px double var(--mc); padding-bottom: 1px; }
+html[data-hl-sys="calligraphy"] .m-struct   { font-weight: 700; color: var(--ms); border-bottom: 2px solid var(--ms); }
+html[data-hl-sys="calligraphy"] .m-logic    { font-weight: 700; color: var(--ml); border-bottom: 1.5px dashed var(--ml); }
+html[data-hl-sys="calligraphy"] .m-gospel   { font-weight: 600; color: var(--mg); text-decoration: underline wavy var(--mg) 1.5px; text-underline-offset: 4px; }
+html[data-hl-sys="calligraphy"] .m-covenant { font-weight: 600; color: var(--mv); border-bottom: 1.5px dotted var(--mv); }
+html[data-hl-sys="calligraphy"] .m-warn     { font-weight: 700; color: var(--mw); text-decoration: underline wavy var(--mw) 1.5px; text-underline-offset: 4px; }
+html[data-hl-sys="calligraphy"] .m-pivot    { font-weight: 600; color: var(--mp); border-bottom: 1.5px solid var(--mp-bd); }
+
+/* 5. spotlight — 🎯 聚光背诵 (Softly dims unmarked prose while anchors shine at 100% contrast) */
+html[data-hl-sys="spotlight"] .t138-ann, html[data-hl-sys="spotlight"] .t137-ann { color: color-mix(in srgb, var(--tx, #e8ecf6) 44%, transparent) !important; }
+html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .t138-ann, html:is([data-theme=paper],[data-theme=warm],[data-theme=mono],[data-theme=dawn],[data-theme=sakura],[data-theme=eye],[data-theme=court],[data-theme=celadon],[data-theme=wisteria],[data-theme=cloud])[data-hl-sys="spotlight"] .t137-ann { color: rgba(30, 41, 59, 0.42) !important; }
+html[data-hl-sys="spotlight"] .m-core     { font-size: 1.08em; font-weight: 800; color: var(--mc); background: var(--mc-hi); padding: 1px 6px; border-radius: 6px; }
+html[data-hl-sys="spotlight"] .m-struct   { font-weight: 800; color: var(--ms); }
+html[data-hl-sys="spotlight"] .m-logic    { font-weight: 700; color: var(--ml); }
+html[data-hl-sys="spotlight"] .m-gospel   { font-weight: 700; color: var(--mg); }
+html[data-hl-sys="spotlight"] .m-covenant { font-weight: 600; color: var(--mv); }
+html[data-hl-sys="spotlight"] .m-warn     { font-weight: 700; color: var(--mw); }
+html[data-hl-sys="spotlight"] .m-pivot    { font-weight: 700; color: var(--mp); }
+
+/* 6. rubric — 📜 改教朱批 (16th-century Geneva/Heidelberg serif rubrication) */
+html[data-hl-sys="rubric"] .m-core     { font-family: "Songti SC","Noto Serif SC",Georgia,serif; font-size: 1.08em; font-weight: 700; color: var(--mw); border-bottom: 1.5px solid var(--mw-bd); padding: 0 3px; }
+html[data-hl-sys="rubric"] .m-struct   { font-family: "Songti SC","Noto Serif SC",serif; font-weight: 700; color: var(--mc); border: 1px solid var(--mc-bd); background: var(--mc-bg); padding: 0 5px; border-radius: 3px; }
+html[data-hl-sys="rubric"] .m-logic    { font-weight: 700; color: var(--ms); }
+html[data-hl-sys="rubric"] .m-gospel   { font-family: "Songti SC","Noto Serif SC",serif; font-weight: 600; color: var(--mg); border-bottom: 1px solid var(--mg-bd); }
+html[data-hl-sys="rubric"] .m-covenant { color: var(--mp); border-bottom: 1px dotted var(--mp-bd); }
+html[data-hl-sys="rubric"] .m-warn     { font-weight: 700; color: var(--mw); background: var(--mw-bg); padding: 0 4px; border-radius: 3px; }
+html[data-hl-sys="rubric"] .m-pivot    { font-family: "Songti SC","Noto Serif SC",serif; font-weight: 600; color: var(--mc); }
+
+/* 7. capsule — 🏷️ 逻辑胶囊 (Micro-bordered rounded knowledge badges) */
+html[data-hl-sys="capsule"] .m-core     { font-size: 1.04em; font-weight: 700; color: var(--mc); background: var(--mc-bg); border: 1px solid var(--mc-bd); padding: 1px 8px; border-radius: 999px; }
+html[data-hl-sys="capsule"] .m-struct   { font-size: 0.96em; font-weight: 700; color: var(--ms); background: var(--ms-bg); border: 1px solid var(--ms-bd); border-left: 3px solid var(--ms); padding: 0 7px; border-radius: 5px; }
+html[data-hl-sys="capsule"] .m-logic    { font-size: 0.93em; font-weight: 700; color: var(--ml); border: 1px solid var(--ml-bd); padding: 0 6px; border-radius: 999px; }
+html[data-hl-sys="capsule"] .m-gospel   { font-size: 0.96em; font-weight: 600; color: var(--mg); background: var(--mg-bg); border: 1px solid var(--mg-bd); padding: 0 7px; border-radius: 999px; }
+html[data-hl-sys="capsule"] .m-covenant { font-size: 0.95em; color: var(--mv); border: 1px dashed var(--mv-bd); padding: 0 6px; border-radius: 6px; }
+html[data-hl-sys="capsule"] .m-warn     { font-size: 0.95em; font-weight: 700; color: var(--mw); background: var(--mw-bg); border: 1px solid var(--mw-bd); padding: 0 7px; border-radius: 6px; }
+html[data-hl-sys="capsule"] .m-pivot    { font-size: 0.96em; font-weight: 600; color: var(--mp); border: 1px solid var(--mp-bd); padding: 0 7px; border-radius: 999px; }
+
+/* 8. editorial — 📰 精装书评 (Academic monograph top/bottom hairline rules & scale hierarchy) */
+html[data-hl-sys="editorial"] .m-core     { font-size: 1.07em; font-weight: 700; color: var(--mc); border-top: 1px solid var(--mc-bd); border-bottom: 1.5px solid var(--mc); padding: 1px 4px; }
+html[data-hl-sys="editorial"] .m-struct   { font-weight: 700; letter-spacing: 0.04em; color: var(--ms); background: var(--ms-bg); padding: 0 5px; border-radius: 3px; }
+html[data-hl-sys="editorial"] .m-logic    { font-weight: 600; color: var(--ml); text-decoration: underline var(--ml-bd) 1px; text-underline-offset: 3px; }
+html[data-hl-sys="editorial"] .m-gospel   { font-weight: 600; color: var(--mg); }
+html[data-hl-sys="editorial"] .m-covenant { color: var(--mv); }
+html[data-hl-sys="editorial"] .m-warn     { font-weight: 600; color: var(--mw); border-bottom: 1px solid var(--mw-bd); }
+html[data-hl-sys="editorial"] .m-pivot    { font-weight: 600; color: var(--mp); border-bottom: 1px solid var(--mp-bd); }
+
+/* 9. gemstone — 💎 晶钻流光 (Vivid jewel washes + crisp border + subtle luminous sheen) */
+html[data-hl-sys="gemstone"] .m-core     { font-size: 1.07em; font-weight: 800; color: var(--mc); background: var(--mc-hi); border: 1px solid var(--mc-bd); padding: 1px 7px; border-radius: 7px; }
+html[data-hl-sys="gemstone"] .m-struct   { font-weight: 800; color: var(--ms); background: var(--ms-hi); padding: 1px 6px; border-radius: 6px; }
+html[data-hl-sys="gemstone"] .m-logic    { font-weight: 700; color: var(--ml); background: var(--ml-hi); padding: 0 5px; border-radius: 5px; }
+html[data-hl-sys="gemstone"] .m-gospel   { font-weight: 700; color: var(--mg); background: var(--mg-hi); padding: 1px 6px; border-radius: 6px; }
+html[data-hl-sys="gemstone"] .m-covenant { font-weight: 600; color: var(--mv); background: var(--mv-hi); padding: 0 5px; border-radius: 5px; }
+html[data-hl-sys="gemstone"] .m-warn     { font-weight: 700; color: var(--mw); background: var(--mw-hi); padding: 1px 6px; border-radius: 6px; }
+html[data-hl-sys="gemstone"] .m-pivot    { font-weight: 700; color: var(--mp); background: var(--mp-hi); padding: 0 6px; border-radius: 5px; }
+
+/* 10. breeze — 🍃 清风微注 (Ultra-light minimalist study aesthetic) */
+html[data-hl-sys="breeze"] .m-core     { font-size: 1.03em; font-weight: 600; color: var(--mc); background: var(--mc-bg); border-bottom: 1px solid var(--mc-bd); padding: 0 3px; border-radius: 3px; }
+html[data-hl-sys="breeze"] .m-struct   { font-weight: 600; color: var(--ms); border-bottom: 1px solid var(--ms-bd); }
+html[data-hl-sys="breeze"] .m-logic    { color: var(--ml); }
+html[data-hl-sys="breeze"] .m-gospel   { color: var(--mg); border-bottom: 1px solid var(--mg-bd); }
+html[data-hl-sys="breeze"] .m-covenant { color: var(--mv); }
+html[data-hl-sys="breeze"] .m-warn     { color: var(--mw); border-bottom: 1px dotted var(--mw-bd); }
+html[data-hl-sys="breeze"] .m-pivot    { color: var(--mp); }
+
+/* 11. sermon — 🏛️ 讲台大纲 (Preacher's outline: left accent bars, bold structural tags, crisp logic arrows) */
+html[data-hl-sys="sermon"] .m-core     { font-size: 1.07em; font-weight: 800; color: var(--mc); border-left: 3.5px solid var(--mc); background: var(--mc-bg); padding: 1px 7px; border-radius: 0 6px 6px 0; }
+html[data-hl-sys="sermon"] .m-struct   { font-weight: 800; color: var(--ms); border-left: 3px solid var(--ms); padding: 0 5px; background: var(--ms-bg); border-radius: 0 4px 4px 0; }
+html[data-hl-sys="sermon"] .m-logic    { font-weight: 700; color: var(--ml); border-bottom: 2px solid var(--ml-bd); padding: 0 2px; }
+html[data-hl-sys="sermon"] .m-gospel   { font-weight: 700; color: var(--mg); border-left: 2.5px solid var(--mg); padding-left: 5px; }
+html[data-hl-sys="sermon"] .m-covenant { font-weight: 600; color: var(--mv); border-bottom: 1.5px dashed var(--mv-bd); }
+html[data-hl-sys="sermon"] .m-warn     { font-weight: 700; color: var(--mw); border-left: 3px solid var(--mw); background: var(--mw-bg); padding: 0 5px; border-radius: 0 4px 4px 0; }
+html[data-hl-sys="sermon"] .m-pivot    { font-weight: 700; color: var(--mp); border-bottom: 1.5px solid var(--mp-bd); }
+
+/* 12. blocks — 🧱 色块记忆 (Clean soft-tinted visual memory chunks with subtle borders) */
+html[data-hl-sys="blocks"] .m-core     { font-size: 1.05em; font-weight: 800; color: var(--mc); background: var(--mc-hi); border: 1.5px solid var(--mc-bd); padding: 1px 7px; border-radius: 5px; }
+html[data-hl-sys="blocks"] .m-struct   { font-weight: 700; color: var(--ms); background: var(--ms-hi); border: 1px solid var(--ms-bd); padding: 1px 6px; border-radius: 4px; }
+html[data-hl-sys="blocks"] .m-logic    { font-weight: 700; color: var(--ml); background: var(--ml-hi); border: 1px solid var(--ml-bd); padding: 0 5px; border-radius: 4px; }
+html[data-hl-sys="blocks"] .m-gospel   { font-weight: 700; color: var(--mg); background: var(--mg-hi); border: 1px solid var(--mg-bd); padding: 1px 6px; border-radius: 4px; }
+html[data-hl-sys="blocks"] .m-covenant { font-weight: 600; color: var(--mv); background: var(--mv-bg); border: 1px solid var(--mv-bd); padding: 0 5px; border-radius: 4px; }
+html[data-hl-sys="blocks"] .m-warn     { font-weight: 700; color: var(--mw); background: var(--mw-hi); border: 1px solid var(--mw-bd); padding: 1px 6px; border-radius: 4px; }
+html[data-hl-sys="blocks"] .m-pivot    { font-weight: 700; color: var(--mp); background: var(--mp-bg); border: 1px solid var(--mp-bd); padding: 0 5px; border-radius: 4px; }
+
+/* 13. off — 🚫 纯读关闭 */
+html[data-hl-sys="off"] :is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-warn,.m-pivot) {
+  color: inherit !important; background: none !important; border: none !important; padding: 0 !important;
+  font-size: inherit !important; font-weight: inherit !important; font-style: inherit !important;
+  font-family: inherit !important; letter-spacing: inherit !important; text-decoration: none !important;
+  text-shadow: none !important; box-shadow: none !important;
+}
+html[data-hl-sys="off"] .t138-ann, html[data-hl-sys="off"] .t137-ann { color: inherit !important; }
