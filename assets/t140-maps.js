@@ -279,172 +279,366 @@
          ["后三求与结语（人需与颂赞）",["④ 日用饮食（Q104） ⑤ 免我们的债（Q105） ⑥ 不叫遇见试探、救脱离凶恶（Q106）","结语（Q107）：唯从神得祷告确据，将国度权柄荣耀归祂；以「阿们」见证切慕与蒙听确信"]]]}
   ];
 
-  /* ── SVG Helper Builders (Guaranteed 0 Text Overlap) ── */
+  /* ════════════════════════════════════════════════════════════════════════
+     3. ORGANIC MIND-MAP TREE LAYOUT ENGINE (0 Text Overlap, XMind/MindNode DNA)
+     ════════════════════════════════════════════════════════════════════════ */
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
-  function svgCurve(x1,y1,x2,y2,col){
-    const mx = (x1 + x2) / 2;
-    const d = "M"+x1+","+y1+" C"+mx+","+y1+" "+mx+","+y2+" "+x2+","+y2;
-    return '<path class="t140-flow-solid" d="'+d+'" stroke="'+col+'"/>'
-         + '<path class="t140-flow-path" d="'+d+'" stroke="'+col+'"/>';
+  /* Smart faithful highlighter matching 07b13 / 09b17 pastel yellow/mint/sky/rose chips */
+  function fmtRich(raw){
+    let s = esc(raw);
+    // Circled numbers
+    s = s.replace(/([①②③④⑤⑥])/g, '<span class="mm-cnum">$1</span>');
+    // Logic arrows
+    s = s.replace(/(→|——)/g, '<span class="mm-arrow">$1</span>');
+    // Yellow core highlights
+    s = s.replace(/(荣耀神|唯一安慰|唯一的安慰|三位一体|因信称义|恩典之约|行为之约|纯正话语的规模|主祷文|阿们|有效恩召|大公教会)/g, '<span class="hl-y">$1</span>');
+    // Mint green grace / work highlights
+    s = s.replace(/(唯独因信|唯独圣经|唯一准则|以祂为乐|真信心|圣灵|新生命|称义|收养|成圣|洗礼|圣餐|永生确据|甘心乐意|悔改|天国的两把钥匙|善行|蒙恩之道)/g, '<span class="hl-g">$1</span>');
+    // Sky blue doctrine / result highlights
+    s = s.replace(/(当信的真理|当尽的本分|神人二性|神人两性|创造之工|护理之工|十架|宝血|复活|升天|降在阴间|身体复活|罪得赦免|先知|祭司|君王|第一诫|第二诫|第三诫|第四诫|第五诫|第六诫|第七诫|第八诫|第九诫|第十诫)/g, '<span class="hl-b">$1</span>');
+    // Rose contrast / warning highlights
+    s = s.replace(/(不属自己|全然败坏|原罪|神的忿怒|不可|禁止|咒诅|魔鬼|偶像)/g, '<span class="hl-p">$1</span>');
+    // Azure ink key prefixes (子： / 父： / 灵： / 吩咐： / 序言：)
+    s = s.replace(/^([子父灵]|吩咐|序言|降卑|升高|结语)(：)/, '<span class="ink-b">$1$2</span>');
+    return s;
   }
 
-  function svgNode(x,y,w,h,col,title,sub,actionAttr,isCenter){
-    const rx = isCenter ? 18 : 13;
-    const fill = isCenter
-      ? 'color-mix(in srgb,'+col+' 20%,var(--bg,#fffdf9))'
-      : 'color-mix(in srgb,'+col+' 11%,var(--bg,#fffdf9))';
-    const cx = x + w/2;
-    const ty = sub ? (y + h/2 - 6) : (y + h/2 + 5);
-    let out = '<g class="t140-node" role="button" tabindex="0" '+actionAttr+'>'
-      + '<rect class="t140-node-rect" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+(isCenter?2.4:1.7)+'"/>'
-      + '<text x="'+cx+'" y="'+ty+'" text-anchor="middle" font-size="'+(isCenter?15.5:13.5)+'" font-weight="800" fill="var(--tx,#1f1a14)">'+esc(title)+'</text>';
-    if(sub){
-      out += '<text x="'+cx+'" y="'+(y + h/2 + 13)+'" text-anchor="middle" font-size="11.2" font-weight="600" fill="var(--mut,#5a5144)">'+esc(sub)+'</text>';
-    }
-    out += '</g>';
-    return out;
+  /* Scalable crisp vector curly brace SVG */
+  const BRACE_SVG = '<svg class="mm-brace-svg" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true">'
+    + '<path d="M14,2 C6,2 8,16 8,32 C8,44 6,49 2,50 C6,51 8,56 8,68 C8,84 6,98 14,98" fill="none" stroke="var(--mm-brace,#3d4a57)" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  /* Deterministic Organic Mind-Map Layout (Left Root -> Tapered Bezier Branches -> Pills -> Underline Leaves) */
+  function renderOrganicMindMap(spec){
+    // spec: { rootTitle, rootSub, rootColor, rootAction, ariaLabel, trunks: [{ title, sub, color, action, leaves: [{ label, action }] }] }
+    const leafH = 30;
+    const trunkGap = 14;
+    const padTop = 22, padBot = 22;
+    const rootX = 18, rootW = 196, rootH = 82;
+    const tX = 278, tW = 224, tH = 54;
+    const lX = 568, lW = 342;
+
+    // Calculate Y slots bottom-up so zero nodes ever collide
+    let curY = padTop;
+    const layoutTrunks = spec.trunks.map(tr => {
+      const leaves = tr.leaves || [];
+      const blockH = Math.max(tH, leaves.length * leafH);
+      const startY = curY;
+      const midY = startY + blockH / 2;
+      const leafNodes = leaves.map((lf, idx) => {
+        const ly = startY + (blockH - leaves.length * leafH) / 2 + idx * leafH + leafH / 2;
+        return { ...lf, y: ly };
+      });
+      curY += blockH + trunkGap;
+      return { ...tr, startY, blockH, midY, leafNodes };
+    });
+
+    const totalH = Math.max(240, curY - trunkGap + padBot);
+    const rootMidY = totalH / 2;
+    const rootY = rootMidY - rootH / 2;
+    const vbW = 930;
+
+    let paths = "";
+    let nodes = "";
+
+    layoutTrunks.forEach(tr => {
+      // Tapered organic cubic Bezier from Root -> Trunk
+      const x1 = rootX + rootW, y1 = rootMidY;
+      const x2 = tX, y2 = tr.midY;
+      const cx1 = x1 + (x2 - x1) * 0.45, cx2 = x1 + (x2 - x1) * 0.55;
+      const d = "M"+x1+","+y1+" C"+cx1+","+y1+" "+cx2+","+y2+" "+x2+","+y2;
+      paths += '<path class="t140-curve-base" d="'+d+'" stroke="'+tr.color+'" stroke-width="3.2"/>';
+      paths += '<path class="t140-curve-flow" d="'+d+'" stroke="#ffffff" stroke-width="1.3"/>';
+
+      // Trunk pill node
+      const ty = tr.midY - tH / 2;
+      nodes += '<g class="t140-node" role="button" tabindex="0" '+tr.action+'>'
+        + '<rect x="'+tX+'" y="'+ty+'" width="'+tW+'" height="'+tH+'" rx="13" fill="color-mix(in srgb,'+tr.color+' 14%,var(--mm-canvas,#fffefb))" stroke="'+tr.color+'" stroke-width="2"/>'
+        + '<rect x="'+tX+'" y="'+ty+'" width="7" height="'+tH+'" rx="3.5" fill="'+tr.color+'"/>'
+        + '<text x="'+(tX+18)+'" y="'+(tr.midY - 4)+'" font-size="13.5" font-weight="800" fill="var(--tx,#1f1a14)">'+esc(tr.title)+'</text>'
+        + '<text x="'+(tX+18)+'" y="'+(tr.midY + 14)+'" font-size="11" font-weight="700" fill="color-mix(in srgb,'+tr.color+' 78%,var(--tx,#1f1a14))">'+esc(tr.sub)+'</text>'
+        + '</g>';
+
+      // Trunk -> Leaf MindNode-style curved underline branches
+      tr.leafNodes.forEach(lf => {
+        const lx1 = tX + tW, ly1 = tr.midY;
+        const lx2 = lX, ly2 = lf.y + 6;
+        const lcx1 = lx1 + (lx2 - lx1) * 0.45, lcx2 = lx1 + (lx2 - lx1) * 0.55;
+        const ld = "M"+lx1+","+ly1+" C"+lcx1+","+ly1+" "+lcx2+","+ly2+" "+lx2+","+ly2;
+        paths += '<path class="t140-curve-base" d="'+ld+'" stroke="'+tr.color+'" stroke-width="1.8"/>';
+        // MindNode underline bar + subtle dot
+        nodes += '<g class="t140-node" role="button" tabindex="0" '+lf.action+'>'
+          + '<rect x="'+(lX-2)+'" y="'+(lf.y-13)+'" width="'+lW+'" height="24" rx="6" fill="transparent"/>'
+          + '<line x1="'+lX+'" y1="'+(lf.y+6)+'" x2="'+(lX+lW-10)+'" y2="'+(lf.y+6)+'" stroke="'+tr.color+'" stroke-width="1.6" opacity=".68"/>'
+          + '<circle cx="'+(lX+5)+'" cy="'+(lf.y-1)+'" r="3" fill="'+tr.color+'"/>'
+          + '<text x="'+(lX+14)+'" y="'+(lf.y+2)+'" font-size="12.2" font-weight="700" fill="var(--tx,#1f1a14)">'+esc(lf.label)+'</text>'
+          + '</g>';
+      });
+    });
+
+    // Central Root Pill (drawn on top)
+    nodes += '<g class="t140-node" role="button" tabindex="0" '+spec.rootAction+'>'
+      + '<rect x="'+rootX+'" y="'+rootY+'" width="'+rootW+'" height="'+rootH+'" rx="18" fill="color-mix(in srgb,'+spec.rootColor+' 20%,var(--mm-canvas,#fffefb))" stroke="'+spec.rootColor+'" stroke-width="2.8"/>'
+      + '<text x="'+(rootX+rootW/2)+'" y="'+(rootMidY - 5)+'" text-anchor="middle" font-size="15.5" font-weight="900" fill="var(--tx,#1f1a14)">'+esc(spec.rootTitle)+'</text>'
+      + '<text x="'+(rootX+rootW/2)+'" y="'+(rootMidY + 15)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="color-mix(in srgb,'+spec.rootColor+' 82%,var(--tx,#1f1a14))">'+esc(spec.rootSub)+'</text>'
+      + '</g>';
+
+    return '<svg class="t140-svg" viewBox="0 0 '+vbW+' '+totalH+'" role="img" aria-label="'+esc(spec.ariaLabel)+'">'+paths+nodes+'</svg>';
   }
 
   function buildHcSvg(view){
     if(view === "all"){
-      // Hub-and-flow panoramic mind map (viewBox 920 x 390, zero overlap)
-      let p = "";
-      // Center -> 4 major trunks
-      p += svgCurve(224,195, 290,56, COL.gold);
-      p += svgCurve(224,195, 290,148, COL.rose);
-      p += svgCurve(224,195, 290,242, COL.teal);
-      p += svgCurve(224,195, 290,334, COL.green);
-      // Trunk -> leaf branches
-      p += svgCurve(540,56, 608,42, COL.gold);
-      p += svgCurve(540,148, 608,118, COL.rose);
-      p += svgCurve(540,242, 608,194, COL.teal);
-      p += svgCurve(540,242, 608,262, COL.indigo);
-      p += svgCurve(540,334, 608,334, COL.green);
-
-      let n = "";
-      n += svgNode(18,142,206,106,COL.gold,"海德堡要理问答","52 主日 · 129 问全景",'data-hc-view="all"',true);
-      n += svgNode(290,24,250,64,COL.gold,"① 总纲 · 唯一安慰","主日 1（Q1–2）",'data-hc-view="p1"',false);
-      n += svgNode(290,116,250,64,COL.rose,"② 第一部 · 罪恶与愁苦","主日 2–4（Q3–11）",'data-hc-view="p1"',false);
-      n += svgNode(290,210,250,64,COL.teal,"③ 第二部 · 我们的救赎","主日 5–31（Q12–85）",'data-hc-view="p2"',false);
-      n += svgNode(290,302,250,64,COL.green,"④ 第三部 · 我们的感恩","主日 32–52（Q86–129）",'data-hc-view="p3"',false);
-
-      n += svgNode(608,14,294,56,COL.gold,"生死属基督 · 必知三件事","三一神保守与永生确据",'data-hc-ld="1"',false);
-      n += svgNode(608,90,294,56,COL.rose,"律法显罪 · 堕落 · 神公义","人全然败坏，需完全中保",'data-hc-ld="2"',false);
-      n += svgNode(608,166,294,56,COL.teal,"中保真信 · 使徒信经三一","LD5–22：父造 · 子赎 · 灵成圣",'data-hc-ld="8"',false);
-      n += svgNode(608,234,294,56,COL.indigo,"因信称义 · 真道圣礼钥匙","LD23–31：洗礼 · 圣餐 · 钥匙",'data-hc-ld="23"',false);
-      n += svgNode(608,306,294,56,COL.green,"悔改善行 · 十诫 · 主祷文","LD32–44 十诫 · LD45–52 祷告",'data-hc-ld="32"',false);
-
-      return '<svg class="t140-svg" viewBox="0 0 920 390" role="img" aria-label="海德堡要理问答52主日全景思维导图">'+p+n+'</svg>';
+      return renderOrganicMindMap({
+        rootTitle: "海德堡要理问答",
+        rootSub: "52 主日 · 129 问全景",
+        rootColor: COL.gold,
+        rootAction: 'data-hc-view="all"',
+        ariaLabel: "海德堡要理问答52主日全景思维导图",
+        trunks: [
+          { title:"① 总纲 · 唯一的安慰", sub:"主日 1（Q1–2）", color:COL.gold, action:'data-hc-view="p1"',
+            leaves:[
+              { label:"LD1：生死属基督（子赎 · 父保 · 灵确据）", action:'data-hc-ld="1"' },
+              { label:"必知三件事：愁苦 → 救赎 → 感恩", action:'data-hc-ld="1"' }
+            ]},
+          { title:"② 第一部 · 罪恶与愁苦", sub:"主日 2–4（Q3–11）", color:COL.rose, action:'data-hc-view="p1"',
+            leaves:[
+              { label:"LD2：从律法知愁苦 · 爱神爱人总纲", action:'data-hc-ld="2"' },
+              { label:"LD3：神形象受造 · 亚当堕落 · 全然败坏", action:'data-hc-ld="3"' },
+              { label:"LD4：神极公义又慈爱 · 罪必受永恒刑罚", action:'data-hc-ld="4"' }
+            ]},
+          { title:"③ 第二部 · 我们的救赎", sub:"主日 5–31（Q12–85）", color:COL.teal, action:'data-hc-view="p2"',
+            leaves:[
+              { label:"LD5–7：神人二性中保与真信心（知识+信靠）", action:'data-hc-ld="5"' },
+              { label:"LD8–10：使徒信经三段 · 三一神与父创造护理", action:'data-hc-ld="8"' },
+              { label:"LD11–19：圣子耶稣基督三职、降卑与升高", action:'data-hc-ld="12"' },
+              { label:"LD20–22：圣灵安慰 · 大公教会 · 复活永生", action:'data-hc-ld="20"' },
+              { label:"LD23–24：唯独因信称义 · 善行是信仰果子", action:'data-hc-ld="23"' },
+              { label:"LD25–31：真道圣礼（洗礼·圣餐）与天国钥匙", action:'data-hc-ld="25"' }
+            ]},
+          { title:"④ 第三部 · 我们的感恩", sub:"主日 32–52（Q86–129）", color:COL.green, action:'data-hc-view="p3"',
+            leaves:[
+              { label:"LD32–33：感恩行善四因 · 真悔改与真善行", action:'data-hc-ld="32"' },
+              { label:"LD34–38：立约十诫前四诫（爱神敬拜与主日）", action:'data-hc-ld="34"' },
+              { label:"LD39–44：十诫后六诫（爱邻舍）与严格宣讲", action:'data-hc-ld="39"' },
+              { label:"LD45–52：祷告、主祷文六祈求与「阿们」确信", action:'data-hc-ld="45"' }
+            ]}
+        ]
+      });
     }
     if(view === "p1"){
-      let p = "";
-      p += svgCurve(210,105, 250,105, COL.gold);
-      p += svgCurve(440,105, 480,105, COL.rose);
-      p += svgCurve(670,105, 710,105, COL.rose);
-      let n = "";
-      n += svgNode(20,55,190,100,COL.gold,"主日 1（Q1–2）","唯一安慰 · 必知三件事",'data-hc-ld="1"',true);
-      n += svgNode(250,55,190,100,COL.rose,"主日 2（Q3–5）","律法显罪 · 爱的总纲",'data-hc-ld="2"',false);
-      n += svgNode(480,55,190,100,COL.rose,"主日 3（Q6–8）","神形象 · 堕落 · 败坏",'data-hc-ld="3"',false);
-      n += svgNode(710,55,190,100,COL.rose,"主日 4（Q9–11）","神公义 · 刑罚 · 怜悯",'data-hc-ld="4"',false);
-      return '<svg class="t140-svg" viewBox="0 0 920 210" role="img" aria-label="总纲与愁苦流程图（主日1至4）">'+p+n+'</svg>';
+      return renderOrganicMindMap({
+        rootTitle: "总纲与愁苦",
+        rootSub: "主日 1–4（Q1–11）",
+        rootColor: COL.rose,
+        rootAction: 'data-hc-ld="1"',
+        ariaLabel: "海德堡总纲与愁苦分支思维导图",
+        trunks: HC_LDS.filter(x => x.p === "p1").map(ld => ({
+          title: "主日 "+ld.ld+" · "+ld.q,
+          sub: ld.t,
+          color: ld.c,
+          action: 'data-hc-ld="'+ld.ld+'"',
+          leaves: ld.b.map(([bh, bl]) => ({ label: bh+"："+bl[0], action: 'data-hc-ld="'+ld.ld+'"' }))
+        }))
+      });
     }
     if(view === "p2"){
-      // 2-row 6-stage flowchart (920 x 250)
-      let p = "";
-      p += svgCurve(285,62, 330,62, COL.teal);
-      p += svgCurve(595,62, 640,62, COL.blue);
-      p += svgCurve(765,102, 160,148, COL.indigo);
-      p += svgCurve(285,188, 330,188, COL.blue);
-      p += svgCurve(595,188, 640,188, COL.teal);
-      let n = "";
-      n += svgNode(25,22,260,80,COL.teal,"① 中保与真信心","主日 5–7（Q12–23）",'data-hc-ld="5"',false);
-      n += svgNode(330,22,265,80,COL.blue,"② 信经与圣父创造护理","主日 8–10（Q24–28）",'data-hc-ld="8"',false);
-      n += svgNode(640,22,255,80,COL.indigo,"③ 圣子降卑与升高","主日 11–19（Q29–52）",'data-hc-ld="12"',false);
-      n += svgNode(25,148,260,80,COL.blue,"④ 圣灵、教会与永生","主日 20–22（Q53–58）",'data-hc-ld="20"',false);
-      n += svgNode(330,148,265,80,COL.teal,"⑤ 因信称义与善行果子","主日 23–24（Q59–64）",'data-hc-ld="23"',false);
-      n += svgNode(640,148,255,80,COL.blue,"⑥ 真道、圣礼与天国钥匙","主日 25–31（Q65–85）",'data-hc-ld="25"',false);
-      return '<svg class="t140-svg" viewBox="0 0 920 250" role="img" aria-label="第二部救赎六阶段流程图（主日5至31）">'+p+n+'</svg>';
+      return renderOrganicMindMap({
+        rootTitle: "第二部 · 救赎",
+        rootSub: "主日 5–31（Q12–85）",
+        rootColor: COL.teal,
+        rootAction: 'data-hc-ld="5"',
+        ariaLabel: "海德堡第二部救赎分支思维导图",
+        trunks: [
+          { title:"中保与真信心", sub:"主日 5–7（Q12–23）", color:COL.teal, action:'data-hc-ld="5"',
+            leaves:[{label:"LD5：人无力自赎 · 需真神真人中保",action:'data-hc-ld="5"'},{label:"LD6：神人二性中保主耶稣基督",action:'data-hc-ld="6"'},{label:"LD7：真信心（确实知识+坚定信靠）",action:'data-hc-ld="7"'}] },
+          { title:"使徒信经与圣父", sub:"主日 8–10（Q24–28）", color:COL.blue, action:'data-hc-ld="8"',
+            leaves:[{label:"LD8：信经三段与三位一体真神",action:'data-hc-ld="8"'},{label:"LD9–10：全能创造主与天父信实护理",action:'data-hc-ld="10"'}] },
+          { title:"圣子降卑与升高", sub:"主日 11–19（Q29–52）", color:COL.indigo, action:'data-hc-ld="12"',
+            leaves:[{label:"LD11–13：唯一救主 · 先知祭司君王 · 独生子",action:'data-hc-ld="12"'},{label:"LD14–16：道成肉身 · 十架受苦受死降阴间",action:'data-hc-ld="15"'},{label:"LD17–19：复活 · 升天 · 坐父右边 · 再来审判",action:'data-hc-ld="17"'}] },
+          { title:"圣灵、教会与永生", sub:"主日 20–22（Q53–58）", color:COL.blue, action:'data-hc-ld="20"',
+            leaves:[{label:"LD20–21：圣灵安慰 · 大公教会 · 罪得赦免",action:'data-hc-ld="21"'},{label:"LD22：身体复活与永恒福乐确据",action:'data-hc-ld="22"'}] },
+          { title:"称义、圣礼与钥匙", sub:"主日 23–31（Q59–85）", color:COL.teal, action:'data-hc-ld="23"',
+            leaves:[{label:"LD23–24：唯独因信称义 · 善行是信仰果子",action:'data-hc-ld="23"'},{label:"LD25–27：圣道生信 · 洗礼印证与圣约婴孩",action:'data-hc-ld="26"'},{label:"LD28–31：圣餐喂养联合 · 天国两把钥匙",action:'data-hc-ld="28"'}] }
+        ]
+      });
     }
-    // p3: Gratitude 4 stages
-    let p = "";
-    p += svgCurve(215,105, 250,105, COL.green);
-    p += svgCurve(445,105, 480,105, COL.green);
-    p += svgCurve(675,105, 710,105, COL.amber);
-    let n = "";
-    n += svgNode(20,55,195,100,COL.green,"① 悔改与真善行","主日 32–33（Q86–91）",'data-hc-ld="32"',false);
-    n += svgNode(250,55,195,100,COL.green,"② 爱神前四诫","主日 34–38（Q92–103）",'data-hc-ld="34"',false);
-    n += svgNode(480,55,195,100,COL.green,"③ 爱人后六诫","主日 39–44（Q104–115）",'data-hc-ld="39"',false);
-    n += svgNode(710,55,190,100,COL.amber,"④ 祷告与主祷文","主日 45–52（Q116–129）",'data-hc-ld="45"',false);
-    return '<svg class="t140-svg" viewBox="0 0 920 210" role="img" aria-label="第三部感恩流程图（主日32至52）">'+p+n+'</svg>';
+    return renderOrganicMindMap({
+      rootTitle: "第三部 · 感恩",
+      rootSub: "主日 32–52（Q86–129）",
+      rootColor: COL.green,
+      rootAction: 'data-hc-ld="32"',
+      ariaLabel: "海德堡第三部感恩分支思维导图",
+      trunks: [
+        { title:"悔改与真善行", sub:"主日 32–33（Q86–91）", color:COL.green, action:'data-hc-ld="32"',
+          leaves:[{label:"LD32：感恩行善四大理由与警戒",action:'data-hc-ld="32"'},{label:"LD33：治死旧人活出新人 · 善行三标准",action:'data-hc-ld="33"'}] },
+        { title:"十诫 · 爱神前四诫", sub:"主日 34–38（Q92–103）", color:COL.green, action:'data-hc-ld="34"',
+          leaves:[{label:"LD34–35：序言与第一诫（对象）· 第二诫（方式）",action:'data-hc-ld="34"'},{label:"LD36–38：第三诫（圣名起誓）· 第四诫（主日安息）",action:'data-hc-ld="38"'}] },
+        { title:"十诫 · 爱人后六诫", sub:"主日 39–44（Q104–115）", color:COL.teal, action:'data-hc-ld="39"',
+          leaves:[{label:"LD39–41：第五诫权柄 · 第六诫生命 · 第七诫婚姻",action:'data-hc-ld="40"'},{label:"LD42–44：第八诫财物 · 第九诫真理 · 第十诫与严格宣讲",action:'data-hc-ld="44"'}] },
+        { title:"祷告与主祷文", sub:"主日 45–52（Q116–129）", color:COL.amber, action:'data-hc-ld="45"',
+          leaves:[{label:"LD45–46：祷告是感恩核心 · 我们在天上的父",action:'data-hc-ld="45"'},{label:"LD47–49：前三求（尊名为圣 · 神国降临 · 旨意成就）",action:'data-hc-ld="47"'},{label:"LD50–52：后三求（饮食 · 赦罪 · 争战）与颂赞阿们",action:'data-hc-ld="52"'}] }
+      ]
+    });
   }
 
   function buildWscSvg(view){
     if(view === "all"){
-      let p = "";
-      p += svgCurve(226,188, 290,56, COL.gold);
-      p += svgCurve(226,188, 290,188, COL.blue);
-      p += svgCurve(226,188, 290,320, COL.green);
-
-      p += svgCurve(540,56, 608,46, COL.gold);
-      p += svgCurve(540,188, 608,128, COL.blue);
-      p += svgCurve(540,188, 608,196, COL.indigo);
-      p += svgCurve(540,320, 608,268, COL.green);
-      p += svgCurve(540,320, 608,336, COL.amber);
-
-      let n = "";
-      n += svgNode(18,136,208,104,COL.gold,"威敏小要理问答","107 问 · 1647 全景",'data-wsc-view="all"',true);
-      n += svgNode(290,24,250,64,COL.gold,"🌟 引言 · 总纲","Q1–3：目的与圣经准则",'data-wsc-view="faith"',false);
-      n += svgNode(290,156,250,64,COL.blue,"📖 第一部 · 当信真理","Q4–38：神、堕落与救赎",'data-wsc-view="faith"',false);
-      n += svgNode(290,288,250,64,COL.green,"⚖️ 第二部 · 当尽本分","Q39–107：律法与蒙恩之道",'data-wsc-view="duty"',false);
-
-      n += svgNode(608,18,294,56,COL.gold,"荣耀神以祂为乐 · 唯独圣经","Q1–3 人生目的与两部大纲",'data-wsc-id="w1"',false);
-      n += svgNode(608,100,294,56,COL.blue,"神性三一 · 预旨创造护理 · 堕落","Q4–19 神论、行为之约与原罪",'data-wsc-id="w2"',false);
-      n += svgNode(608,168,294,56,COL.indigo,"恩典之约 · 基督三职 · 圣灵实施","Q20–38 称义收养成圣与永恒福乐",'data-wsc-id="w8"',false);
-      n += svgNode(608,240,294,56,COL.green,"道德律总论 · 十诫逐条 · 罪刑","Q39–84 爱神爱人与违律刑罚",'data-wsc-id="w13"',false);
-      n += svgNode(608,308,294,56,COL.amber,"信悔 · 圣道圣礼 · 祷告主祷文","Q85–107 洗礼圣餐与六祈求",'data-wsc-id="w25"',false);
-
-      return '<svg class="t140-svg" viewBox="0 0 920 385" role="img" aria-label="威斯敏斯特小要理问答107问全景思维导图">'+p+n+'</svg>';
+      return renderOrganicMindMap({
+        rootTitle: "威敏小要理问答",
+        rootSub: "107 问 · 1647 全景",
+        rootColor: COL.gold,
+        rootAction: 'data-wsc-view="all"',
+        ariaLabel: "威斯敏斯特小要理问答107问全景思维导图",
+        trunks: [
+          { title:"🌟 引言 · 总纲", sub:"Q1–3（人生目的与准则）", color:COL.gold, action:'data-wsc-view="faith"',
+            leaves:[
+              { label:"Q1：荣耀神，以祂为乐直到永远", action:'data-wsc-id="w1"' },
+              { label:"Q2–3：新旧约圣经唯一准则 · 当信与当尽", action:'data-wsc-id="w1"' }
+            ]},
+          { title:"📖 第一部 · 当信真理", sub:"Q4–38（神、堕落与救赎）", color:COL.blue, action:'data-wsc-view="faith"',
+            leaves:[
+              { label:"Q4–6：神是灵（无限永恒不变）· 独一与三一", action:'data-wsc-id="w2"' },
+              { label:"Q7–12：永恒预旨 · 六日创造 · 护理与行为之约", action:'data-wsc-id="w3"' },
+              { label:"Q13–19：始祖堕落 · 罪的定义 · 原罪本罪与愁苦", action:'data-wsc-id="w6"' },
+              { label:"Q20–28：恩典之约 · 基督神人二性、三职与降卑升高", action:'data-wsc-id="w8"' },
+              { label:"Q29–38：圣灵有效恩召 · 称义收养成圣 · 永恒福乐", action:'data-wsc-id="w10"' }
+            ]},
+          { title:"⚖️ 第二部 · 当尽本分", sub:"Q39–107（律法与蒙恩之道）", color:COL.green, action:'data-wsc-view="duty"',
+            leaves:[
+              { label:"Q39–44：道德律总论 · 爱神爱人 · 十诫序言", action:'data-wsc-id="w13"' },
+              { label:"Q45–62：爱神前四诫（独一真神·规限敬拜·圣名·主日）", action:'data-wsc-id="w14"' },
+              { label:"Q63–81：爱人后六诫（权柄·生命·贞洁·财物·真理·知足）", action:'data-wsc-id="w18"' },
+              { label:"Q82–84：无人全守律法 · 罪的轻重与永恒刑罚", action:'data-wsc-id="w24"' },
+              { label:"Q85–97：信心悔改与蒙恩之道（圣道 · 洗礼 · 圣餐）", action:'data-wsc-id="w25"' },
+              { label:"Q98–107：祷告定义 · 主祷文序言、六祈求与结语颂赞", action:'data-wsc-id="w30"' }
+            ]}
+        ]
+      });
     }
     if(view === "faith"){
-      let p = "";
-      p += svgCurve(285,62, 330,62, COL.gold);
-      p += svgCurve(595,62, 640,62, COL.blue);
-      p += svgCurve(765,102, 160,148, COL.rose);
-      p += svgCurve(285,188, 330,188, COL.indigo);
-      p += svgCurve(595,188, 640,188, COL.teal);
-      let n = "";
-      n += svgNode(25,22,260,80,COL.gold,"① 引言：目的与圣经","Q1–3 荣耀神 · 唯一准则",'data-wsc-id="w1"',false);
-      n += svgNode(330,22,265,80,COL.blue,"② 神的属性、三一与预旨","Q4–8 独一真神 · 永恒预旨",'data-wsc-id="w2"',false);
-      n += svgNode(640,22,255,80,COL.blue,"③ 创造、护理与行为之约","Q9–12 六日创造 · 特别护理",'data-wsc-id="w4"',false);
-      n += svgNode(25,148,260,80,COL.rose,"④ 人的堕落与罪的后果","Q13–19 原罪本罪与愁苦",'data-wsc-id="w6"',false);
-      n += svgNode(330,148,265,80,COL.indigo,"⑤ 恩典之约与基督中保","Q20–28 三重职分 · 降卑升高",'data-wsc-id="w8"',false);
-      n += svgNode(640,148,255,80,COL.teal,"⑥ 圣灵实施与今生/来生益处","Q29–38 恩召称义收养成圣",'data-wsc-id="w10"',false);
-      return '<svg class="t140-svg" viewBox="0 0 920 250" role="img" aria-label="威斯敏斯特小要理问答信仰篇流程图（Q1至38）">'+p+n+'</svg>';
+      return renderOrganicMindMap({
+        rootTitle: "信仰篇 · 当信真理",
+        rootSub: "Q1–38（12 个专题单元）",
+        rootColor: COL.blue,
+        rootAction: 'data-wsc-id="w1"',
+        ariaLabel: "威斯敏斯特小要理问答信仰篇思维导图",
+        trunks: [
+          { title:"引言与神论三一", sub:"Q1–6", color:COL.gold, action:'data-wsc-id="w1"',
+            leaves:[{label:"Q1–3：人生目的、圣经准则与两部大纲",action:'data-wsc-id="w1"'},{label:"Q4–6：神的属性、独一真神与三个位格",action:'data-wsc-id="w2"'}] },
+          { title:"预旨、创造与护理", sub:"Q7–12", color:COL.blue, action:'data-wsc-id="w3"',
+            leaves:[{label:"Q7–8：永恒预旨借创造与护理执行",action:'data-wsc-id="w3"'},{label:"Q9–10：六日创造与按神形象造人",action:'data-wsc-id="w4"'},{label:"Q11–12：护理治理与亚当行为之约",action:'data-wsc-id="w5"'}] },
+          { title:"人的堕落与后果", sub:"Q13–19", color:COL.rose, action:'data-wsc-id="w6"',
+            leaves:[{label:"Q13–15：始祖背约犯罪与罪的定义",action:'data-wsc-id="w6"'},{label:"Q16–19：全人类原罪败坏与今生来世愁苦",action:'data-wsc-id="w7"'}] },
+          { title:"恩典之约与基督工作", sub:"Q20–28", color:COL.indigo, action:'data-wsc-id="w8"',
+            leaves:[{label:"Q20–22：永恒拣选、恩典之约与道成肉身",action:'data-wsc-id="w8"'},{label:"Q23–28：先知祭司君王三职 · 降卑与升高",action:'data-wsc-id="w9"'}] },
+          { title:"圣灵实施与救恩益处", sub:"Q29–38", color:COL.teal, action:'data-wsc-id="w10"',
+            leaves:[{label:"Q29–31：借圣灵与基督联合 · 有效恩召",action:'data-wsc-id="w10"'},{label:"Q32–36：今生益处（称义·收养·成圣·五大福分）",action:'data-wsc-id="w11"'},{label:"Q37–38：死时灵魂进荣耀 · 末日荣耀复活",action:'data-wsc-id="w12"'}] }
+        ]
+      });
     }
-    // duty (Q39-107)
-    let p = "";
-    p += svgCurve(285,62, 330,62, COL.green);
-    p += svgCurve(595,62, 640,62, COL.green);
-    p += svgCurve(765,102, 160,148, COL.rose);
-    p += svgCurve(285,188, 330,188, COL.amber);
-    p += svgCurve(595,188, 640,188, COL.gold);
-    let n = "";
-    n += svgNode(25,22,260,80,COL.green,"① 本分总论与十诫序言","Q39–44 道德律与爱的总纲",'data-wsc-id="w13"',false);
-    n += svgNode(330,22,265,80,COL.green,"② 爱神前四诫","Q45–62 对象·方式·圣名·主日",'data-wsc-id="w14"',false);
-    n += svgNode(640,22,255,80,COL.green,"③ 爱人后六诫","Q63–81 权柄·生命·贞洁·诚实",'data-wsc-id="w18"',false);
-    n += svgNode(25,148,260,80,COL.rose,"④ 违背律法与罪的刑罚","Q82–84 无人全守 · 当受忿怒",'data-wsc-id="w24"',false);
-    n += svgNode(330,148,265,80,COL.amber,"⑤ 信心悔改与圣道圣礼","Q85–97 圣经 · 洗礼 · 圣餐",'data-wsc-id="w25"',false);
-    n += svgNode(640,148,255,80,COL.gold,"⑥ 祷告与主祷文六祈求","Q98–107 序言 · 六求 · 颂赞",'data-wsc-id="w30"',false);
-    return '<svg class="t140-svg" viewBox="0 0 920 250" role="img" aria-label="威斯敏斯特小要理问答责任篇流程图（Q39至107）">'+p+n+'</svg>';
+    return renderOrganicMindMap({
+      rootTitle: "责任篇 · 当尽本分",
+      rootSub: "Q39–107（19 个专题单元）",
+      rootColor: COL.green,
+      rootAction: 'data-wsc-id="w13"',
+      ariaLabel: "威斯敏斯特小要理问答责任篇思维导图",
+      trunks: [
+        { title:"本分总论与序言", sub:"Q39–44", color:COL.green, action:'data-wsc-id="w13"',
+          leaves:[{label:"Q39–44：顺服显明旨意 · 爱神爱人 · 十诫序言",action:'data-wsc-id="w13"'}] },
+        { title:"爱神前四诫", sub:"Q45–62", color:COL.green, action:'data-wsc-id="w14"',
+          leaves:[{label:"Q45–52：第一诫独一真神 · 第二诫纯正敬拜",action:'data-wsc-id="w14"'},{label:"Q53–62：第三诫尊荣圣名 · 第四诫圣守主日",action:'data-wsc-id="w16"'}] },
+        { title:"爱人后六诫", sub:"Q63–81", color:COL.teal, action:'data-wsc-id="w18"',
+          leaves:[{label:"Q63–72：第五诫权柄 · 第六诫生命 · 第七诫贞洁",action:'data-wsc-id="w18"'},{label:"Q73–81：第八诫财物 · 第九诫真理 · 第十诫知足",action:'data-wsc-id="w21"'}] },
+        { title:"罪刑、信悔与圣道圣礼", sub:"Q82–97", color:COL.amber, action:'data-wsc-id="w24"',
+          leaves:[{label:"Q82–84：无人全守律法 · 每罪当受神忿怒",action:'data-wsc-id="w24"'},{label:"Q85–90：信基督、真悔改与圣道蒙恩之道",action:'data-wsc-id="w25"'},{label:"Q91–97：圣礼定义 · 洗礼与圣餐省察",action:'data-wsc-id="w27"'}] },
+        { title:"祷告与主祷文", sub:"Q98–107", color:COL.gold, action:'data-wsc-id="w30"',
+          leaves:[{label:"Q98–99：祷告定义与圣经/主祷文指引",action:'data-wsc-id="w30"'},{label:"Q100–107：序言、六祈求与国度权柄荣耀阿们",action:'data-wsc-id="w31"'}] }
+      ]
+    });
+  }
+
+  /* ═══ FAITHFUL ORIGINAL-STYLE SHEET RENDERERS (07b13 & 09b17) ═══ */
+  function renderHcSheet(cur){
+    const rows = cur.b.map(([pt, items], idx) => {
+      const ovHtml = items.length > 1
+        ? '<div class="mm-brace-group">' + BRACE_SVG + '<div class="mm-brace-items">'
+          + items.map((x, i) => '<div class="mm-item">' + fmtRich((items.length > 1 && !/^[①②③④⑤⑥]/.test(x) ? "" : "") + x) + '</div>').join("")
+          + '</div></div>'
+        : '<div class="mm-item">' + fmtRich(items[0]) + '</div>';
+      return '<tr>'
+        + (idx === 0 ? '<td class="mm-col-num" rowspan="'+cur.b.length+'">'+cur.ld+'<div style="font-size:.72rem;color:var(--mut,#666);font-weight:700;margin-top:2px">'+cur.q+'</div></td>' : '')
+        + (idx === 0 ? '<td class="mm-col-theme" rowspan="'+cur.b.length+'">'+esc(cur.t)+'</td>' : '')
+        + '<td class="mm-col-pt">('+(idx+1)+') '+esc(pt)+'</td>'
+        + '<td class="mm-col-ov">'+ovHtml+'</td>'
+        + '</tr>';
+    }).join("");
+
+    return '<div class="mm-sheet">'
+      + '<div class="mm-part-bar">'
+      +   '<span class="mm-part-title">《海德堡要理问答》 · '+esc(cur.part)+'</span>'
+      +   '<a class="mm-jump" href="index.html#ld'+cur.ld+'">前往 1.1 原文第 '+cur.ld+' 主日 →</a>'
+      + '</div>'
+      + '<div class="mm-sec-bar">主日 '+cur.ld+'（'+cur.q+'） 主题 · 要点 · 概况</div>'
+      + '<div class="mm-table-wrap"><table class="mm-table">'
+      +   '<thead><tr><th style="width:68px">主日</th><th style="width:155px;color:var(--mm-red)">主 题</th><th style="width:200px;color:var(--mm-green)">要 点</th><th>概 况（逻辑分支与重点高亮）</th></tr></thead>'
+      +   '<tbody>'+rows+'</tbody>'
+      + '</table></div>'
+      + '</div>';
+  }
+
+  function renderWscSheet(cur){
+    const partBanner = cur.p === "faith" ? "第一部分：我们当信什么（引言与神论·救赎）" : "第二部分：神要人当尽的本分（十诫与蒙恩之道）";
+    const rows = cur.b.map(([pt, items], idx) => {
+      const ovHtml = items.length > 1
+        ? '<div class="mm-brace-group">' + BRACE_SVG + '<div class="mm-brace-items">'
+          + items.map(x => '<div class="mm-item">' + fmtRich(x) + '</div>').join("")
+          + '</div></div>'
+        : '<div class="mm-item">' + fmtRich(items[0]) + '</div>';
+      return '<tr>'
+        + (idx === 0 ? '<td class="mm-col-num" rowspan="'+cur.b.length+'">'+esc(cur.q.replace(/^Q/,""))+'</td>' : '')
+        + '<td class="mm-col-theme wsc-theme">'+esc(pt)+'</td>'
+        + '<td class="mm-col-ov">'+ovHtml+'</td>'
+        + '</tr>';
+    }).join("");
+
+    return '<div class="mm-sheet">'
+      + '<div class="mm-part-bar">'
+      +   '<span class="mm-part-title">'+partBanner+'</span>'
+      +   '<a class="mm-jump" href="'+cur.xref+'">'+esc(cur.xlbl)+' →</a>'
+      + '</div>'
+      + '<div class="mm-sec-bar">'+esc(cur.t)+'（'+esc(cur.q)+'）</div>'
+      + '<div class="mm-table-wrap"><table class="mm-table">'
+      +   '<thead><tr><th style="width:74px;color:var(--mm-red)">问</th><th style="width:210px;color:var(--mm-green)">主 题</th><th>概 况（大括号逻辑树与重点高亮）</th></tr></thead>'
+      +   '<tbody>'+rows+'</tbody>'
+      + '</table></div>'
+      + '</div>';
+  }
+
+  /* Drag-to-pan helper for zoomed SVG stages */
+  function enableDragPan(stage){
+    if(!stage) return;
+    let down = false, startX = 0, scrollL = 0;
+    stage.addEventListener("mousedown", e => {
+      if(e.target.closest(".t140-node")) return;
+      down = true; stage.classList.add("grabbing");
+      startX = e.pageX - stage.offsetLeft; scrollL = stage.scrollLeft;
+    });
+    window.addEventListener("mouseup", () => { down = false; stage.classList.remove("grabbing"); });
+    stage.addEventListener("mousemove", e => {
+      if(!down) return;
+      e.preventDefault();
+      const x = e.pageX - stage.offsetLeft;
+      stage.scrollLeft = scrollL - (x - startX);
+    });
   }
 
   /* ── Mount Heidelberg Interactive Mind Map ── */
   function mountHC(root){
     let view = "all";
     let activeLd = 1;
+    let zoom = 100;
 
     function render(){
       const items = view === "all" ? HC_LDS : HC_LDS.filter(x => x.p === view);
@@ -452,10 +646,10 @@
       const cur = HC_LDS.find(x => x.ld === activeLd) || HC_LDS[0];
 
       const tabsHtml = [
-        ["all","🌌 全景总览（52 主日）"],
+        ["all","🗺️ 全景思维导图（52 主日）"],
         ["p1","😢 总纲与愁苦（LD1–4）"],
-        ["p2","✝️ 救赎：信经·称义·圣礼（LD5–31）"],
-        ["p3","🙏 感恩：十诫与主祷文（LD32–52）"]
+        ["p2","✝️ 救赎（LD5–31）"],
+        ["p3","🙏 感恩（LD32–52）"]
       ].map(([k,lbl]) =>
         '<button type="button" class="t140-tab'+(view===k?" active":"")+'" data-hc-tab="'+k+'">'+lbl+'</button>'
       ).join("");
@@ -466,35 +660,34 @@
         + '<span class="t140-chip-t">'+esc(it.t)+'</span></button>'
       ).join("");
 
-      const branchesHtml = cur.b.map(([bh, blist]) =>
-        '<div class="t140-branch"><div class="t140-bhead">◈ '+esc(bh)+'</div>'
-        + '<ul class="t140-blist">'+blist.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'
-      ).join("");
-
       root.innerHTML =
-        '<div class="t140-head">'
-        + '<span class="t140-badge">🗺️ 交互动态思维导图 · 52 主日 / 129 问</span>'
-        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div></div>'
-        + '<div class="t140-stage">'+buildHcSvg(view)+'</div>'
-        + '<div class="t140-hint"><span>💡 点击上方导图节点或下方任一主日卡片，即刻展开该主日「主题—要点—概况」结构图谱，并可一键直达 1.1 原文。</span><span>当前视图：'+items.length+' 个主日</span></div>'
-        + '<div class="t140-detail" style="--detail-c:'+cur.c+'">'
-        +   '<div class="t140-dhead">'
-        +     '<div><span class="t140-dtag">'+esc(cur.part)+' · 主日 '+cur.ld+'（'+cur.q+'）</span>'
-        +     '<div class="t140-dtitle">'+esc(cur.t)+'</div></div>'
-        +     '<a class="t140-djump" href="index.html#ld'+cur.ld+'">前往 1.1 原文第 '+cur.ld+' 主日 →</a>'
-        +   '</div>'
-        +   '<div class="t140-tree">'+branchesHtml+'</div>'
-        + '</div>'
-        + '<div class="t140-grid-label">📚 点击选择主日展开逻辑分支（共 '+items.length+' 个主日）：</div>'
+        '<div class="t140-toolbar">'
+        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div>'
+        + '<div class="t140-zctl" aria-label="缩放控制">'
+        +   '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
+        +   '<span class="t140-zlbl">'+zoom+'%</span>'
+        +   '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
+        +   '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
+        + '</div></div>'
+        + '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildHcSvg(view)+'</div></div>'
+        + '<div class="t140-hint"><span>💡 保留原思维导图分支配色、红绿蓝层级与大括号逻辑排版；点击导图分支或下方任意主日即刻切换图谱。</span><span>当前视图：'+items.length+' 个主日</span></div>'
+        + renderHcSheet(cur)
+        + '<div class="t140-grid-label"><span>📚 选择主日切换下方「主题—要点—概况」原版结构图谱（共 '+items.length+' 个主日）：</span></div>'
         + '<div class="t140-chips">'+chipsHtml+'</div>';
 
       bind();
     }
 
     function bind(){
-      root.querySelectorAll("[data-hc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.hcTab; render(); }));
+      enableDragPan(root.querySelector(".t140-stage"));
+      root.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
+        const d = parseInt(b.dataset.z, 10);
+        zoom = d === 0 ? 100 : Math.max(80, Math.min(180, zoom + d));
+        render();
+      }));
+      root.querySelectorAll("[data-hc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.hcTab; zoom = 100; render(); }));
       root.querySelectorAll("[data-hc-view]").forEach(el => {
-        const fn = () => { view = el.getAttribute("data-hc-view"); render(); };
+        const fn = () => { view = el.getAttribute("data-hc-view"); zoom = 100; render(); };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });
       });
@@ -514,6 +707,7 @@
   function mountWSC(root){
     let view = "all";
     let activeId = "w1";
+    let zoom = 100;
 
     function render(){
       const items = view === "all" ? WSC_GROUPS : WSC_GROUPS.filter(x => x.p === view);
@@ -521,9 +715,9 @@
       const cur = WSC_GROUPS.find(x => x.id === activeId) || WSC_GROUPS[0];
 
       const tabsHtml = [
-        ["all","🌌 全景总览（107 问 · 31 组）"],
-        ["faith","📖 信仰篇（Q1–38：神·堕落·基督·救恩）"],
-        ["duty","⚖️ 责任篇（Q39–107：十诫·蒙恩之道·主祷文）"]
+        ["all","🗺️ 全景思维导图（107 问 · 31 组）"],
+        ["faith","📖 信仰篇（Q1–38）"],
+        ["duty","⚖️ 责任篇（Q39–107）"]
       ].map(([k,lbl]) =>
         '<button type="button" class="t140-tab'+(view===k?" active":"")+'" data-wsc-tab="'+k+'">'+lbl+'</button>'
       ).join("");
@@ -534,35 +728,34 @@
         + '<span class="t140-chip-t">'+esc(it.t)+'</span></button>'
       ).join("");
 
-      const branchesHtml = cur.b.map(([bh, blist]) =>
-        '<div class="t140-branch"><div class="t140-bhead">◈ '+esc(bh)+'</div>'
-        + '<ul class="t140-blist">'+blist.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'
-      ).join("");
-
       root.innerHTML =
-        '<div class="t140-head">'
-        + '<span class="t140-badge">🧭 交互动态思维导图 · 107 问 / 31 专题单元</span>'
-        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div></div>'
-        + '<div class="t140-stage">'+buildWscSvg(view)+'</div>'
-        + '<div class="t140-hint"><span>💡 点击上方导图节点或下方任一问答单元，即刻展开「问—主题—概况」逻辑树，并与海德堡要理问答双向对照。</span><span>当前视图：'+items.length+' 组</span></div>'
-        + '<div class="t140-detail" style="--detail-c:'+cur.c+'">'
-        +   '<div class="t140-dhead">'
-        +     '<div><span class="t140-dtag">'+esc(cur.part)+' · '+cur.q+'</span>'
-        +     '<div class="t140-dtitle">'+esc(cur.t)+'</div></div>'
-        +     '<a class="t140-djump" href="'+cur.xref+'">'+esc(cur.xlbl)+' →</a>'
-        +   '</div>'
-        +   '<div class="t140-tree">'+branchesHtml+'</div>'
-        + '</div>'
-        + '<div class="t140-grid-label">📚 点击选择问答单元展开逻辑分支（共 '+items.length+' 组）：</div>'
+        '<div class="t140-toolbar">'
+        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div>'
+        + '<div class="t140-zctl" aria-label="缩放控制">'
+        +   '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
+        +   '<span class="t140-zlbl">'+zoom+'%</span>'
+        +   '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
+        +   '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
+        + '</div></div>'
+        + '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildWscSvg(view)+'</div></div>'
+        + '<div class="t140-hint"><span>💡 保留原思维导图金绿横幅、红问绿题、大括号逻辑树与四色荧光高亮；点击分支或单元即时展开。</span><span>当前视图：'+items.length+' 组</span></div>'
+        + renderWscSheet(cur)
+        + '<div class="t140-grid-label"><span>📚 选择问答单元切换下方「问—主题—概况」原版结构图谱（共 '+items.length+' 组）：</span></div>'
         + '<div class="t140-chips">'+chipsHtml+'</div>';
 
       bind();
     }
 
     function bind(){
-      root.querySelectorAll("[data-wsc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.wscTab; render(); }));
+      enableDragPan(root.querySelector(".t140-stage"));
+      root.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
+        const d = parseInt(b.dataset.z, 10);
+        zoom = d === 0 ? 100 : Math.max(80, Math.min(180, zoom + d));
+        render();
+      }));
+      root.querySelectorAll("[data-wsc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.wscTab; zoom = 100; render(); }));
       root.querySelectorAll("[data-wsc-view]").forEach(el => {
-        const fn = () => { view = el.getAttribute("data-wsc-view"); render(); };
+        const fn = () => { view = el.getAttribute("data-wsc-view"); zoom = 100; render(); };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });
       });
