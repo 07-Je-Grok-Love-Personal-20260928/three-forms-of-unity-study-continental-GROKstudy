@@ -568,7 +568,6 @@
           + '</div></div>'
         : '<div class="mm-item">' + fmtRich(items[0]) + '</div>';
       return '<tr>'
-        + (idx === 0 ? '<td class="mm-col-num" rowspan="'+cur.b.length+'">'+cur.ld+'<div style="font-size:.72rem;color:var(--mut,#666);font-weight:700;margin-top:2px">'+cur.q+'</div></td>' : '')
         + (idx === 0 ? '<td class="mm-col-theme" rowspan="'+cur.b.length+'">'+esc(cur.t)+'</td>' : '')
         + '<td class="mm-col-pt">('+(idx+1)+') '+esc(pt)+'</td>'
         + '<td class="mm-col-ov">'+ovHtml+'</td>'
@@ -581,8 +580,8 @@
       +   '<a class="mm-jump" href="index.html#ld'+cur.ld+'">前往 1.1 原文第 '+cur.ld+' 主日 →</a>'
       + '</div>'
       + '<div class="mm-sec-bar">主日 '+cur.ld+'（'+cur.q+'） 主题 · 要点 · 概况</div>'
-      + '<div class="mm-table-wrap"><table class="mm-table">'
-      +   '<thead><tr><th style="width:68px">主日</th><th style="width:155px;color:var(--mm-red)">主 题</th><th style="width:200px;color:var(--mm-green)">要 点</th><th>概 况（逻辑分支与重点高亮）</th></tr></thead>'
+      + '<div class="mm-table-wrap"><table class="mm-table mm-table-hc">'
+      +   '<thead><tr><th style="width:168px;color:var(--mm-red)">主 题</th><th style="width:208px;color:var(--mm-green)">要 点</th><th>概 况</th></tr></thead>'
       +   '<tbody>'+rows+'</tbody>'
       + '</table></div>'
       + '</div>';
@@ -597,7 +596,6 @@
           + '</div></div>'
         : '<div class="mm-item">' + fmtRich(items[0]) + '</div>';
       return '<tr>'
-        + (idx === 0 ? '<td class="mm-col-num" rowspan="'+cur.b.length+'">'+esc(cur.q.replace(/^Q/,""))+'</td>' : '')
         + '<td class="mm-col-theme wsc-theme">'+esc(pt)+'</td>'
         + '<td class="mm-col-ov">'+ovHtml+'</td>'
         + '</tr>';
@@ -609,8 +607,8 @@
       +   '<a class="mm-jump" href="'+cur.xref+'">'+esc(cur.xlbl)+' →</a>'
       + '</div>'
       + '<div class="mm-sec-bar">'+esc(cur.t)+'（'+esc(cur.q)+'）</div>'
-      + '<div class="mm-table-wrap"><table class="mm-table">'
-      +   '<thead><tr><th style="width:74px;color:var(--mm-red)">问</th><th style="width:210px;color:var(--mm-green)">主 题</th><th>概 况（大括号逻辑树与重点高亮）</th></tr></thead>'
+      + '<div class="mm-table-wrap"><table class="mm-table mm-table-wsc">'
+      +   '<thead><tr><th style="width:225px;color:var(--mm-green)">主 题</th><th>概 况</th></tr></thead>'
       +   '<tbody>'+rows+'</tbody>'
       + '</table></div>'
       + '</div>';
