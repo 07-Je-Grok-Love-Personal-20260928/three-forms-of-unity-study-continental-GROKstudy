@@ -634,67 +634,147 @@
     });
   }
 
-  /* ── Mount Heidelberg Interactive Mind Map ── */
+  /* ── Animated Stage Progression Flowchart SVG (Mode 3: 教义流程图) ── */
+  function buildFlowSvg(stages, ariaLabel){
+    // Horizontal 2-row crisp stage flowchart (viewBox 920 x 240, 0 overlap)
+    const cols = 3, w = 266, h = 84, gx = 38, gy = 38, ox = 22, oy = 18;
+    let paths = "", nodes = "";
+    stages.forEach((st, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      const x = ox + c * (w + gx), y = oy + r * (h + gy);
+      if(i > 0){
+        const pr = Math.floor((i-1)/cols), pc = (i-1)%cols;
+        const px = ox + pc*(w+gx), py = oy + pr*(h+gy);
+        let d;
+        if(pr === r){
+          d = "M"+(px+w)+","+(py+h/2)+" L"+x+","+(y+h/2);
+        } else {
+          const midY = py + h + gy/2;
+          d = "M"+(px+w/2)+","+(py+h)+" C"+(px+w/2)+","+midY+" "+(x+w/2)+","+midY+" "+(x+w/2)+","+y;
+        }
+        paths += '<path class="t140-curve-base" d="'+d+'" stroke="'+st.c+'" stroke-width="2.6"/>';
+        paths += '<path class="t140-curve-flow" d="'+d+'" stroke="#ffffff" stroke-width="1.2"/>';
+      }
+      nodes += '<g class="t140-node" role="button" tabindex="0" '+st.action+'>'
+        + '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="color-mix(in srgb,'+st.c+' 13%,var(--mm-canvas,#fffefb))" stroke="'+st.c+'" stroke-width="2"/>'
+        + '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="6" rx="3" fill="'+st.c+'"/>'
+        + '<text x="'+(x+w/2)+'" y="'+(y+36)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--tx,#1f1a14)">'+esc(st.t)+'</text>'
+        + '<text x="'+(x+w/2)+'" y="'+(y+58)+'" text-anchor="middle" font-size="11.2" font-weight="700" fill="color-mix(in srgb,'+st.c+' 78%,var(--tx,#1f1a14))">'+esc(st.s)+'</text>'
+        + '</g>';
+    });
+    return '<svg class="t140-svg" viewBox="0 0 920 242" role="img" aria-label="'+esc(ariaLabel)+'">'+paths+nodes+'</svg>';
+  }
+
+  /* ── Mount Heidelberg Interactive Mind Map (Wes3-Style 3-Row Toolbar + Panorama + 52 LD Sheets) ── */
   function mountHC(root){
-    let view = "all";
+    let mode = "sheet"; // "sheet" | "pano" | "flow"
+    let part = "all";   // "all" | "p0" | "p1" | "p2" | "p3"
     let activeLd = 1;
+    let focusSingle = true;
     let zoom = 100;
 
+    function filtered(){
+      if(part === "p0") return HC_LDS.filter(x => x.ld === 1);
+      if(part === "p1") return HC_LDS.filter(x => x.ld >= 2 && x.ld <= 4);
+      if(part === "p2") return HC_LDS.filter(x => x.ld >= 5 && x.ld <= 31);
+      if(part === "p3") return HC_LDS.filter(x => x.ld >= 32);
+      return HC_LDS;
+    }
+
     function render(){
-      const items = view === "all" ? HC_LDS : HC_LDS.filter(x => x.p === view);
+      const items = filtered();
       if(!items.some(x => x.ld === activeLd)) activeLd = items[0].ld;
-      const cur = HC_LDS.find(x => x.ld === activeLd) || HC_LDS[0];
+      const idx = items.findIndex(x => x.ld === activeLd);
+      const cur = items[idx] || items[0];
 
-      const tabsHtml = [
-        ["all","🗺️ 全景思维导图（52 主日）"],
-        ["p1","😢 总纲与愁苦（LD1–4）"],
-        ["p2","✝️ 救赎（LD5–31）"],
-        ["p3","🙏 感恩（LD32–52）"]
-      ].map(([k,lbl]) =>
-        '<button type="button" class="t140-tab'+(view===k?" active":"")+'" data-hc-tab="'+k+'">'+lbl+'</button>'
-      ).join("");
+      const row1 =
+        '<div class="t142-r1">'
+        + '<div class="t142-modes" role="tablist">'
+        +   '<button type="button" class="t142-mode'+(mode==="sheet"?" active":"")+'" data-hc-mode="sheet">📋 原版排版导图</button>'
+        +   '<button type="button" class="t142-mode'+(mode==="pano"?" active":"")+'" data-hc-mode="pano">🗺️ 全景思维导图</button>'
+        +   '<button type="button" class="t142-mode'+(mode==="flow"?" active":"")+'" data-hc-mode="flow">⚡ 六阶教义流程图</button>'
+        + '</div>'
+        + (mode === "sheet"
+          ? '<div class="t142-nav">'
+            + '<button type="button" class="t142-nbtn" data-hc-step="-1"'+(idx<=0?" disabled":"")+'>◀ 上一图</button>'
+            + '<span class="t142-idx">'+(idx+1)+' / '+items.length+'</span>'
+            + '<button type="button" class="t142-nbtn" data-hc-step="1"'+(idx>=items.length-1?" disabled":"")+'>下一图 ▶</button>'
+            + '<button type="button" class="t142-nbtn'+(focusSingle?" active":"")+'" data-hc-focus="1">'+(focusSingle?"📌 单图聚焦":"📚 展开全部")+'</button>'
+            + '</div>'
+          : '<div class="t140-zctl" aria-label="缩放控制">'
+            + '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
+            + '<span class="t140-zlbl">'+zoom+'%</span>'
+            + '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
+            + '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
+            + '</div>')
+        + '</div>';
 
-      const chipsHtml = items.map(it =>
-        '<button type="button" class="t140-chip'+(it.ld===activeLd?" active":"")+'" style="--chip-c:'+it.c+'" data-hc-chip="'+it.ld+'">'
-        + '<span class="t140-chip-k">主日 '+it.ld+' · '+it.q+'</span>'
-        + '<span class="t140-chip-t">'+esc(it.t)+'</span></button>'
-      ).join("");
+      const row2 =
+        '<div class="t142-r2">'
+        + [["all","全部 52 主日 (129问)"],["p0","总纲 (LD1)"],["p1","第一部·愁苦 (LD2–4)"],["p2","第二部·救赎 (LD5–31)"],["p3","第三部·感恩 (LD32–52)"]].map(([k,lbl]) =>
+            '<button type="button" class="t142-pf'+(part===k?" active":"")+'" data-hc-part="'+k+'">'+lbl+'</button>'
+          ).join("")
+        + '</div>';
 
-      root.innerHTML =
-        '<div class="t140-toolbar">'
-        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div>'
-        + '<div class="t140-zctl" aria-label="缩放控制">'
-        +   '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
-        +   '<span class="t140-zlbl">'+zoom+'%</span>'
-        +   '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
-        +   '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
-        + '</div></div>'
-        + '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildHcSvg(view)+'</div></div>'
-        + '<div class="t140-hint"><span>💡 保留原思维导图分支配色、红绿蓝层级与大括号逻辑排版；点击导图分支或下方任意主日即刻切换图谱。</span><span>当前视图：'+items.length+' 个主日</span></div>'
-        + renderHcSheet(cur)
-        + '<div class="t140-grid-label"><span>📚 选择主日切换下方「主题—要点—概况」原版结构图谱（共 '+items.length+' 个主日）：</span></div>'
-        + '<div class="t140-chips">'+chipsHtml+'</div>';
+      const row3 =
+        '<div class="t142-r3">'
+        + items.map(it =>
+            '<button type="button" class="t142-pill'+(it.ld===activeLd?" active":"")+'" style="--chip-c:'+it.c+'" data-hc-chip="'+it.ld+'" title="主日 '+it.ld+' · '+esc(it.t)+'">LD'+it.ld+' '+esc(it.t.slice(0,9))+'</button>'
+          ).join("")
+        + '</div>';
 
+      let bodyHtml = "";
+      if(mode === "pano"){
+        const pv = (part==="p0"||part==="p1") ? "p1" : (part==="p2"||part==="p3") ? part : "all";
+        bodyHtml = '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildHcSvg(pv)+'</div></div>'
+          + '<div class="t140-hint"><span>💡 点击导图任意分支或叶节点，立即切换到对应主日原版排版图谱；支持上方缩放与鼠标拖拽平移。</span><span>52 主日 · 129 问</span></div>'
+          + renderHcSheet(cur);
+      } else if(mode === "flow"){
+        const hcStages = [
+          {t:"① 唯一安慰（总纲）", s:"LD1 · 生死属基督 · 必知三件事", c:COL.gold, action:'data-hc-ld="1"'},
+          {t:"② 罪恶与愁苦", s:"LD2–4 · 律法显罪 · 堕落 · 神公义", c:COL.rose, action:'data-hc-ld="2"'},
+          {t:"③ 中保与使徒信经", s:"LD5–22 · 圣父创造 · 圣子救赎 · 圣灵", c:COL.teal, action:'data-hc-ld="8"'},
+          {t:"④ 因信称义与圣礼", s:"LD23–31 · 善行果子 · 洗礼圣餐钥匙", c:COL.blue, action:'data-hc-ld="23"'},
+          {t:"⑤ 悔改与立约十诫", s:"LD32–44 · 治死旧人 · 爱神爱人十诫", c:COL.green, action:'data-hc-ld="32"'},
+          {t:"⑥ 祷告与主祷文", s:"LD45–52 · 六祈求 · 颂赞与阿们", c:COL.amber, action:'data-hc-ld="45"'}
+        ];
+        bodyHtml = '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildFlowSvg(hcStages,"海德堡要理问答六阶教义流程图")+'</div></div>'
+          + '<div class="t140-hint"><span>💡 点击流程图任一阶段，立即展开该阶段核心主日的原版结构图谱。</span><span>六阶救赎—感恩脉络</span></div>'
+          + renderHcSheet(cur);
+      } else {
+        bodyHtml = focusSingle
+          ? renderHcSheet(cur)
+          : '<div class="t142-stack">' + items.map(it => renderHcSheet(it)).join("") + '</div>';
+      }
+
+      root.innerHTML = '<div class="t142-bar">' + row1 + row2 + row3 + '</div>' + bodyHtml;
       bind();
     }
 
     function bind(){
       enableDragPan(root.querySelector(".t140-stage"));
+      root.querySelectorAll("[data-hc-mode]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.hcMode; zoom = 100; render(); }));
+      root.querySelectorAll("[data-hc-part]").forEach(b => b.addEventListener("click", () => { part = b.dataset.hcPart; render(); }));
+      root.querySelectorAll("[data-hc-step]").forEach(b => b.addEventListener("click", () => {
+        const items = filtered(), idx = items.findIndex(x => x.ld === activeLd);
+        const nxt = idx + parseInt(b.dataset.hcStep, 10);
+        if(nxt >= 0 && nxt < items.length){ activeLd = items[nxt].ld; focusSingle = true; render(); }
+      }));
+      root.querySelectorAll("[data-hc-focus]").forEach(b => b.addEventListener("click", () => { focusSingle = !focusSingle; render(); }));
       root.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
         const d = parseInt(b.dataset.z, 10);
         zoom = d === 0 ? 100 : Math.max(80, Math.min(180, zoom + d));
         render();
       }));
-      root.querySelectorAll("[data-hc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.hcTab; zoom = 100; render(); }));
       root.querySelectorAll("[data-hc-view]").forEach(el => {
-        const fn = () => { view = el.getAttribute("data-hc-view"); zoom = 100; render(); };
+        const fn = () => { part = el.getAttribute("data-hc-view"); render(); };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });
       });
       root.querySelectorAll("[data-hc-ld],[data-hc-chip]").forEach(el => {
         const fn = () => {
           const ld = parseInt(el.getAttribute("data-hc-ld") || el.getAttribute("data-hc-chip"), 10);
-          if(ld){ activeLd = ld; render(); }
+          if(ld){ activeLd = ld; focusSingle = true; render(); }
         };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });
@@ -703,66 +783,120 @@
     render();
   }
 
-  /* ── Mount Westminster Shorter Catechism Interactive Mind Map ── */
+  /* ── Mount Westminster Shorter Catechism Interactive Mind Map (Wes3-Style 3-Row Toolbar + Panorama + 31 Units) ── */
   function mountWSC(root){
-    let view = "all";
+    let mode = "sheet"; // "sheet" | "pano" | "flow"
+    let part = "all";   // "all" | "intro" | "faith" | "law" | "means"
     let activeId = "w1";
+    let focusSingle = true;
     let zoom = 100;
 
+    function filtered(){
+      if(part === "intro") return WSC_GROUPS.filter(x => x.id === "w1");
+      if(part === "faith") return WSC_GROUPS.filter(x => x.p === "faith" && x.id !== "w1");
+      if(part === "law")   return WSC_GROUPS.filter(x => { const n = parseInt(x.id.slice(1),10); return n >= 13 && n <= 24; });
+      if(part === "means") return WSC_GROUPS.filter(x => parseInt(x.id.slice(1),10) >= 25);
+      return WSC_GROUPS;
+    }
+
     function render(){
-      const items = view === "all" ? WSC_GROUPS : WSC_GROUPS.filter(x => x.p === view);
+      const items = filtered();
       if(!items.some(x => x.id === activeId)) activeId = items[0].id;
-      const cur = WSC_GROUPS.find(x => x.id === activeId) || WSC_GROUPS[0];
+      const idx = items.findIndex(x => x.id === activeId);
+      const cur = items[idx] || items[0];
 
-      const tabsHtml = [
-        ["all","🗺️ 全景思维导图（107 问 · 31 组）"],
-        ["faith","📖 信仰篇（Q1–38）"],
-        ["duty","⚖️ 责任篇（Q39–107）"]
-      ].map(([k,lbl]) =>
-        '<button type="button" class="t140-tab'+(view===k?" active":"")+'" data-wsc-tab="'+k+'">'+lbl+'</button>'
-      ).join("");
+      const row1 =
+        '<div class="t142-r1">'
+        + '<div class="t142-modes" role="tablist">'
+        +   '<button type="button" class="t142-mode'+(mode==="sheet"?" active":"")+'" data-wsc-mode="sheet">📋 原版排版导图</button>'
+        +   '<button type="button" class="t142-mode'+(mode==="pano"?" active":"")+'" data-wsc-mode="pano">🗺️ 全景思维导图</button>'
+        +   '<button type="button" class="t142-mode'+(mode==="flow"?" active":"")+'" data-wsc-mode="flow">⚡ 六阶教义流程图</button>'
+        + '</div>'
+        + (mode === "sheet"
+          ? '<div class="t142-nav">'
+            + '<button type="button" class="t142-nbtn" data-wsc-step="-1"'+(idx<=0?" disabled":"")+'>◀ 上一图</button>'
+            + '<span class="t142-idx">'+(idx+1)+' / '+items.length+'</span>'
+            + '<button type="button" class="t142-nbtn" data-wsc-step="1"'+(idx>=items.length-1?" disabled":"")+'>下一图 ▶</button>'
+            + '<button type="button" class="t142-nbtn'+(focusSingle?" active":"")+'" data-wsc-focus="1">'+(focusSingle?"📌 单图聚焦":"📚 展开全部")+'</button>'
+            + '</div>'
+          : '<div class="t140-zctl" aria-label="缩放控制">'
+            + '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
+            + '<span class="t140-zlbl">'+zoom+'%</span>'
+            + '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
+            + '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
+            + '</div>')
+        + '</div>';
 
-      const chipsHtml = items.map(it =>
-        '<button type="button" class="t140-chip'+(it.id===activeId?" active":"")+'" style="--chip-c:'+it.c+'" data-wsc-chip="'+it.id+'">'
-        + '<span class="t140-chip-k">'+it.q+'</span>'
-        + '<span class="t140-chip-t">'+esc(it.t)+'</span></button>'
-      ).join("");
+      const row2 =
+        '<div class="t142-r2">'
+        + [["all","全部 31 专题 (107问)"],["intro","引言 (1–3问)"],["faith","第一部分·当信真理 (4–38问)"],["law","第二部分（上）·十诫 (39–84问)"],["means","第二部分（下）·蒙恩之道与主祷文 (85–107问)"]].map(([k,lbl]) =>
+            '<button type="button" class="t142-pf'+(part===k?" active":"")+'" data-wsc-part="'+k+'">'+lbl+'</button>'
+          ).join("")
+        + '</div>';
 
-      root.innerHTML =
-        '<div class="t140-toolbar">'
-        + '<div class="t140-tabs" role="tablist">'+tabsHtml+'</div>'
-        + '<div class="t140-zctl" aria-label="缩放控制">'
-        +   '<button type="button" class="t140-zbtn" data-z="-20" title="缩小">−</button>'
-        +   '<span class="t140-zlbl">'+zoom+'%</span>'
-        +   '<button type="button" class="t140-zbtn" data-z="20" title="放大">+</button>'
-        +   '<button type="button" class="t140-zbtn" data-z="0" title="适应宽度">适应</button>'
-        + '</div></div>'
-        + '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildWscSvg(view)+'</div></div>'
-        + '<div class="t140-hint"><span>💡 保留原思维导图金绿横幅、红问绿题、大括号逻辑树与四色荧光高亮；点击分支或单元即时展开。</span><span>当前视图：'+items.length+' 组</span></div>'
-        + renderWscSheet(cur)
-        + '<div class="t140-grid-label"><span>📚 选择问答单元切换下方「问—主题—概况」原版结构图谱（共 '+items.length+' 组）：</span></div>'
-        + '<div class="t140-chips">'+chipsHtml+'</div>';
+      const row3 =
+        '<div class="t142-r3">'
+        + items.map(it =>
+            '<button type="button" class="t142-pill'+(it.id===activeId?" active":"")+'" style="--chip-c:'+it.c+'" data-wsc-chip="'+it.id+'" title="'+it.q+' '+esc(it.t)+'">'+it.q.replace(/^Q/,"")+' '+esc(it.t.slice(0,9))+'</button>'
+          ).join("")
+        + '</div>';
 
+      let bodyHtml = "";
+      if(mode === "pano"){
+        const pv = (part==="intro"||part==="faith") ? "faith" : (part==="law"||part==="means") ? "duty" : "all";
+        bodyHtml = '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildWscSvg(pv)+'</div></div>'
+          + '<div class="t140-hint"><span>💡 点击导图任意分支或叶节点，立即切换到对应专题原版排版图谱；支持上方缩放与拖拽平移。</span><span>31 专题 · 107 问</span></div>'
+          + renderWscSheet(cur);
+      } else if(mode === "flow"){
+        const wscStages = [
+          {t:"① 引言与神论三一", s:"Q1–8 · 荣耀神 · 圣经准则 · 永恒预旨", c:COL.gold, action:'data-wsc-id="w1"'},
+          {t:"② 创造、护理与堕落", s:"Q9–19 · 行为之约 · 原罪本罪与愁苦", c:COL.rose, action:'data-wsc-id="w4"'},
+          {t:"③ 恩典之约与基督中保", s:"Q20–28 · 神人二性 · 三职 · 降卑升高", c:COL.indigo, action:'data-wsc-id="w8"'},
+          {t:"④ 圣灵实施与救恩益处", s:"Q29–38 · 有效恩召 · 称义收养成圣", c:COL.teal, action:'data-wsc-id="w10"'},
+          {t:"⑤ 道德律与十诫逐条", s:"Q39–84 · 爱神爱人 · 十诫与罪刑", c:COL.green, action:'data-wsc-id="w13"'},
+          {t:"⑥ 蒙恩之道与主祷文", s:"Q85–107 · 信悔 · 圣道圣礼 · 六祈求", c:COL.amber, action:'data-wsc-id="w25"'}
+        ];
+        bodyHtml = '<div class="t140-stage"><div class="t140-stage-inner" style="width:'+zoom+'%">'+buildFlowSvg(wscStages,"威斯敏斯特小要理问答六阶教义流程图")+'</div></div>'
+          + '<div class="t140-hint"><span>💡 点击流程图任一阶段，立即展开该阶段核心专题的原版结构图谱。</span><span>107 问信仰—责任脉络</span></div>'
+          + renderWscSheet(cur);
+      } else {
+        bodyHtml = focusSingle
+          ? renderWscSheet(cur)
+          : '<div class="t142-stack">' + items.map(it => renderWscSheet(it)).join("") + '</div>';
+      }
+
+      root.innerHTML = '<div class="t142-bar">' + row1 + row2 + row3 + '</div>' + bodyHtml;
       bind();
     }
 
     function bind(){
       enableDragPan(root.querySelector(".t140-stage"));
+      root.querySelectorAll("[data-wsc-mode]").forEach(b => b.addEventListener("click", () => { mode = b.dataset.wscMode; zoom = 100; render(); }));
+      root.querySelectorAll("[data-wsc-part]").forEach(b => b.addEventListener("click", () => { part = b.dataset.wscPart; render(); }));
+      root.querySelectorAll("[data-wsc-step]").forEach(b => b.addEventListener("click", () => {
+        const items = filtered(), idx = items.findIndex(x => x.id === activeId);
+        const nxt = idx + parseInt(b.dataset.wscStep, 10);
+        if(nxt >= 0 && nxt < items.length){ activeId = items[nxt].id; focusSingle = true; render(); }
+      }));
+      root.querySelectorAll("[data-wsc-focus]").forEach(b => b.addEventListener("click", () => { focusSingle = !focusSingle; render(); }));
       root.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
         const d = parseInt(b.dataset.z, 10);
         zoom = d === 0 ? 100 : Math.max(80, Math.min(180, zoom + d));
         render();
       }));
-      root.querySelectorAll("[data-wsc-tab]").forEach(b => b.addEventListener("click", () => { view = b.dataset.wscTab; zoom = 100; render(); }));
       root.querySelectorAll("[data-wsc-view]").forEach(el => {
-        const fn = () => { view = el.getAttribute("data-wsc-view"); zoom = 100; render(); };
+        const fn = () => {
+          const v = el.getAttribute("data-wsc-view");
+          part = v === "faith" ? "faith" : v === "duty" ? "law" : "all";
+          render();
+        };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });
       });
       root.querySelectorAll("[data-wsc-id],[data-wsc-chip]").forEach(el => {
         const fn = () => {
           const id = el.getAttribute("data-wsc-id") || el.getAttribute("data-wsc-chip");
-          if(id){ activeId = id; render(); }
+          if(id){ activeId = id; focusSingle = true; render(); }
         };
         el.addEventListener("click", fn);
         el.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();} });

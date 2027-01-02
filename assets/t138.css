@@ -493,3 +493,9 @@ html[data-hl-sys="off"] :is(.m-core,.m-struct,.m-logic,.m-gospel,.m-covenant,.m-
   text-shadow: none !important; box-shadow: none !important;
 }
 html[data-hl-sys="off"] .t138-ann, html[data-hl-sys="off"] .t137-ann { color: inherit !important; }
+
+/* t142: Balanced multi-card .angs grid (0 clipping, 0 orphan row) */
+.angs{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;margin:10px 0 14px !important;}
+.angs .ang{min-width:0;box-sizing:border-box;overflow-wrap:anywhere;}
+@media (max-width:960px){.angs{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media (max-width:600px){.angs{grid-template-columns:1fr !important;}}
