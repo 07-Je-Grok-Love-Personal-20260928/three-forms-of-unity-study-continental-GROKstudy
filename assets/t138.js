@@ -136,7 +136,7 @@
   }
   function syncPressed(sel, val) {
     [].forEach.call(d.querySelectorAll(sel), function (el) {
-      var k = el.getAttribute('data-th-set') || el.getAttribute('data-hlsys-set') || el.getAttribute('data-hlpal-set') || el.getAttribute('data-lh-set') || el.getAttribute('data-ls-set') || el.getAttribute('data-bsrc-set') || el.getAttribute('data-val');
+      var k = el.getAttribute('data-core-set') || el.getAttribute('data-th-set') || el.getAttribute('data-hlsys-set') || el.getAttribute('data-hlpal-set') || el.getAttribute('data-lh-set') || el.getAttribute('data-ls-set') || el.getAttribute('data-bsrc-set') || el.getAttribute('data-val');
       el.setAttribute('aria-pressed', k === val ? 'true' : 'false');
     });
   }
@@ -212,9 +212,12 @@
       '<div class="t138-row"><span>阅读进度条</span><span class="t138-seg">' +
         '<button type="button" data-flag="data-prog" data-val="on">开</button>' +
         '<button type="button" data-flag="data-prog" data-val="off">关</button></span></div>' +
-      '<div class="t138-row"><span>折叠卡片</span><span class="t138-seg">' +
-        '<button type="button" data-det="open">全展</button>' +
-        '<button type="button" data-det="close">全收</button></span></div>' +
+      '<div class="t138-row"><span>只看核心</span><span class="t138-seg">' +
+        '<button type="button" data-core-set="on">开</button>' +
+        '<button type="button" data-core-set="off">关</button></span></div>' +
+      '<div class="t138-row"><span>辅助与折叠</span><span class="t138-seg">' +
+        '<button type="button" data-det="open">展开全部辅助</button>' +
+        '<button type="button" data-det="close">收起全部辅助</button></span></div>' +
       '<div class="t138-sec-hd"><span>📖 圣经经文弹窗数据源（5 源切换）</span></div>' +
       '<div class="t138-src-list">' +
         BIBLE_SOURCES.map(function (s) {
@@ -256,9 +259,17 @@
         applyFlag(attr, kmap[attr], t.getAttribute('data-val'), true);
         return;
       }
+      if (t.hasAttribute('data-core-set')) {
+        var coreOn = t.getAttribute('data-core-set') === 'on';
+        de.classList.toggle('coreonly', coreOn);
+        lsSet('ui.core', coreOn ? '1' : '0');
+        syncPressed('[data-core-set]', coreOn ? 'on' : 'off');
+        return;
+      }
       if (t.hasAttribute('data-det')) {
         var open = t.getAttribute('data-det') === 'open';
         [].forEach.call(d.querySelectorAll('#main details'), function (dt) { dt.open = open; });
+        [].forEach.call(d.querySelectorAll('#main .sec-aux, #main .aux, #main .deep'), function (ax) { ax.classList.toggle('open', open); });
         return;
       }
       if (t.hasAttribute('data-reset-all')) {
@@ -268,6 +279,7 @@
         applyFlag('data-motion', 'ui.motion138', 'on', true);
         applyFlag('data-prog', 'ui.prog138', 'on', true);
         applyBsrc('rcuv_local', true);
+        de.classList.remove('coreonly'); lsSet('ui.core', '0'); syncPressed('[data-core-set]', 'off');
       }
     });
 
@@ -282,6 +294,9 @@
     applyFlag('data-motion', 'ui.motion138', lsGet('ui.motion138', 'on'), false);
     applyFlag('data-prog', 'ui.prog138', lsGet('ui.prog138', 'on'), false);
     applyBsrc(getBsrc(), false);
+    var initCore = lsGet('ui.core', '0') === '1';
+    de.classList.toggle('coreonly', initCore);
+    syncPressed('[data-core-set]', initCore ? 'on' : 'off');
   }
 
   buildSettingsCenter();
