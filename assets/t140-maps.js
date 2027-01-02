@@ -575,11 +575,8 @@
     }).join("");
 
     return '<div class="mm-sheet">'
-      + '<div class="mm-part-bar">'
-      +   '<span class="mm-part-title">《海德堡要理问答》 · '+esc(cur.part)+'</span>'
-      +   '<a class="mm-jump" href="index.html#ld'+cur.ld+'">前往 1.1 原文第 '+cur.ld+' 主日 →</a>'
-      + '</div>'
-      + '<div class="mm-sec-bar">主日 '+cur.ld+'（'+cur.q+'） 主题 · 要点 · 概况</div>'
+      + '<div class="mm-sec-bar"><span class="mm-sec-title">主日 '+cur.ld+'（'+cur.q+'） 主题 · 要点 · 概况</span>'
+      +   '<a class="mm-jump" href="index.html#ld'+cur.ld+'">前往 1.1 原文第 '+cur.ld+' 主日 →</a></div>'
       + '<div class="mm-table-wrap"><table class="mm-table mm-table-hc">'
       +   '<thead><tr><th style="width:168px;color:var(--mm-red)">主 题</th><th style="width:208px;color:var(--mm-green)">要 点</th><th>概 况</th></tr></thead>'
       +   '<tbody>'+rows+'</tbody>'
@@ -588,7 +585,6 @@
   }
 
   function renderWscSheet(cur){
-    const partBanner = cur.p === "faith" ? "第一部分：我们当信什么（引言与神论·救赎）" : "第二部分：神要人当尽的本分（十诫与蒙恩之道）";
     const rows = cur.b.map(([pt, items], idx) => {
       const ovHtml = items.length > 1
         ? '<div class="mm-brace-group">' + BRACE_SVG + '<div class="mm-brace-items">'
@@ -602,11 +598,8 @@
     }).join("");
 
     return '<div class="mm-sheet">'
-      + '<div class="mm-part-bar">'
-      +   '<span class="mm-part-title">'+partBanner+'</span>'
-      +   '<a class="mm-jump" href="'+cur.xref+'">'+esc(cur.xlbl)+' →</a>'
-      + '</div>'
-      + '<div class="mm-sec-bar">'+esc(cur.t)+'（'+esc(cur.q)+'）</div>'
+      + '<div class="mm-sec-bar"><span class="mm-sec-title">'+esc(cur.t)+'（'+esc(cur.q)+'）</span>'
+      +   '<a class="mm-jump" href="'+cur.xref+'">'+esc(cur.xlbl)+' →</a></div>'
       + '<div class="mm-table-wrap"><table class="mm-table mm-table-wsc">'
       +   '<thead><tr><th style="width:225px;color:var(--mm-green)">主 题</th><th>概 况</th></tr></thead>'
       +   '<tbody>'+rows+'</tbody>'
